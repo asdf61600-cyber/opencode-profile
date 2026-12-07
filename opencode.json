@@ -12,7 +12,7 @@
                                      "name":  "magpie",
                                      "package":  "aisdk:@ai-sdk/openai-compatible",
                                      "settings":  {
-                                                      "apiKey":  "${MAGPIE_API_KEY}",
+                                                      "apiKey":  "${REDACTED}",
                                                       "baseURL":  "http://127.0.0.1:3425/v1"
                                                   }
                                  }

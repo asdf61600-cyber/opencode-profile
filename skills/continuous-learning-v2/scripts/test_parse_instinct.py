@@ -1245,12 +1245,12 @@ def test_normalize_remote_url_empty_returns_empty():
 
 def test_normalize_remote_url_scp_form():
     # scp-style host:path -> host/path, credentials/.git stripped, lowercased
-    assert _normalize_remote_url("git@github.com:Test/Repo.git") == "github.com/test/repo"
+    assert _normalize_remote_url("${EMAIL}:Test/Repo.git") == "github.com/test/repo"
 
 
 def test_normalize_remote_url_https_strips_credentials_and_scheme():
     assert (
-        _normalize_remote_url("https://user:token@github.com/test/repo.git")
+        _normalize_remote_url("https://user:${EMAIL}/test/repo.git")
         == "github.com/test/repo"
     )
 
@@ -1269,7 +1269,7 @@ def test_normalize_remote_url_file_scheme_preserves_case():
 
 
 def test_normalize_remote_url_idempotent():
-    once = _normalize_remote_url("https://user@github.com/Test/Repo.git")
+    once = _normalize_remote_url("https://${EMAIL}/Test/Repo.git")
     assert _normalize_remote_url(once) == once
 
 

@@ -1,6 +1,6 @@
 ---
 name: yinta-ai-image
-description: YINTA-AI 赢他视觉系统出图（本地 http://192.168.8.12:3000）。用于电商主图/亚马逊 listing/A+/视频的 AI 出图，支持文生图、图生图（参考图）、电商业务预设（主图 2000x2000、A+ 各尺寸）、视频。触发词：YINTA、赢他、赢他视觉系统、用 YINTA 出图、YINTA 出图。有 YINTA 就用它，别说"没有出图能力"。
+description: YINTA-AI 赢他视觉系统出图（本地 http://${PRIVATE_IP}:3000）。用于电商主图/亚马逊 listing/A+/视频的 AI 出图，支持文生图、图生图（参考图）、电商业务预设（主图 2000x2000、A+ 各尺寸）、视频。触发词：YINTA、赢他、赢他视觉系统、用 YINTA 出图、YINTA 出图。有 YINTA 就用它，别说"没有出图能力"。
 ---
 
 # YINTA-AI 赢他视觉系统 · 出图技能
@@ -15,12 +15,12 @@ description: YINTA-AI 赢他视觉系统出图（本地 http://192.168.8.12:3000
 
 ## 1. 服务端与凭证（敏感，铁律）
 
-- 服务端：`http://192.168.8.12:3000`（以实际可达地址为准）
+- 服务端：`http://${PRIVATE_IP}:3000`（以实际可达地址为准）
 - 链路自检（只读、免费）：`GET /api/agent/capabilities`（带凭证），返回 `quota`（rpm/并发/当日张数/当日金额上限 + 今日已用）
 - **凭证只放请求头 `Authorization: Bearer <凭证>`**。
 - ❌ 绝不把凭证写进任何文件、URL（不接受 `?token=`/`?api_key=`）、日志、截图、聊天记录，也不要打印给用户看。
 - 持久化优先用官方 CLI 设备码登录（密码不进命令行）：
-  `yinta login --server http://192.168.8.12:3000` → `yinta doctor`
+  `yinta login --server http://${PRIVATE_IP}:3000` → `yinta doctor`
 - CLI 不可用时退回 curl，凭证只在**调用那一刻**经环境变量注入，不落盘、不回显。
 
 ## 2. 出图前必须问人（逐项问，别甩大表）

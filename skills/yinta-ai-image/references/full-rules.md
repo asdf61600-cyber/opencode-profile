@@ -23,11 +23,11 @@ Authorization: Bearer <把你的凭证粘在这里>
 
 ## 2. 服务端地址与链路自检
 
-- 本文生成时服务端报的地址：`http://192.168.8.12:3000`（**以你实际访问的地址为准**，转发给别人前先确认这一行）。
+- 本文生成时服务端报的地址：`http://${PRIVATE_IP}:3000`（**以你实际访问的地址为准**，转发给别人前先确认这一行）。
 - 先跑一条只读自检，能返回 JSON 就说明链路通了：
 
 ```bash
-curl -s "http://192.168.8.12:3000/api/agent/capabilities" -H "Authorization: Bearer <把你的凭证粘在这里>"
+curl -s "http://${PRIVATE_IP}:3000/api/agent/capabilities" -H "Authorization: Bearer <把你的凭证粘在这里>"
 ```
 
 ## 3. 有 yinta 就先用它，curl 是兜底
@@ -37,7 +37,7 @@ curl -s "http://192.168.8.12:3000/api/agent/capabilities" -H "Authorization: Bea
 下面这几条命令来自清单的 `policy.loginCommands`，不是这里手抄的第二份菜单：
 
 ```bash
-yinta login --server http://192.168.8.12:3000   # 设备码登录：终端给授权码 → 浏览器里点授权 → 本机拿到凭证，CLI 全程不碰密码
+yinta login --server http://${PRIVATE_IP}:3000   # 设备码登录：终端给授权码 → 浏览器里点授权 → 本机拿到凭证，CLI 全程不碰密码
 yinta doctor   # 链路自检：地址 / 协议版本 / 总开关 / 额度 / 单价表 / 凭据文件位置与权限
 yinta gen -p "..." --dry-run   # 真出图；先加 --dry-run 只报价不发请求
 yinta skills install --target <agent>   # 把本文这份零凭据说明书装进某个 Agent 的 skills 目录
@@ -69,16 +69,16 @@ yinta skills install --target <agent>   # 把本文这份零凭据说明书装�
 ## 5. 参数只认清单，别凭记忆
 
 下面所有取值都是服务端**在这一刻**给的快照，后台随时可能改线路、上下架模型。
-能联网就先 `GET http://192.168.8.12:3000/api/agent/capabilities` 现查；查不到就问用户，**不许凭印象编一个模型名去试**。
+能联网就先 `GET http://${PRIVATE_IP}:3000/api/agent/capabilities` 现查；查不到就问用户，**不许凭印象编一个模型名去试**。
 
 ## 6. 能调的端点
 
-- **POST http://192.168.8.12:3000/api/v1/images/generations**（generations）
+- **POST http://${PRIVATE_IP}:3000/api/v1/images/generations**（generations）
     - Content-Type：application/json
     - 参数：prompt＝必填，画面描述 ｜ model＝选填，见 models；留空用后台默认线路 ｜ size＝选填，如 "2048x2048" 或 "16:9"
     - 返回：{ created, data: [ { b64_json } 或 { url } ] }
     - 单次出图：1 张
-- **POST http://192.168.8.12:3000/api/v1/images/edits**（edits）
+- **POST http://${PRIVATE_IP}:3000/api/v1/images/edits**（edits）
     - Content-Type：multipart/form-data
     - 参数：prompt＝必填 ｜ model＝选填 ｜ size＝选填 ｜ image＝参考图，可多张：image=…&image[]=…
     - 返回：同上
@@ -90,14 +90,14 @@ yinta skills install --target <agent>   # 把本文这份零凭据说明书装�
 
 ## 7. 图生图（有参考图时必须走 edits）
 
-- **端点**：`POST http://192.168.8.12:3000/api/v1/images/edits`
+- **端点**：`POST http://${PRIVATE_IP}:3000/api/v1/images/edits`
 - **Content-Type**：`multipart/form-data`（不要用 JSON 假装带了参考图）。
 - **字段**：`prompt` / `model` / `size` 同文生图；参考图用 `image`（单张）或多次 `image[]`（多张）。
 - **CLI**：`yinta gen --prompt "…" --ref /path/to.jpg`（出现 `--ref` 即自动改走 edits）。
 - **可直接跑的 multipart curl**：
 
 ```bash
-curl -X POST http://192.168.8.12:3000/api/v1/images/edits \
+curl -X POST http://${PRIVATE_IP}:3000/api/v1/images/edits \
   -H "Authorization: Bearer <把你的凭证粘在这里>" \
   -F "prompt=把这里换成画面描述" \
   -F "model=" \
@@ -156,11 +156,11 @@ curl -X POST http://192.168.8.12:3000/api/v1/images/edits \
 - 若看到 `REF_IMAGES_MISSING`：你调成了网页口 `POST /api/generate`——按第 7 节反例改回 `edits` + 真实文件重发。若响应里**根本没有 `code`**（如 multipart 解析失败），照 `error.message` 原文改请求。
 - 429 读响应头 `Retry-After`（秒），等满那么久再试，最多重试 3 次；还不行就把 code **原文**报给用户，**不许换个说法硬试、不许拆成多次小请求绕额度**。
 - 请求中途断线 / 你这侧超时：上游可能已经出图并计费（尝试即计量）。先让用户查调用流水或余额再决定要不要重发，**不许立刻原样连点**。
-- 你填的那把凭证自己的速率、并发、当日张数与金额，以及今天已经用了多少，调一次 `GET http://192.168.8.12:3000/api/agent/capabilities`（带你的凭证），返回里的 `quota` 段就是——本文不含这些，因为它们属于你。
+- 你填的那把凭证自己的速率、并发、当日张数与金额，以及今天已经用了多少，调一次 `GET http://${PRIVATE_IP}:3000/api/agent/capabilities`（带你的凭证），返回里的 `quota` 段就是——本文不含这些，因为它们属于你。
 
 ### 你这把凭证的具体上限
 
-本文不含凭证，所以不列具体数字。带凭证调一次 `GET http://192.168.8.12:3000/api/agent/capabilities`，返回里的 `quota` 段会给你：
+本文不含凭证，所以不列具体数字。带凭证调一次 `GET http://${PRIVATE_IP}:3000/api/agent/capabilities`，返回里的 `quota` 段会给你：
 - `rpm`：每分钟请求数
 - `maxConcurrent`：同时出图数
 - `dailyImages`：当日张数上限
@@ -170,10 +170,10 @@ curl -X POST http://192.168.8.12:3000/api/v1/images/edits \
 
 ## 13. 读后台台账（只有带这个权限的凭证才管，没有就直接跳过这一节）
 
-台账权限是管理员单独签发的一种凭证，**和出图权限是两回事**。你这把有没有，调一次 `GET http://192.168.8.12:3000/api/agent/ledger`（带你的凭证）就知道：403 且 `code` 是 `insufficient_scope` 说明没有，那就别再试，回去找管理员。
+台账权限是管理员单独签发的一种凭证，**和出图权限是两回事**。你这把有没有，调一次 `GET http://${PRIVATE_IP}:3000/api/agent/ledger`（带你的凭证）就知道：403 且 `code` 是 `insufficient_scope` 说明没有，那就别再试，回去找管理员。
 
-- `GET http://192.168.8.12:3000/api/agent/ledger` —— 全员台账汇总，和管理后台同一份数据、同一套算法。默认统计最近 30 天，换窗口用 `?days=90`，全部历史用 `?days=all`。返回 `totals`（人数/张数/占用字节/成本/价值/ROI 倍数/毛利率）、`byDay`、`byModel`、`points`（积分池与各组）、`users` 数组（每人：显示名、组、是否组长、积分余额、张数、占用、成本、价值）。
-- `GET http://192.168.8.12:3000/api/agent/ledger?view=records` —— 逐条出图记录，含提示词与图片地址。只看某人 `?username=某人`，不限时间 `?days=all`，翻页用 `?offset=`（返回里有 `total` / `nextOffset` / `hasMore`，`limit` 最大 200）。
+- `GET http://${PRIVATE_IP}:3000/api/agent/ledger` —— 全员台账汇总，和管理后台同一份数据、同一套算法。默认统计最近 30 天，换窗口用 `?days=90`，全部历史用 `?days=all`。返回 `totals`（人数/张数/占用字节/成本/价值/ROI 倍数/毛利率）、`byDay`、`byModel`、`points`（积分池与各组）、`users` 数组（每人：显示名、组、是否组长、积分余额、张数、占用、成本、价值）。
+- `GET http://${PRIVATE_IP}:3000/api/agent/ledger?view=records` —— 逐条出图记录，含提示词与图片地址。只看某人 `?username=某人`，不限时间 `?days=all`，翻页用 `?offset=`（返回里有 `total` / `nextOffset` / `hasMore`，`limit` 最大 200）。
 - **两个都只有 GET**。这两个口不花钱、不占你的当日出图张数，但也别拿它们当出图口用。
 - **逐条记录里刻意没有"这一张花了多少钱"**：成本只在汇总那一份的按人/按天/按模型三张账里，两边口径不同。用总成本除以条数摊到每条上是假数，不许这么算，也不许把两份数据拼成一张表报给人。
 - 台账里是同事的提示词、作品和成本。给人看之前先想清楚给谁看：**统计结论可以报，原始明细不要外发，更不要贴进任何公开页面或系统外的地方**。
@@ -193,11 +193,11 @@ curl -X POST http://192.168.8.12:3000/api/v1/images/edits \
 
 ```bash
 # 我名下有哪几块画布版面（拿 boardId 用）
-curl -s "http://192.168.8.12:3000/api/agent/canvas/boards" \
+curl -s "http://${PRIVATE_IP}:3000/api/agent/canvas/boards" \
   -H "Authorization: Bearer <把你的凭证粘在这里>"
 
 # 某一块版面的最新快照：节点、连线、每个节点上的提示词都在里面
-curl -s "http://192.168.8.12:3000/api/agent/canvas/board?boardId=?boardId=<第 1 条给的 boardId>" \
+curl -s "http://${PRIVATE_IP}:3000/api/agent/canvas/board?boardId=?boardId=<第 1 条给的 boardId>" \
   -H "Authorization: Bearer <把你的凭证粘在这里>"
 ```
 
@@ -207,7 +207,7 @@ curl -s "http://192.168.8.12:3000/api/agent/canvas/board?boardId=?boardId=<第 1
 ### 14.2 投一条「参考图 + 提示词 = 结果图」（这一条花钱）
 
 ```bash
-curl -s -X POST "http://192.168.8.12:3000/api/agent/canvas/compose" \
+curl -s -X POST "http://${PRIVATE_IP}:3000/api/agent/canvas/compose" \
   -H "Authorization: Bearer <把你的凭证粘在这里>" \
   -H "Content-Type: application/json" \
   -d '{"boardId":"<boardId>","referenceNodeIds":["<nodeId>"],"referenceImageUrls":["/uploads/…/a.png"],"prompt":"把材质换成磨砂玻璃","model":"","size":"1:1"}'
@@ -221,7 +221,7 @@ curl -s -X POST "http://192.168.8.12:3000/api/agent/canvas/compose" \
 ### 14.3 查这条跑到哪一步了（只读，不花钱）
 
 ```bash
-curl -s "http://192.168.8.12:3000/api/agent/canvas/job?jobId=?jobId=<第 14.2 条给的 jobId>" \
+curl -s "http://${PRIVATE_IP}:3000/api/agent/canvas/job?jobId=?jobId=<第 14.2 条给的 jobId>" \
   -H "Authorization: Bearer <把你的凭证粘在这里>"
 ```
 
@@ -255,9 +255,9 @@ curl -s "http://192.168.8.12:3000/api/agent/canvas/job?jobId=?jobId=<第 14.2 �
 ## 15. 视频生成：参数菜单与执行路径（要出视频先读这节）
 
 - **先说口径**：凭证通道的出图口（第 6/7 节）**不收视频模型**。视频执行走网页会话通道（卡片画布 / 无限画布 / PS 插件）；
-  只有当 AI 拿到用户本人的登录会话（与 PS 批量同场景）时，才用 `POST http://192.168.8.12:3000/api/generate` 提交、
-  `GET http://192.168.8.12:3000/api/tasks?taskId=` 轮进度。会话 token 是用户本人的登录态，**别发给别人**；没有会话就只回答参数问题，或引导用户去画布操作。
-- 现取启用视频型号：`GET http://192.168.8.12:3000/api/v1/models?kind=video`（凭证可调）。
+  只有当 AI 拿到用户本人的登录会话（与 PS 批量同场景）时，才用 `POST http://${PRIVATE_IP}:3000/api/generate` 提交、
+  `GET http://${PRIVATE_IP}:3000/api/tasks?taskId=` 轮进度。会话 token 是用户本人的登录态，**别发给别人**；没有会话就只回答参数问题，或引导用户去画布操作。
+- 现取启用视频型号：`GET http://${PRIVATE_IP}:3000/api/v1/models?kind=video`（凭证可调）。
 - 权限位（管理员开通，没开对应服务商全不可用）：即梦 Seedance＝`videoJimeng` ／ 闭源 LconAI＝`videoClosed` ／ 本机 MinimaxH3＝`videoLocal`。
 
 ### 15.1 视频型号菜单（服务端这一刻的快照，现查为准）
@@ -290,4 +290,4 @@ curl -s "http://192.168.8.12:3000/api/agent/canvas/job?jobId=?jobId=<第 14.2 �
 
 ---
 
-（本文由服务端从能力清单现生成：`GET http://192.168.8.12:3000/api/agent/skill.md`。后台改线路后重新下载一份即可，改手里这份文件不会改服务端。）
+（本文由服务端从能力清单现生成：`GET http://${PRIVATE_IP}:3000/api/agent/skill.md`。后台改线路后重新下载一份即可，改手里这份文件不会改服务端。）

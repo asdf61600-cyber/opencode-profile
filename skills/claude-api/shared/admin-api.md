@@ -108,7 +108,7 @@ client.beta.organization.users.update("user_...", role="developer")
 client.beta.organization.users.remove("user_...")
 
 # Invite someone
-client.beta.organization.invites.create(email="user@example.com", role="developer")
+client.beta.organization.invites.create(email="${EMAIL}", role="developer")
 
 # Create a workspace and add a member to it
 ws = client.beta.organization.workspaces.create(name="Production")

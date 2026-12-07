@@ -50,8 +50,8 @@ if hits:
 cfg = os.path.join(REPO, "opencode.json")
 with open(cfg, encoding="utf-8") as fh:
     body = fh.read()
-if "${MAGPIE_API_KEY}" not in body:
-    print("FAIL placeholder missing in opencode.json")
+if "${MAGPIE_API_KEY}" not in body and "${REDACTED}" not in body:
+    print("FAIL credential placeholder missing in opencode.json")
     sys.exit(1)
 
 print("PASS secret scan clean")

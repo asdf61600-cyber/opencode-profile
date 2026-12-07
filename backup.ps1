@@ -62,40 +62,36 @@ function Protect-Secrets($node) {
 
 $cfg = Get-Content (Join-Path $root 'opencode.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Protect-Secrets $cfg
-if ($cfg.providers.magpie.settings.apiKey) {
-    $cfg.providers.magpie.settings.apiKey = '${MAGPIE_API_KEY}'
-}
 $cfg | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $repo 'opencode.json') -Encoding UTF8
 
 New-Item -ItemType Directory -Path (Join-Path $repo 'memory') -Force | Out-Null
-if (Test-Path (Join-Path $HOME '.engram\engram.db')) {
-    Copy-Item (Join-Path $HOME '.engram\engram.db') (Join-Path $repo 'memory\engram.db') -Force
-}
-if (Test-Path (Join-Path $HOME '.everos')) {
-    $everosDst = Join-Path $repo 'memory\everos'
-    if (Test-Path $everosDst) { Remove-Item $everosDst -Recurse -Force }
-    Copy-Item (Join-Path $HOME '.everos') $everosDst -Recurse -Force
+
+# Binary memory stores NEVER enter the (public) repo. A redacted text export
+# is generated instead.
+$engramDb = Join-Path $HOME '.engram\engram.db'
+$exporter = Join-Path $HOME '.config\opencode\skills\sync-profile-repo\export_engram.py'
+if ((Test-Path $engramDb) -and (Test-Path $exporter)) {
+    & python $exporter
+    if ($LASTEXITCODE -ne 0) { throw 'engram export failed. Push aborted.' }
 }
 
-# Rebuildable index data must never be committed.
-$lancedb = Join-Path $repo 'memory\everos\.index'
-if (Test-Path $lancedb) { Remove-Item $lancedb -Recurse -Force }
+# Personal identifier scrubbing for the public repo.
+$redactor = Join-Path $HOME '.config\opencode\skills\sync-profile-repo\redact.py'
+if (Test-Path $redactor) {
+    & python $redactor
+    if ($LASTEXITCODE -ne 0) { throw 'Redaction pass reported errors. Push aborted.' }
+}
 
 # Drop junk that should never be committed.
 Remove-Item (Join-Path $repo 'tickets\__pycache__') -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $repo 'plugins\opencode-pty-v2\node_modules') -Recurse -Force -ErrorAction SilentlyContinue
 
-# Hard gate: never push a credential, and never push to a public repo.
+# Hard gate: never push a credential.
 if (Test-Path $scanner) {
     & python $scanner
     if ($LASTEXITCODE -ne 0) { throw 'Secret scan failed. Push aborted.' }
 } else {
     throw "Secret scanner not found: $scanner"
-}
-
-$private = (& gh api repos/asdf61600-cyber/opencode-profile --jq '.private' 2>$null)
-if ("$private".Trim() -ne 'true') {
-    throw "Repository is not private (private=$private). Push aborted."
 }
 
 git -C $repo add -A

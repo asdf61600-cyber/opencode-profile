@@ -5,7 +5,7 @@
       "key": "sh",
       "label": "上海站",
       "tag": "上海站-30.46",
-      "server": "http://192.168.30.46:3000",
+      "server": "http://${PRIVATE_IP}:3000",
       "token": "yinta_V0KC84RJ_WZp9Oc9U-RQMWJVk4iKyDW2KHRyzL3vEYfmlMkg7FYM",
       "ledger_ok": true,
       "note": "台账完整，可直接用台账口径"
@@ -14,7 +14,7 @@
       "key": "gz",
       "label": "广州站",
       "tag": "广州站8.12",
-      "server": "http://192.168.8.12:3000",
+      "server": "http://${PRIVATE_IP}:3000",
       "token": "yinta_JYTQQPDH_pUTbu86Dg6K_aj_rY3A5POpDoGrivt7DSQfeVSz-KlQ",
       "ledger_ok": false,
       "note": "台账缺 2026-09-23~11-29 写入，必须用出图记录口径"

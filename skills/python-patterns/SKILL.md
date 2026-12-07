@@ -328,7 +328,7 @@ class User:
 user = User(
     id="123",
     name="Alice",
-    email="alice@example.com"
+    email="${EMAIL}"
 )
 ```
 
