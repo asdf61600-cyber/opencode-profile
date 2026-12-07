@@ -11,7 +11,7 @@ description: 用本人钉钉号发消息（文字/图片/收藏表情包/文件�
 3. **找人**：
    - 先 `dws contact user search --query "<名字>"`。
    - 若报 `PAT_ORG_POLICY_DENIED`（通讯录被策略拦），改用 `dws chat search --keyword` 找群 → `dws chat group members --id <群ID>` 拉成员（**v1.0.70 没有 `list` 子命令**），按 `memberNick`/`memberEmpName` 匹配，取 `openDingtalkId`。
-   - **同名多人必须列出来让我选**（例：公司有两个「陈家俊」，一个带（Syl）后缀）。用 `question` 工具给选项，每项含：昵称、所在群、最近是否聊过。判断权重：**最近有对话 > 同业务群 > 昵称带后缀 > 只在大群**。
+   - **同名多人必须列出来让我选**（例：公司有两个「${COLLEAGUE}」，一个带（Syl）后缀）。用 `question` 工具给选项，每项含：昵称、所在群、最近是否聊过。判断权重：**最近有对话 > 同业务群 > 昵称带后缀 > 只在大群**。
    - 只找到 1 个但昵称带后缀（如「（Syl）」）→ 提示我确认是不是本人。
 4. **发送**：
    - 文字：`dws chat message send --open-dingtalk-id <id> --content "<内容>" --ai-tag=false -y`

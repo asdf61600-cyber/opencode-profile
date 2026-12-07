@@ -7,7 +7,7 @@ license: MIT
 # 同步 OpenCode 个人档案到私有仓库
 
 > 仓库：`asdf61600-cyber/opencode-profile`（私有）
-> 本机仓库目录：`C:\Users\Administrator\opencode-profile`
+> 本机仓库目录：`C:\Users\${USER}\opencode-profile`
 > 新机还原脚本：仓库根目录 `restore.ps1`
 
 ## 什么时候用
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File .\restore.ps1
 
 ```
 仓库：https://github.com/asdf61600-cyber/opencode-profile （私有）
-本机：C:\Users\Administrator\opencode-profile
+本机：C:\Users\${USER}\opencode-profile
 这次同步：xxx 个文件，新增/修改 xxx
 脱敏：service.json、evomap-node.json 已排除；apiKey 已替换为占位符
 新机还原：clone 后跑 restore.ps1，再填密钥 + npm install + 重启

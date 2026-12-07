@@ -49,6 +49,10 @@ function Protect-Secrets($node) {
         foreach ($p in @($node.PSObject.Properties)) {
             if ($p.Name -match '(?i)api_?key|token|secret|password|passwd') {
                 $p.Value = '${REDACTED}'
+            } elseif ($p.Value -is [string]) {
+                # Redact the Windows user name from paths; restore.ps1 users
+                # adapt these lines anyway (different machine = different user).
+                $p.Value = $p.Value -replace '(?i)[A-Za-z]:\\Users\\[^\\]+', 'C:\Users\${USER}'
             } else {
                 Protect-Secrets $p.Value
             }

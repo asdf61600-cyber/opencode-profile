@@ -6,7 +6,7 @@
     1) POST /api/v2/memory/flush（EverOS 1.7.1 必须带 session_id，没有“全部 flush”接口；
        默认从最近 7 天的 memory Markdown 里发现 session_id，最多 $MaxFlushSessions 个，
        也可用 -FlushSessionId 指定，或 -SkipFlush 跳过）
-    2) robocopy C:\Users\Administrator\.everos\opencode -> <Archive>\everos\<stamp>\opencode
+    2) robocopy C:\Users\${USER}\.everos\opencode -> <Archive>\everos\<stamp>\opencode
     3) memory-backup.ps1（engram JSON + DB 快照）
     4) memory-forget.py --mode report
 
@@ -15,9 +15,9 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Archive          = 'C:\Users\Administrator\.memory-archive',
+    [string]$Archive          = 'C:\Users\${USER}\.memory-archive',
     [string]$EverOSBase       = 'http://127.0.0.1:8000',
-    [string]$EverOSMemory     = 'C:\Users\Administrator\.everos\opencode',
+    [string]$EverOSMemory     = 'C:\Users\${USER}\.everos\opencode',
     [string]$EverOSApp        = 'opencode',
     [string]$EverOSProject    = 'default',
     [string]$FlushSessionId   = '',

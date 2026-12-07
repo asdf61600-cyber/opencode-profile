@@ -44,7 +44,7 @@ license: MIT
 |---|---|
 | 名字 | `opencode-profile` |
 | 地址 | `https://github.com/账号/opencode-profile` |
-| 路径 | `C:\Users\你\opencode-profile` |
+| 路径 | `C:\Users\${USER}\opencode-profile` |
 | 一步操作 | 打开链接登录即可 / 运行 `restore.ps1` |
 
 判断标准：对方只读这一段，能不能立刻打开或运行。不能，就是没交付。

@@ -285,7 +285,7 @@ def test_parse_confidence_preserves_valid_range(confidence):
 @pytest.mark.unit
 @pytest.mark.parametrize("value", [
     "line one\nline two", "tab\tvalue", "carriage\rreturn",
-    'when writing "quoted" text', r"C:\Users\name", "caf\u00e9",
+    'when writing "quoted" text', r"C:\Users\${USER}", "caf\u00e9",
     r"literal\ntext", "line\n---\nid: other\n---", "control\x01value",
 ])
 def test_quoted_instinct_strings_roundtrip(value: str) -> None:

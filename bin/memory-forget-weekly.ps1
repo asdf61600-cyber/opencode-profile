@@ -9,7 +9,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Archive = 'C:\Users\Administrator\.memory-archive'
+    [string]$Archive = 'C:\Users\${USER}\.memory-archive'
 )
 
 $ErrorActionPreference = 'Continue'

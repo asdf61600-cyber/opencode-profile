@@ -1,11 +1,11 @@
 [2026-12-06 06:00:01] ===== AIHOT-Daily start (stamp=20261206-060001) =====
-[2026-12-06 06:00:01] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
-[2026-12-06 06:00:01] script=C:\Users\Administrator\.opencode\bin\aihot-daily.py
-[2026-12-06 06:00:01] news=C:\Users\Administrator\.config\opencode\news
-[2026-12-06 06:00:01] log=C:\Users\Administrator\.config\opencode\news\runs\20261206-060001.log
+[2026-12-06 06:00:01] python=C:\Users\${USER}\AppData\Local\Programs\Python\Python312\python.exe
+[2026-12-06 06:00:01] script=C:\Users\${USER}\.opencode\bin\aihot-daily.py
+[2026-12-06 06:00:01] news=C:\Users\${USER}\.config\opencode\news
+[2026-12-06 06:00:01] log=C:\Users\${USER}\.config\opencode\news\runs\20261206-060001.log
 [2026-12-06 06:00:02] [OK] date=2026-12-06 latest=7 hot=10 daily=yes summary=10
-[2026-12-06 06:00:02] report=C:\Users\Administrator\.config\opencode\news\2026-12-06.md
-[2026-12-06 06:00:02] latest=C:\Users\Administrator\.config\opencode\news\latest.md
-[2026-12-06 06:00:02] summary=C:\Users\Administrator\.config\opencode\news\summary-2026-12-06.md
+[2026-12-06 06:00:02] report=C:\Users\${USER}\.config\opencode\news\2026-12-06.md
+[2026-12-06 06:00:02] latest=C:\Users\${USER}\.config\opencode\news\latest.md
+[2026-12-06 06:00:02] summary=C:\Users\${USER}\.config\opencode\news\summary-2026-12-06.md
 [2026-12-06 06:00:02] [OK] exit=0：成功，日报已生成
 [2026-12-06 06:00:02] ===== AIHOT-Daily done =====

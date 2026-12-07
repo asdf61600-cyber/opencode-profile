@@ -12,7 +12,7 @@ description: 导出 YINTA AI 视觉系统（上海 30.46 + 广州 8.12）任意�
 ## 快速用法
 
 ```powershell
-python -X utf8 "C:\Users\Administrator\.config\opencode\skills\yinta-usage-report\scripts\export.py" --start 2026-11-16 --end 2026-11-30
+python -X utf8 "C:\Users\${USER}\.config\opencode\skills\yinta-usage-report\scripts\export.py" --start 2026-11-16 --end 2026-11-30
 ```
 
 - 默认输出到 `E:\视觉中台\2027\Q1`，文件名 `视觉系统使用统计_<起>_<止>_两站真合并_导出于<YYYYMMDD-HHMM>.xlsx`（带导出时间戳，避免同区间多次导出混淆）

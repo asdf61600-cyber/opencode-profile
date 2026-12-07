@@ -74,7 +74,7 @@
 
       <Command>wscript.exe</Command>
 
-      <Arguments>//nologo "C:\Users\Administrator\.opencode\bin\silent-launch.vbs" "C:\Users\Administrator\.opencode\bin\memory-dream-nightly.ps1"</Arguments>
+      <Arguments>//nologo "C:\Users\${USER}\.opencode\bin\silent-launch.vbs" "C:\Users\${USER}\.opencode\bin\memory-dream-nightly.ps1"</Arguments>
 
     </Exec>
 

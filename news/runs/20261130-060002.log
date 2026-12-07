@@ -1,8 +1,8 @@
 [2026-11-30 06:00:02] ===== AIHOT-Daily start (stamp=20261130-060002) =====
-[2026-11-30 06:00:02] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
-[2026-11-30 06:00:02] script=C:\Users\Administrator\.opencode\bin\aihot-daily.py
-[2026-11-30 06:00:02] news=C:\Users\Administrator\.config\opencode\news
-[2026-11-30 06:00:02] log=C:\Users\Administrator\.config\opencode\news\runs\20261130-060002.log
+[2026-11-30 06:00:02] python=C:\Users\${USER}\AppData\Local\Programs\Python\Python312\python.exe
+[2026-11-30 06:00:02] script=C:\Users\${USER}\.opencode\bin\aihot-daily.py
+[2026-11-30 06:00:02] news=C:\Users\${USER}\.config\opencode\news
+[2026-11-30 06:00:02] log=C:\Users\${USER}\.config\opencode\news\runs\20261130-060002.log
 [2026-11-30 06:00:02] [FAIL] �ؼ��ӿڻ�ȡʧ�ܣ�HTTP 406��δд�κ��ļ���
 [2026-11-30 06:00:02] [FAIL] exit=2：网络失败（未写半成品）
 [2026-11-30 06:00:02] ===== AIHOT-Daily done =====

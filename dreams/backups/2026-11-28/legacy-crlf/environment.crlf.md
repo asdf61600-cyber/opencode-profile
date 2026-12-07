@@ -23,8 +23,8 @@ sources:
 
 ## OpenCode 配置位置
 
-- 主配置：`C:\Users\Administrator\.config\opencode\opencode.json`（providers/mcp/servers）。
-- 长期记忆文件：`C:\Users\Administrator\.config\opencode\AGENTS.md`（每会话自动加载）。
+- 主配置：`C:\Users\${USER}\.config\opencode\opencode.json`（providers/mcp/servers）。
+- 长期记忆文件：`C:\Users\${USER}\.config\opencode\AGENTS.md`（每会话自动加载）。
 - 自定义命令：`~/.config/opencode/commands/`（如 `memory-reflect.md`）。
 - 外部知识库：`~/.config/opencode/references/agent-memory-orchestration.md`（269 个记忆/编排仓库 + 精选）。
 - 备份：`opencode.json.bak-*` / `service.json` 同目录。

@@ -24,8 +24,8 @@ sources:
 
 ## OpenCode 配置位置
 
-- 主配置：`C:\Users\Administrator\.config\opencode\opencode.json`（providers/mcp/servers）。
-- 长期记忆文件：`C:\Users\Administrator\.config\opencode\AGENTS.md`（每会话自动加载）。
+- 主配置：`C:\Users\${USER}\.config\opencode\opencode.json`（providers/mcp/servers）。
+- 长期记忆文件：`C:\Users\${USER}\.config\opencode\AGENTS.md`（每会话自动加载）。
 - 自定义命令：`~/.config/opencode/commands/`（如 `memory-reflect.md`）。
 - 外部知识库：`~/.config/opencode/references/agent-memory-orchestration.md`（269 个记忆/编排仓库 + 精选）。
 - 备份：`opencode.json.bak-*` / `service.json` 同目录。
@@ -40,6 +40,6 @@ sources:
 
 ## compaction-memory 插件（2026-11-27 起）
 
-- 插件：`C:\Users\Administrator\.config\opencode\plugins\compaction-memory.js`（OpenCode 自动发现，无需写 opencode.json）。
-- 快照：`C:\Users\Administrator\.config\opencode\compaction-snapshots\<session>.md` 与 `.json`；同目录 `status.json`（`ok:true` = hook 已注册）。
+- 插件：`C:\Users\${USER}\.config\opencode\plugins\compaction-memory.js`（OpenCode 自动发现，无需写 opencode.json）。
+- 快照：`C:\Users\${USER}\.config\opencode\compaction-snapshots\<session>.md` 与 `.json`；同目录 `status.json`（`ok:true` = hook 已注册）。
 - 作用：压缩前提取文件路径、目录、工具调用、用户指令并按 session 累积合并，避免默认压缩摘要丢失关键信息（engram#3, 2026-11-27）。

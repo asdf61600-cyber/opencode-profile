@@ -22,10 +22,10 @@
                                 "browse":  {
                                                "type":  "local",
                                                "command":  [
-                                                               "C:\\Users\\Administrator\\.local\\bin\\browse.exe",
+                                                               "C:\\Users\\${USER}\\.local\\bin\\browse.exe",
                                                                "mcp"
                                                            ],
-                                               "cwd":  "C:\\Users\\Administrator",
+                                               "cwd":  "C:\\Users\\${USER}",
                                                "pool":  true,
                                                "environment":  {
                                                                    "OPENCODE_BROWSER_RUNTIME":  "auto-update"
@@ -34,7 +34,7 @@
                                 "engram":  {
                                                "type":  "local",
                                                "command":  [
-                                                               "C:\\Users\\Administrator\\.opencode\\bin\\engram.exe",
+                                                               "C:\\Users\\${USER}\\.opencode\\bin\\engram.exe",
                                                                "mcp",
                                                                "--tools=agent"
                                                            ],
@@ -43,8 +43,8 @@
                                 "everos":  {
                                                "type":  "local",
                                                "command":  [
-                                                               "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-                                                               "C:\\Users\\Administrator\\.opencode\\bin\\everos-mcp-keyword.py"
+                                                               "C:\\Users\\${USER}\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                               "C:\\Users\\${USER}\\.opencode\\bin\\everos-mcp-keyword.py"
                                                            ],
                                                "enabled":  true,
                                                "environment":  {

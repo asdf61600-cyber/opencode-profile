@@ -25,11 +25,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-DEFAULT_ENGRAM = r"C:\Users\Administrator\.opencode\bin\engram.exe"
-DEFAULT_DB = r"C:\Users\Administrator\.engram\engram.db"
-DEFAULT_ARCHIVE = r"C:\Users\Administrator\.memory-archive"
-DEFAULT_KEEP = r"C:\Users\Administrator\.opencode\bin\memory-keep.json"
-BACKUP_PS1 = r"C:\Users\Administrator\.opencode\bin\memory-backup.ps1"
+DEFAULT_ENGRAM = r"C:\Users\${USER}\.opencode\bin\engram.exe"
+DEFAULT_DB = r"C:\Users\${USER}\.engram\engram.db"
+DEFAULT_ARCHIVE = r"C:\Users\${USER}\.memory-archive"
+DEFAULT_KEEP = r"C:\Users\${USER}\.opencode\bin\memory-keep.json"
+BACKUP_PS1 = r"C:\Users\${USER}\.opencode\bin\memory-backup.ps1"
 POWERSHELL = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 
 L0_TYPES = {"preference"}

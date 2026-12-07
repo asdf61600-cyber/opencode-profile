@@ -17,7 +17,7 @@
 
 ### 完整可用模板（本周视觉出图量，Tabs 表格+图表）
 
-`C:\Users\Administrator\AppData\Local\Temp\opencode\card-visual.json`（含 3 条消息：createSurface / updateDataModel / updateComponents）。组件树用 Tabs 包 Table 与 Chart，页脚 Markdown。换数据只需改 updateDataModel 里的 `rows`/`table.data`/`chart.data`。
+`C:\Users\${USER}\AppData\Local\Temp\opencode\card-visual.json`（含 3 条消息：createSurface / updateDataModel / updateComponents）。组件树用 Tabs 包 Table 与 Chart，页脚 Markdown。换数据只需改 updateDataModel 里的 `rows`/`table.data`/`chart.data`。
 
 ### 完整发送流程
 

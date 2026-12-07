@@ -19,9 +19,9 @@ import sys
 
 DEFAULT_REPO = os.path.expanduser(r"~\opencode-profile")
 
-TEXT_EXT = {".md", ".txt", ".json", ".jsonl", ".ps1", ".py", ".js", ".yml", ".yaml", ".cmd", ".vbs", ".ini"}
+TEXT_EXT = {".md", ".txt", ".json", ".jsonl", ".ps1", ".py", ".js", ".yml", ".yaml", ".cmd", ".vbs", ".ini", ".xml", ".log"}
 
-# Skip these trees entirely.
+# Files that are pure logs or machine exports: redact but don't fail if they vanish.
 SKIP_DIRS = {".git", "node_modules", "vendor", "__pycache__", ".index"}
 
 PRIVATE_IP = re.compile(
@@ -41,6 +41,9 @@ REPLACEMENTS = [
     (DINGTALK_ID, "${DINGTALK_ID}"),
 ]
 
+# Windows user name inside paths (run after generic rules).
+USER_PATH = re.compile(r"[A-Za-z]:\\Users\\[^\\\"'\s|]+")
+
 
 def redact_text(text):
     hits = []
@@ -54,6 +57,11 @@ def redact_text(text):
         return f'{m.group(1)}${{DINGTALK_ID}}{m.group(3)}'
 
     text = DINGTALK_FIELD.sub(field_sub, text)
+
+    for m in USER_PATH.finditer(text):
+        hits.append(("${USER}", m.group(0)))
+    text = USER_PATH.sub(lambda m: m.group(0).split("\\")[0] + "\\Users\\${USER}", text)
+
     return text, hits
 
 

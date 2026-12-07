@@ -1,7 +1,7 @@
 [2026-12-02 03:30:02] ===== MemoryDream-Nightly start (stamp=20261202-033002) =====
-[2026-12-02 03:30:02] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
-[2026-12-02 03:30:02] script=C:\Users\Administrator\.opencode\bin\memory-dream.py
-[2026-12-02 03:30:02] log=C:\Users\Administrator\.config\opencode\dreams\runs\20261202-033002.log
+[2026-12-02 03:30:02] python=C:\Users\${USER}\AppData\Local\Programs\Python\Python312\python.exe
+[2026-12-02 03:30:02] script=C:\Users\${USER}\.opencode\bin\memory-dream.py
+[2026-12-02 03:30:02] log=C:\Users\${USER}\.config\opencode\dreams\runs\20261202-033002.log
 [2026-12-02 03:30:02] [gate] 新增记忆 0 条（engram 0 + EverOS 0），要求 >= 5 条
 [2026-12-02 03:30:02] [gate] 跳过：不写 inbox、不改页面、不更新 state
 [2026-12-02 03:30:02] [OK] exit=0：正常或按门槛跳过（未改记忆库）

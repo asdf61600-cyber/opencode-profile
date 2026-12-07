@@ -11,9 +11,9 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Archive  = 'C:\Users\Administrator\.memory-archive',
-    [string]$Engram   = 'C:\Users\Administrator\.opencode\bin\engram.exe',
-    [string]$Database = 'C:\Users\Administrator\.engram\engram.db',
+    [string]$Archive  = 'C:\Users\${USER}\.memory-archive',
+    [string]$Engram   = 'C:\Users\${USER}\.opencode\bin\engram.exe',
+    [string]$Database = 'C:\Users\${USER}\.engram\engram.db',
     [string]$Stamp    = ''
 )
 
