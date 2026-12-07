@@ -63,6 +63,7 @@
 - 交付型回复末尾加两行自曝（ponytail 融合条款）：**跳过：X、Y（原因）／风险：Z（发生条件）**。
 - 能写成检查器的重复错误，优先写检查器，不先加规则。
 - 进化路线与进度：`~/.config/opencode/memory-pages/evolution-charter.md`；大任务前先读，完成后更新状态。
+- **异地备份（2026-12-07）**：私人仓库 `https://github.com/asdf61600-cyber/opencode-profile`（私有）存规则/记忆/技能/子 Agent/命令，密钥已脱敏、`service.json` 与 `evomap-node.json` 永不入库。换机还原：clone 后跑 `restore.ps1`；日常更新跑 `backup.ps1`。仓库里的 `AGENTS.md` 是快照，改完本机后要重跑备份才会同步。
 
 ### 上下文与 Token 纪律（极简版，2026-12-02）
 > 取自 OpenRouter「降低 Agent token」实测，只吸收零风险的习惯，不动配置/不改插件。
