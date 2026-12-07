@@ -41,6 +41,11 @@ Check 'apiKey placeholder replaced (no ${MAGPIE_API_KEY} left)' {
     -not ($raw -match '\$\{MAGPIE_API_KEY\}')
 }
 
+Check 'repository is PRIVATE (never public)' {
+    $v = & gh api repos/asdf61600-cyber/opencode-profile --jq '.private' 2>$null
+    "$v".Trim() -eq 'true'
+}
+
 Check 'skills directory present' { Test-Path (Join-Path $ProfileDir 'skills') }
 
 Check 'superpowers installed' {

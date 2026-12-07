@@ -85,12 +85,17 @@ if (Test-Path $lancedb) { Remove-Item $lancedb -Recurse -Force }
 Remove-Item (Join-Path $repo 'tickets\__pycache__') -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $repo 'plugins\opencode-pty-v2\node_modules') -Recurse -Force -ErrorAction SilentlyContinue
 
-# Hard gate: never push a credential.
+# Hard gate: never push a credential, and never push to a public repo.
 if (Test-Path $scanner) {
     & python $scanner
     if ($LASTEXITCODE -ne 0) { throw 'Secret scan failed. Push aborted.' }
 } else {
     throw "Secret scanner not found: $scanner"
+}
+
+$private = (& gh api repos/asdf61600-cyber/opencode-profile --jq '.private' 2>$null)
+if ("$private".Trim() -ne 'true') {
+    throw "Repository is not private (private=$private). Push aborted."
 }
 
 git -C $repo add -A

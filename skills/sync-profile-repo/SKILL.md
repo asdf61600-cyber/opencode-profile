@@ -20,7 +20,7 @@ license: MIT
 
 1. **绝不上传真密钥**：`service.json`、`evomap-node.json` 永不入库；`opencode.json` 的 `apiKey` 一律替换为 `${MAGPIE_API_KEY}`。
 2. **上传前必须扫一遍**：`ghp_`、`github_pat_`、`sk-`、`"password": "..."` 任何命中就停下，先脱敏再传。
-3. **仓库必须保持私有**：推送前 `gh repo view --json visibility` 确认是 `PRIVATE`。
+3. **仓库必须保持私有**：推送前 `gh api repos/.../--jq .private` 必须是 `true`。注意 `gh repo view --json visibility` 在部分版本会返回错误值，**不要用它判断可见性**（2026-12-07 实际踩坑：仓库被建成 PUBLIC 却显示 PRIVATE，公开约 70 分钟）。
 4. **交付物必须给地址**：汇报第一段给出仓库 URL + 本机路径 + 一句怎么用，不给等于没交付。
 5. **不删本地任何文件**：同步是复制，不是移动。
 

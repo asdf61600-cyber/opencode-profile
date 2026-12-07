@@ -63,6 +63,7 @@
 - 没有证据不宣布完成；只测一部分就说「检查过的部分正常」。
 - 交付型回复末尾加两行自曝（ponytail 融合条款）：**跳过：X、Y（原因）／风险：Z（发生条件）**。
 - 能写成检查器的重复错误，优先写检查器，不先加规则。
+- **改仓库可见性后必须验证（2026-12-07）**：`gh repo create` 用 `--private` 仍可能建成 PUBLIC；`gh repo view --json visibility` 会返回错误值。唯一可信的判断是 `gh api repos/<owner>/<repo> --jq .private` 返回 `true`。已写进 `backup.ps1` 和 `verify.ps1` 作为硬闸门。
 - 进化路线与进度：`~/.config/opencode/memory-pages/evolution-charter.md`；大任务前先读，完成后更新状态。
 - **异地备份（2026-12-07）**：私人仓库 `https://github.com/asdf61600-cyber/opencode-profile`（私有）存规则/记忆/技能/子 Agent/命令，密钥已脱敏、`service.json` 与 `evomap-node.json` 永不入库。**本机工作副本：`C:\Users\Administrator\opencode-profile`**。换机还原：clone 后跑 `restore.ps1`；日常更新**用技能 `sync-profile-repo`**（主人说「同步仓库记忆」就执行它），不要重写流程。仓库里的 `AGENTS.md` 是快照，改完本机后要重跑备份才会同步。
 
