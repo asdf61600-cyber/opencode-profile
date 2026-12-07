@@ -20,17 +20,19 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dest = $TargetDir
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$isRealTarget = ($dest -eq (Join-Path $HOME '.config\opencode'))
 
 Write-Host "Source: $repo"
 Write-Host "Target: $dest"
 
 if (Test-Path $dest) {
-    if ($dest -eq (Join-Path $HOME '.config\opencode')) {
+    if ($isRealTarget) {
         $backup = "$dest.bak-$stamp"
         Write-Host "Backing up current profile -> $backup"
         Copy-Item $dest $backup -Recurse -Force
     } else {
-        Write-Host 'Custom target: copying into it as-is (no backup).'
+        Write-Host 'Custom target: replacing contents (no backup).'
+        Get-ChildItem $dest -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
 
@@ -60,44 +62,67 @@ foreach ($item in $items) {
 
 # Global instruction file referenced by opencode.json -> instructions.
 $claudeSrc = Join-Path $repo 'claude\CLAUDE.md'
-$claudeDst = Join-Path $HOME '.claude\CLAUDE.md'
+$claudeDst = if ($isRealTarget) {
+    Join-Path $HOME '.claude\CLAUDE.md'
+} else {
+    Join-Path $dest 'claude\CLAUDE.md'
+}
 if (Test-Path $claudeSrc) {
     New-Item -ItemType Directory -Path (Split-Path -Parent $claudeDst) -Force | Out-Null
-    if (Test-Path $claudeDst) {
+    if ((Test-Path $claudeDst) -and $isRealTarget) {
         Copy-Item $claudeDst "$claudeDst.bak-$stamp" -Force
     }
     Copy-Item $claudeSrc $claudeDst -Force
-    Write-Host '  restored ~/.claude/CLAUDE.md'
+    Write-Host "  restored $claudeDst"
 } else {
     Write-Host '  [warn] claude/CLAUDE.md missing in repo; global instructions will be absent.'
 }
 
 $engramSrc = Join-Path $repo 'memory\engram.db'
 if (Test-Path $engramSrc) {
-    New-Item -ItemType Directory -Path (Join-Path $HOME '.engram') -Force | Out-Null
-    Copy-Item $engramSrc (Join-Path $HOME '.engram\engram.db') -Force
-    Write-Host '  restored engram.db'
+    $engramDst = if ($isRealTarget) {
+        Join-Path $HOME '.engram\engram.db'
+    } else {
+        Join-Path $dest 'engram\engram.db'
+    }
+    New-Item -ItemType Directory -Path (Split-Path -Parent $engramDst) -Force | Out-Null
+    Copy-Item $engramSrc $engramDst -Force
+    Write-Host "  restored $engramDst"
 }
 
 $everosSrc = Join-Path $repo 'memory\everos'
 if (Test-Path $everosSrc) {
-    if (Test-Path (Join-Path $HOME '.everos')) { Remove-Item (Join-Path $HOME '.everos') -Recurse -Force }
-    Copy-Item $everosSrc (Join-Path $HOME '.everos') -Recurse -Force
-    Write-Host '  restored everos (index will be rebuilt by EverOS)'
+    if (-not $isRealTarget) {
+        $everosDst = Join-Path $dest 'everos'
+        if (Test-Path $everosDst) { Remove-Item $everosDst -Recurse -Force }
+        Copy-Item $everosSrc $everosDst -Recurse -Force
+        Write-Host "  restored $everosDst (index will be rebuilt by EverOS)"
+    } else {
+        Write-Host '  [skip] EverOS data: stop the EverOS service first, then copy memory/everos manually.'
+        Write-Host '         (removing a running EverOS index fails and can corrupt it)'
+    }
 }
 
 # Production scripts + scheduled tasks.
 $binSrc = Join-Path $repo 'bin'
 if (Test-Path $binSrc) {
-    $binDst = Join-Path $HOME '.opencode\bin'
+    $binDst = if ($isRealTarget) {
+        Join-Path $HOME '.opencode\bin'
+    } else {
+        Join-Path $dest 'bin'
+    }
     New-Item -ItemType Directory -Path $binDst -Force | Out-Null
     Get-ChildItem $binSrc -File | ForEach-Object {
         Copy-Item $_.FullName (Join-Path $binDst $_.Name) -Force
     }
-    Write-Host '  restored ~/.opencode/bin scripts'
+    $taskSrc = Join-Path $binSrc 'scheduled-tasks'
+    if (Test-Path $taskSrc) {
+        Copy-Item $taskSrc (Join-Path $binDst 'scheduled-tasks') -Recurse -Force
+    }
+    Write-Host "  restored $binDst"
 }
 
-if (-not $SkipTasks) {
+if (-not $SkipTasks -and $isRealTarget) {
     $taskDir = Join-Path $repo 'bin\scheduled-tasks'
     if (Test-Path $taskDir) {
         Get-ChildItem $taskDir -Filter '*.xml' | ForEach-Object {
