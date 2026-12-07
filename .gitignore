@@ -16,3 +16,6 @@ evomap-node.json
 # rebuilt on the new machine
 node_modules/
 vendor/
+
+# rebuildable index, never commit
+memory/everos/.index/

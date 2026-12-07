@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "updated_at": "2026-11-27",
+  "description": "engram \u6c38\u4e0d\u81ea\u52a8\u5220\u9664\u6e05\u5355\uff08L0\uff09\u3002memory-forget.py \u8bfb\u53d6 ids / topic_keys / entries[]\uff1bkeywords \u53ea\u5339\u914d topic_key \u548c title\uff0c\u7528\u4e8e\u5728\u6b63\u5f0f topic_key \u843d\u5730\u524d\u5148\u4fdd\u62a4\u3002\u672c\u6587\u4ef6\u4ec5\u542b ASCII\uff08\\uXXXX \u8f6c\u4e49\uff09\uff0c\u4e0d\u4f1a\u88ab Windows \u4ee3\u7801\u9875\u7834\u574f\u3002",
+  "encoding_note": "ASCII-only on purpose: PowerShell 5.1 mis-decodes UTF-8 without BOM as ANSI.",
+  "ids": [],
+  "topic_keys": [
+    "identity/preferred-address",
+    "preference/language",
+    "preference/environment",
+    "config/magpie-gateway"
+  ],
+  "keywords": [
+    "\u4e3b\u4eba",
+    "\u4e2d\u6587\u504f\u597d",
+    "\u9ed8\u8ba4\u7528\u4e2d\u6587",
+    "PowerShell",
+    "magpie"
+  ],
+  "entries": [
+    {
+      "label": "\u79f0\u547c\uff1a\u4e3b\u4eba",
+      "type": "preference",
+      "scope": "global",
+      "topic_key": "identity/preferred-address",
+      "keywords": [
+        "\u79f0\u547c",
+        "\u4e3b\u4eba"
+      ]
+    },
+    {
+      "label": "\u4ea4\u6d41\u8bed\u8a00\uff1a\u9ed8\u8ba4\u4e2d\u6587\uff0c\u6280\u672f\u540d\u8bcd/\u547d\u4ee4/\u4ee3\u7801\u4fdd\u7559\u82f1\u6587",
+      "type": "preference",
+      "scope": "global",
+      "topic_key": "preference/language",
+      "keywords": [
+        "\u4e2d\u6587\u504f\u597d",
+        "\u9ed8\u8ba4\u7528\u4e2d\u6587"
+      ]
+    },
+    {
+      "label": "\u73af\u5883\uff1aWindows + PowerShell",
+      "type": "preference",
+      "scope": "global",
+      "topic_key": "preference/environment",
+      "keywords": [
+        "PowerShell",
+        "Windows"
+      ]
+    },
+    {
+      "label": "\u672c\u5730 AI \u7f51\u5173 magpie (http://127.0.0.1:3425/v1)",
+      "type": "config",
+      "scope": "global",
+      "topic_key": "config/magpie-gateway",
+      "keywords": [
+        "magpie",
+        "3425"
+      ]
+    }
+  ],
+  "notes": [
+    "\u4ee5\u540e\u628a L0 \u8bb0\u5fc6\u5b58\u8fdb engram \u65f6\uff0c\u8bf7\u4f7f\u7528\u4e0a\u9762\u7684 topic_key\uff0c\u811a\u672c\u4f1a\u81ea\u52a8\u4fdd\u62a4\u3002",
+    "\u672c\u6e05\u5355\u53ea\u963b\u6b62\u5220\u9664\uff1b\u4e0d\u4f1a\u5f71\u54cd\u8bc4\u5206\u4e0e\u62a5\u544a\u3002"
+  ]
+}
