@@ -1,0 +1,1053 @@
+{
+  "_说明": "钉钉收藏表情语义映射表。按 tags/meaning 查 mediaId+emotionId 后发送。",
+  "_生成": "2026-12-02 由 _build_map.py 从 _manifest.json 生成，mediaId 全部为真实值",
+  "_总数": 82,
+  "_用法": "dws chat emotion send --media-id <mediaId> --emotion-id <emotionId> --open-dingtalk-id <id> --uuid <唯一键>",
+  "_铁律": "mediaId 只能从 _manifest.json 取，禁止手写；发送后必查 status 与 resources[].url",
+  "emotions": [
+    {
+      "idx": 1,
+      "emotionId": "1129180551",
+      "mediaId": "@lADPBGnDZgYskMrMhHM",
+      "meaning": "阴阳怪气的柴犬笑",
+      "tags": [
+        "狗头",
+        "阴阳",
+        "呵呵",
+        "嘲讽",
+        "看戏"
+      ],
+      "file": "01_1129180551.jpg"
+    },
+    {
+      "idx": 2,
+      "emotionId": "1266926196",
+      "mediaId": "@lADPDetfR8Ry5m7M8Mzw",
+      "meaning": "坐着说这个就很专业",
+      "tags": [
+        "专业",
+        "认可",
+        "点赞",
+        "不错"
+      ],
+      "file": "02_1266926196.jpg"
+    },
+    {
+      "idx": 3,
+      "emotionId": "1405986933",
+      "mediaId": "@lALPDgCwStxqAgvMvsy-",
+      "meaning": "奥特曼竖大拇指",
+      "tags": [
+        "赞",
+        "牛",
+        "厉害",
+        "大拇指",
+        "棒"
+      ],
+      "file": "03_1405986933.png"
+    },
+    {
+      "idx": 4,
+      "emotionId": "2516966616",
+      "mediaId": "@lQLPJx81wm0cLERwaLDBmNi1VoyZFQOkn7axANoA",
+      "meaning": "记得交周报",
+      "tags": [
+        "周报",
+        "提醒",
+        "催",
+        "交作业"
+      ],
+      "file": "04_2516966616.png"
+    },
+    {
+      "idx": 5,
+      "emotionId": "2732977513",
+      "mediaId": "@lQLPDhsYOgX_0_LM3czYsMko6qXu5PtiAfhdu_4AjQA",
+      "meaning": "眼镜男微笑乐一个",
+      "tags": [
+        "微笑",
+        "开心",
+        "乐",
+        "笑"
+      ],
+      "file": "05_2732977513.png"
+    },
+    {
+      "idx": 6,
+      "emotionId": "2737609743",
+      "mediaId": "@lADPBY0V46oRLrJ4zMY",
+      "meaning": "安排熊猫人拍板",
+      "tags": [
+        "安排",
+        "好的",
+        "收到",
+        "同意",
+        "拍板",
+        "OK"
+      ],
+      "file": "06_2737609743.jpg"
+    },
+    {
+      "idx": 7,
+      "emotionId": "2759063230",
+      "mediaId": "@lADPDe7s0tC8wgDM8Mzw",
+      "meaning": "冲按钮",
+      "tags": [
+        "冲",
+        "加油",
+        "干",
+        "上"
+      ],
+      "file": "07_2759063230.jpg"
+    },
+    {
+      "idx": 8,
+      "emotionId": "2770014035",
+      "mediaId": "@lQLPJyGWNgHWJspmXbCwxqqmT5TIgQRNnJtCgAwA",
+      "meaning": "又要买菜咯熊猫吐槽",
+      "tags": [
+        "吐槽",
+        "无奈",
+        "服了"
+      ],
+      "file": "08_2770014035.png"
+    },
+    {
+      "idx": 9,
+      "emotionId": "2793053246",
+      "mediaId": "@lADPJynCUWRdsPzNASXNASw",
+      "meaning": "上个球球的班鸭子",
+      "tags": [
+        "摆烂",
+        "不想上班",
+        "摸鱼",
+        "累"
+      ],
+      "file": "09_2793053246.jpg"
+    },
+    {
+      "idx": 10,
+      "emotionId": "2794529696",
+      "mediaId": "@lADPJvDqaUuLr_B5aw",
+      "meaning": "请收下我本领摊手",
+      "tags": [
+        "认输",
+        "没办法",
+        "摊手",
+        "无语"
+      ],
+      "file": "10_2794529696.jpg"
+    },
+    {
+      "idx": 11,
+      "emotionId": "2799590887",
+      "mediaId": "@lALPDg7mRIt5LFVazJo",
+      "meaning": "殷小卫David点赞",
+      "tags": [
+        "赞",
+        "大拇指",
+        "好",
+        "优秀"
+      ],
+      "file": "11_2799590887.png"
+    },
+    {
+      "idx": 12,
+      "emotionId": "2804327425",
+      "mediaId": "@lQLPJxoydlBBPNpjZLDBoiXAu7aWxQSuS9zKACoA",
+      "meaning": "锁钥匙上锁",
+      "tags": [
+        "锁",
+        "封",
+        "加密",
+        "禁"
+      ],
+      "file": "12_2804327425.png"
+    },
+    {
+      "idx": 13,
+      "emotionId": "2804329315",
+      "mediaId": "@lQLPJv-fcQ6bJ9pdabARwctBhsvcfgSuS-50gKMA",
+      "meaning": "锁具特写",
+      "tags": [
+        "锁",
+        "安全",
+        "封"
+      ],
+      "file": "13_2804329315.png"
+    },
+    {
+      "idx": 14,
+      "emotionId": "2804326456",
+      "mediaId": "@lQLPJxMPSZXXflppdrA91TIxK7aY0gSuTA9AQJoA",
+      "meaning": "走打游戏熊猫",
+      "tags": [
+        "游戏",
+        "走",
+        "叫上我",
+        "一起"
+      ],
+      "file": "14_2804326456.png"
+    },
+    {
+      "idx": 15,
+      "emotionId": "2809421913",
+      "mediaId": "@lQLPJwVg0skRBGhhZbCcnK66CXvPXQS8H3yswMMA",
+      "meaning": "你好会吧熊猫无语",
+      "tags": [
+        "无语",
+        "服了",
+        "呵呵",
+        "阴阳"
+      ],
+      "file": "15_2809421913.png"
+    },
+    {
+      "idx": 16,
+      "emotionId": "2811830145",
+      "mediaId": "@lALPGnN49rZLyDNgYA",
+      "meaning": "黑色小鸭biu",
+      "tags": [
+        "可爱",
+        "biu",
+        "小动物"
+      ],
+      "file": "16_2811830145.png"
+    },
+    {
+      "idx": 17,
+      "emotionId": "2818017868",
+      "mediaId": "@lALPDiQ3Mys-bD5kZQ",
+      "meaning": "婴儿比心",
+      "tags": [
+        "比心",
+        "爱心",
+        "可爱",
+        "喜欢你"
+      ],
+      "file": "17_2818017868.png"
+    },
+    {
+      "idx": 18,
+      "emotionId": "2835646393",
+      "mediaId": "@lADPDe7s-GganoTNBdzNBdw",
+      "meaning": "紫腚能行黑猫",
+      "tags": [
+        "能行",
+        "加油",
+        "一定行"
+      ],
+      "file": "18_2835646393.jpg"
+    },
+    {
+      "idx": 19,
+      "emotionId": "2835648265",
+      "mediaId": "@lQLPJxGZfDLG7KTMps0BGLDOv3NwI68BOgT--h_iwKkA",
+      "meaning": "紫腚能行小图",
+      "tags": [
+        "能行",
+        "加油",
+        "一定行"
+      ],
+      "file": "19_2835648265.png"
+    },
+    {
+      "idx": 20,
+      "emotionId": "2844849782",
+      "mediaId": "@lADPDfYH9bnUu5jNAZDNAZA",
+      "meaning": "加油平底锅",
+      "tags": [
+        "加油",
+        "努力",
+        "顶住"
+      ],
+      "file": "20_2844849782.jpg"
+    },
+    {
+      "idx": 21,
+      "emotionId": "2848026346",
+      "mediaId": "@lAHPDgfLSZKplyHMyMzI",
+      "meaning": "蓝色小机器人鄙视",
+      "tags": [
+        "鄙视",
+        "嫌弃",
+        "无语"
+      ],
+      "file": "21_2848026346.gif"
+    },
+    {
+      "idx": 22,
+      "emotionId": "2850548808",
+      "mediaId": "@lALPBF8a-NBtGOR7eQ",
+      "meaning": "带带弟弟紫色",
+      "tags": [
+        "求救",
+        "带带我",
+        "帮我",
+        "萌新"
+      ],
+      "file": "22_2850548808.png"
+    },
+    {
+      "idx": 23,
+      "emotionId": "2851045585",
+      "mediaId": "@lQDPJxQfOdkAa1DNAXHNAWiwRdkLy71ot0IFLA_3WsC4AA",
+      "meaning": "眨眼摆酷小伙子",
+      "tags": [
+        "眨眼",
+        "帅气",
+        "得意",
+        "调皮"
+      ],
+      "file": "23_2851045585.jpg"
+    },
+    {
+      "idx": 24,
+      "emotionId": "2857348939",
+      "mediaId": "@lQLPJxXl-T5smHRqzQEKsHlqSniYa-rUBT0cEvSAsQA",
+      "meaning": "总之牛逼WhateverDiao",
+      "tags": [
+        "牛逼",
+        "厉害",
+        "膜拜",
+        "服"
+      ],
+      "file": "24_2857348939.png"
+    },
+    {
+      "idx": 25,
+      "emotionId": "2863451813",
+      "mediaId": "@lQLPDhrlslncCSPMz8zmsBIKiT8FVWQ8AaWT7JdAPAA",
+      "meaning": "独立站的顶梁柱",
+      "tags": [
+        "顶梁柱",
+        "支柱",
+        "核心",
+        "靠你"
+      ],
+      "file": "25_2863451813.png"
+    },
+    {
+      "idx": 26,
+      "emotionId": "2863530531",
+      "mediaId": "@lQLPJxaizWj5fZzM3czjsLMlja1U-R4_AwvNPgAAVAA",
+      "meaning": "赢他的顶梁柱",
+      "tags": [
+        "顶梁柱",
+        "支柱",
+        "核心"
+      ],
+      "file": "26_2863530531.png"
+    },
+    {
+      "idx": 27,
+      "emotionId": "2866064986",
+      "mediaId": "@lQLPJx42MNze_xPMmsyLsLgdVpcuJX6RBVakptFc9wA",
+      "meaning": "幸好赢他有你",
+      "tags": [
+        "幸好有你",
+        "感谢",
+        "靠你",
+        "给力"
+      ],
+      "file": "27_2866064986.png"
+    },
+    {
+      "idx": 28,
+      "emotionId": "2870067698",
+      "mediaId": "@lADPDeREfL-2zrPNAZDNAZA",
+      "meaning": "橘猫特写可爱",
+      "tags": [
+        "猫",
+        "可爱",
+        "萌",
+        "喵"
+      ],
+      "file": "28_2870067698.jpg"
+    },
+    {
+      "idx": 29,
+      "emotionId": "2906458567",
+      "mediaId": "@lADPDf0i94DOYE_M8Mzw",
+      "meaning": "你人还怪好嘞",
+      "tags": [
+        "好人",
+        "谢谢",
+        "你真好",
+        "感谢"
+      ],
+      "file": "29_2906458567.jpg"
+    },
+    {
+      "idx": 30,
+      "emotionId": "2908676900",
+      "mediaId": "@lQLPJx9RC1C3LUPMwsz6sNAUWRP9EFyoBc6qO6PN5wA",
+      "meaning": "真实的真相只有一个",
+      "tags": [
+        "真相",
+        "懂了",
+        "原来如此"
+      ],
+      "file": "30_2908676900.jpg"
+    },
+    {
+      "idx": 31,
+      "emotionId": "2910075796",
+      "mediaId": "@lADPDefR_6Qhu13NAfDNAfQ",
+      "meaning": "认真打工熊猫",
+      "tags": [
+        "打工",
+        "上班",
+        "努力",
+        "干活"
+      ],
+      "file": "31_2910075796.jpg"
+    },
+    {
+      "idx": 32,
+      "emotionId": "2916188831",
+      "mediaId": "@lADPDefR-evoIZTNASzNASw",
+      "meaning": "防背锅指南",
+      "tags": [
+        "背锅",
+        "甩锅",
+        "指南",
+        "小心"
+      ],
+      "file": "32_2916188831.jpg"
+    },
+    {
+      "idx": 33,
+      "emotionId": "2916590612",
+      "mediaId": "@lQDPJw7CzFa9HcXNAjTNAj-wXvhlT9xyOXAF6uqkdnEeAA",
+      "meaning": "时间就不够咯",
+      "tags": [
+        "没时间",
+        "来不及",
+        "忙",
+        "赶不上"
+      ],
+      "file": "33_2916590612.jpg"
+    },
+    {
+      "idx": 34,
+      "emotionId": "2918675559",
+      "mediaId": "@lQDPJwgK8ab8CSXNAfTNAiywogqLlBc4ZIYF8pOh2gHRAA",
+      "meaning": "黑人不解问号",
+      "tags": [
+        "疑惑",
+        "问号",
+        "不懂",
+        "什么鬼"
+      ],
+      "file": "34_2918675559.jpg"
+    },
+    {
+      "idx": 35,
+      "emotionId": "2922020333",
+      "mediaId": "@lAHPDf0i9ZkSUuvM8Mzw",
+      "meaning": "你说啥话我不看",
+      "tags": [
+        "不看",
+        "拒绝",
+        "无语",
+        "装死"
+      ],
+      "file": "35_2922020333.gif"
+    },
+    {
+      "idx": 36,
+      "emotionId": "2925269944",
+      "mediaId": "@lADOyexTIM0BLM0BLA",
+      "meaning": "强行达成共识",
+      "tags": [
+        "达成共识",
+        "同意",
+        "一致",
+        "OK"
+      ],
+      "file": "36_2925269944.jpg"
+    },
+    {
+      "idx": 37,
+      "emotionId": "2925317637",
+      "mediaId": "@lADPDfYHxahK4szM8Mzw",
+      "meaning": "YesMr达成共识",
+      "tags": [
+        "达成共识",
+        "yes",
+        "同意",
+        "配合"
+      ],
+      "file": "37_2925317637.jpg"
+    },
+    {
+      "idx": 38,
+      "emotionId": "2925327138",
+      "mediaId": "@lADPDf0iv2NcRXPM8Mzw",
+      "meaning": "似乎达成共识两只猫",
+      "tags": [
+        "达成共识",
+        "同意",
+        "拍手"
+      ],
+      "file": "38_2925327138.jpg"
+    },
+    {
+      "idx": 39,
+      "emotionId": "2925394051",
+      "mediaId": "@lQLPJxsyB5z0Bst4c7AHC1ZG4b045gV66EreaHgA",
+      "meaning": "黄豆人呆滞",
+      "tags": [
+        "发呆",
+        "呆住",
+        "懵"
+      ],
+      "file": "39_2925394051.png"
+    },
+    {
+      "idx": 40,
+      "emotionId": "2925626806",
+      "mediaId": "@lQDPJ0CRASvkEaXNASnNASywRSKF2pNCwV4GDDvQ7wetAA",
+      "meaning": "码当喽小孩吃",
+      "tags": [
+        "吃",
+        "小孩",
+        "可爱"
+      ],
+      "file": "40_2925626806.jpg"
+    },
+    {
+      "idx": 41,
+      "emotionId": "2932138861",
+      "mediaId": "@lALPBDgGfOjXNnZbeg",
+      "meaning": "工友的肯定",
+      "tags": [
+        "肯定",
+        "认可",
+        "点头",
+        "赞"
+      ],
+      "file": "41_2932138861.png"
+    },
+    {
+      "idx": 42,
+      "emotionId": "2932159560",
+      "mediaId": "@lQDPKJbe0dNpLaXNASbNASywqRQvW3HJOqYGKI1JzyLYAA",
+      "meaning": "喝咖啡喽猴子",
+      "tags": [
+        "咖啡",
+        "摸鱼",
+        "休息",
+        "喝一杯"
+      ],
+      "file": "42_2932159560.jpg"
+    },
+    {
+      "idx": 43,
+      "emotionId": "2947997142",
+      "mediaId": "@lADPDgCwc3swMV3M8Mzw",
+      "meaning": "是我太喽了猴子自嘲",
+      "tags": [
+        "自嘲",
+        "菜",
+        "弱",
+        "我不行"
+      ],
+      "file": "43_2947997142.jpg"
+    },
+    {
+      "idx": 44,
+      "emotionId": "2952471979",
+      "mediaId": "@lADPD6d2TF5lMcvM3sz-",
+      "meaning": "叹气说不上话",
+      "tags": [
+        "叹气",
+        "无奈",
+        "唉"
+      ],
+      "file": "44_2952471979.jpg"
+    },
+    {
+      "idx": 45,
+      "emotionId": "2954775979",
+      "mediaId": "@lQDPJwt14MPiMv_NAl7NBE2wZz7u7n-jSC8GgblXXy3tAA",
+      "meaning": "你过来啊",
+      "tags": [
+        "过来",
+        "挑战",
+        "来啊"
+      ],
+      "file": "45_2954775979.jpg"
+    },
+    {
+      "idx": 46,
+      "emotionId": "2959993604",
+      "mediaId": "@lAHPDeC2txL8GFbM8Mzw",
+      "meaning": "welcome欢迎",
+      "tags": [
+        "欢迎",
+        "welcome",
+        "请进"
+      ],
+      "file": "46_2959993604.gif"
+    },
+    {
+      "idx": 47,
+      "emotionId": "2961811341",
+      "mediaId": "@lALPGp4a4yW9PGxCzPo",
+      "meaning": "运动打球",
+      "tags": [
+        "运动",
+        "打球",
+        "健身"
+      ],
+      "file": "47_2961811341.png"
+    },
+    {
+      "idx": 48,
+      "emotionId": "2965539557",
+      "mediaId": "@lQLPKHWn8_krHmfNAQ7NAQ-w-Mz_9r19xigGqFEypGFnAA",
+      "meaning": "重要通知红底",
+      "tags": [
+        "重要",
+        "通知",
+        "注意",
+        "紧急"
+      ],
+      "file": "48_2965539557.jpg"
+    },
+    {
+      "idx": 49,
+      "emotionId": "2969650570",
+      "mediaId": "@lQLPKGtrswh3GHvMosyTsOBjVb4b1rG4BriKve1uxgA",
+      "meaning": "我全都要老头",
+      "tags": [
+        "全都要",
+        "贪心",
+        "都要",
+        "全部"
+      ],
+      "file": "49_2969650570.png"
+    },
+    {
+      "idx": 50,
+      "emotionId": "2978269801",
+      "mediaId": "@lQDPJwuZWRp7EMPNAbjNAbiwEAqa73sI5_8G1SpMHUYvAA",
+      "meaning": "给大家伙端茶",
+      "tags": [
+        "端茶",
+        "倒水",
+        "伺候",
+        "辛苦了"
+      ],
+      "file": "50_2978269801.jpg"
+    },
+    {
+      "idx": 51,
+      "emotionId": "2981024482",
+      "mediaId": "@lQDPJyPcSbTutTPM4c0BLLDfzaiC0-pkVwbVSZlw4BgA",
+      "meaning": "遗憾离场",
+      "tags": [
+        "离场",
+        "退出",
+        "遗憾",
+        "走了"
+      ],
+      "file": "51_2981024482.jpg"
+    },
+    {
+      "idx": 52,
+      "emotionId": "2988722720",
+      "mediaId": "@lADPDeREfZVEEJjM5szm",
+      "meaning": "我办事你放心握手",
+      "tags": [
+        "放心",
+        "交给我",
+        "靠谱",
+        "包在我身上"
+      ],
+      "file": "52_2988722720.jpg"
+    },
+    {
+      "idx": 53,
+      "emotionId": "2992710561",
+      "mediaId": "@lQLPJwDm3BDQD5V2zQESsBN2GOIbdCIpBwtniOrTUQA",
+      "meaning": "矿开威Tom对话",
+      "tags": [
+        "聊天",
+        "对话",
+        "疑问"
+      ],
+      "file": "53_2992710561.png"
+    },
+    {
+      "idx": 54,
+      "emotionId": "2995380742",
+      "mediaId": "@lQLPJw35zMYdxx_NASzNA0iwL3lII-DR7x8G-QCGk3QlAA",
+      "meaning": "矿开威Tom追问",
+      "tags": [
+        "追问",
+        "疑问",
+        "求解"
+      ],
+      "file": "54_2995380742.png"
+    },
+    {
+      "idx": 55,
+      "emotionId": "3000147359",
+      "mediaId": "@lAHPDefSAchcXxDNAQnNAQk",
+      "meaning": "私密马赛道歉",
+      "tags": [
+        "道歉",
+        "对不起",
+        "抱歉",
+        "私密马赛"
+      ],
+      "file": "55_3000147359.gif"
+    },
+    {
+      "idx": 56,
+      "emotionId": "3000141467",
+      "mediaId": "@lAHPDeC2uNudTNrM8Mzw",
+      "meaning": "这就叫做专业",
+      "tags": [
+        "专业",
+        "牛",
+        "佩服"
+      ],
+      "file": "56_3000141467.gif"
+    },
+    {
+      "idx": 57,
+      "emotionId": "3003294153",
+      "mediaId": "@lQDPKguEoOeGdlnNASXNASyw2mxvzfWXNYgHNvL7hr2iAA",
+      "meaning": "富婆饿饿",
+      "tags": [
+        "饿了",
+        "求投喂",
+        "富婆",
+        "开玩笑"
+      ],
+      "file": "57_3003294153.jpg"
+    },
+    {
+      "idx": 58,
+      "emotionId": "3008553003",
+      "mediaId": "@lADPF8I_HrRU89PNAR_NASw",
+      "meaning": "禁止焦虑蓝牌",
+      "tags": [
+        "别焦虑",
+        "放松",
+        "禁止",
+        "冷静"
+      ],
+      "file": "58_3008553003.jpg"
+    },
+    {
+      "idx": 59,
+      "emotionId": "3017619822",
+      "mediaId": "@lADPDfJ6ffRjfwvNA2jNA3M",
+      "meaning": "我同意猫举爪",
+      "tags": [
+        "同意",
+        "赞成",
+        "举手",
+        "+1"
+      ],
+      "file": "59_3017619822.jpg"
+    },
+    {
+      "idx": 60,
+      "emotionId": "3018096406",
+      "mediaId": "@lADPDe7syGqCOnHM8Mzw",
+      "meaning": "努力一定很轻松熊猫抽烟",
+      "tags": [
+        "摆烂",
+        "躺平",
+        "努力",
+        "自嘲"
+      ],
+      "file": "60_3018096406.jpg"
+    },
+    {
+      "idx": 61,
+      "emotionId": "3020782007",
+      "mediaId": "@lADPDfJ6fda_BsrM7Mzs",
+      "meaning": "伤害人你真有一套",
+      "tags": [
+        "扎心",
+        "伤人",
+        "你狠",
+        "无语"
+      ],
+      "file": "61_3020782007.jpg"
+    },
+    {
+      "idx": 62,
+      "emotionId": "3023701755",
+      "mediaId": "@lALPM3V2q9HE5D_MjsyQ",
+      "meaning": "行行好吧我是做运营的",
+      "tags": [
+        "求饶",
+        "行行好",
+        "运营",
+        "可怜"
+      ],
+      "file": "62_3023701755.png"
+    },
+    {
+      "idx": 63,
+      "emotionId": "3026479332",
+      "mediaId": "@lQDPD6FHgMTSJ9nNASzNASyw9AoXptac1dcHd8lF43vhAA",
+      "meaning": "比耶女孩wink",
+      "tags": [
+        "比耶",
+        "可爱",
+        "开心",
+        "耶"
+      ],
+      "file": "63_3026479332.jpg"
+    },
+    {
+      "idx": 64,
+      "emotionId": "3038874427",
+      "mediaId": "@lADPDeREg4LDulDNAZDNAZA",
+      "meaning": "达成共识猫握手",
+      "tags": [
+        "达成共识",
+        "握手",
+        "同意",
+        "一致"
+      ],
+      "file": "64_3038874427.jpg"
+    },
+    {
+      "idx": 65,
+      "emotionId": "3038878387",
+      "mediaId": "@lADPDeREgUFhFkDNAobNArQ",
+      "meaning": "前往访问时间表单",
+      "tags": [
+        "表单",
+        "填表",
+        "待办"
+      ],
+      "file": "65_3038878387.jpg"
+    },
+    {
+      "idx": 66,
+      "emotionId": "3050159897",
+      "mediaId": "@lAHPDfYH_Ft3yo7M8Mzw",
+      "meaning": "不约白团子拒绝",
+      "tags": [
+        "不约",
+        "拒绝",
+        "不去",
+        "没空"
+      ],
+      "file": "66_3050159897.gif"
+    },
+    {
+      "idx": 67,
+      "emotionId": "3052384890",
+      "mediaId": "@lADPDfYH_Jd3i2zNASzNASw",
+      "meaning": "心里只有一件事就是学习",
+      "tags": [
+        "学习",
+        "专心",
+        "只做一件事",
+        "内卷"
+      ],
+      "file": "67_3052384890.jpg"
+    },
+    {
+      "idx": 68,
+      "emotionId": "3056038179",
+      "mediaId": "@lQHPKHjssCU5mGPMs8y0sFxzGxxdjBAwCCkKPBfNBgA",
+      "meaning": "黑框男看我",
+      "tags": [
+        "看",
+        "注意",
+        "盯"
+      ],
+      "file": "68_3056038179.gif"
+    },
+    {
+      "idx": 69,
+      "emotionId": "3068450354",
+      "mediaId": "@lQDPKIQnmdo1N8XNASzNASywDe-MsQXDA0gIYasoTphJAA",
+      "meaning": "我的心情乱线",
+      "tags": [
+        "乱",
+        "崩溃",
+        "烦躁",
+        "心情复杂"
+      ],
+      "file": "69_3068450354.jpg"
+    },
+    {
+      "idx": 70,
+      "emotionId": "3095597320",
+      "mediaId": "@lALPDgfLRadmETRRzOM",
+      "meaning": "殷小卫水平有限",
+      "tags": [
+        "谦虚",
+        "水平有限",
+        "自嘲"
+      ],
+      "file": "70_3095597320.png"
+    },
+    {
+      "idx": 71,
+      "emotionId": "3095905818",
+      "mediaId": "@lQLPJx4Rz6HDNnZ-c7CDL-K3WRm_gwScNiO7gAYA",
+      "meaning": "赢他水泥柱熊猫笑",
+      "tags": [
+        "赢他",
+        "水泥柱",
+        "笑",
+        "阴阳"
+      ],
+      "file": "71_3095905818.png"
+    },
+    {
+      "idx": 72,
+      "emotionId": "3119731453",
+      "mediaId": "@lAHPDetfgGnfxFnNASzNASw",
+      "meaning": "谢谢老板鞠躬",
+      "tags": [
+        "谢谢",
+        "感谢",
+        "老板",
+        "鞠躬"
+      ],
+      "file": "72_3119731453.gif"
+    },
+    {
+      "idx": 73,
+      "emotionId": "3158100084",
+      "mediaId": "@lQDPJxPoqBCf-k_MncyhsBdkRiztzptwCivKJf_7cgA",
+      "meaning": "comfyui注射器",
+      "tags": [
+        "comfyui",
+        "工具",
+        "技术"
+      ],
+      "file": "73_3158100084.jpg"
+    },
+    {
+      "idx": 74,
+      "emotionId": "3181847383",
+      "mediaId": "@lAHPDefSAche9grNAa3NAbg",
+      "meaning": "respect致敬",
+      "tags": [
+        "respect",
+        "致敬",
+        "佩服",
+        "尊敬"
+      ],
+      "file": "74_3181847383.gif"
+    },
+    {
+      "idx": 75,
+      "emotionId": "3181941034",
+      "mediaId": "@lADPDgCweEnZbk7M8Mzw",
+      "meaning": "不愧是大哥",
+      "tags": [
+        "大哥",
+        "佩服",
+        "不愧是",
+        "牛"
+      ],
+      "file": "75_3181941034.jpg"
+    },
+    {
+      "idx": 76,
+      "emotionId": "3181965279",
+      "mediaId": "@lQHPKHIrvSqTYUHNAeDNASGwnuuzazF7GNwKq5BArvsQAA",
+      "meaning": "橘猫站立可爱",
+      "tags": [
+        "猫",
+        "可爱",
+        "萌",
+        "喵"
+      ],
+      "file": "76_3181965279.gif"
+    },
+    {
+      "idx": 77,
+      "emotionId": "3181951706",
+      "mediaId": "@lQHPJxeBELaGRUHNAeDNAQywtaihJWldC7MKq5BFdqw1AA",
+      "meaning": "橘猫站立另一张",
+      "tags": [
+        "猫",
+        "可爱",
+        "萌",
+        "喵"
+      ],
+      "file": "77_3181951706.gif"
+    },
+    {
+      "idx": 78,
+      "emotionId": "3185359638",
+      "mediaId": "@lQHPJwtYxjPZEWXNAYrNAbuwznlwl73a-ssKvVx_dNuIAA",
+      "meaning": "赢他的未来靠你了",
+      "tags": [
+        "靠你了",
+        "未来",
+        "重任",
+        "拜托"
+      ],
+      "file": "78_3185359638.gif"
+    },
+    {
+      "idx": 79,
+      "emotionId": "3190505658",
+      "mediaId": "@lAHPDeC2uGX2573NAQTNAVo",
+      "meaning": "男演员讲话",
+      "tags": [
+        "讲话",
+        "发言",
+        "说明"
+      ],
+      "file": "79_3190505658.gif"
+    },
+    {
+      "idx": 80,
+      "emotionId": "3190523158",
+      "mediaId": "@lALPDeC2uGX29yHM6s0BKQ",
+      "meaning": "跨冷静你闪题讲道理",
+      "tags": [
+        "冷静",
+        "讲道理",
+        "别急"
+      ],
+      "file": "80_3190523158.png"
+    },
+    {
+      "idx": 81,
+      "emotionId": "3190506749",
+      "mediaId": "@lAHPDeC2uGX3PCnNAWjNAeA",
+      "meaning": "再充5万你会更强",
+      "tags": [
+        "充值",
+        "花钱",
+        "氪金",
+        "变强"
+      ],
+      "file": "81_3190506749.gif"
+    },
+    {
+      "idx": 82,
+      "emotionId": "3190511512",
+      "mediaId": "@lAHPDfJ6fbbDssTNAQ7NAWg",
+      "meaning": "你这个间题无奈",
+      "tags": [
+        "问题",
+        "无奈",
+        "无语"
+      ],
+      "file": "82_3190511512.gif"
+    }
+  ]
+}

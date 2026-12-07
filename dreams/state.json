@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "last_run": "2026-12-02T19:30:02+00:00",
+  "last_attempt": "2026-12-02T19:30:02+00:00",
+  "last_status": "ok",
+  "last_mode": "apply",
+  "last_dream": "2026-12-03.md",
+  "last_counts": {
+    "engram 新增（since last_run）": 8,
+    "engram 纳入本轮": 8,
+    "EverOS 新增（since last_run）": 10,
+    "EverOS 纳入本轮": 20,
+    "页面已改": 4,
+    "页面校验失败": 0,
+    "提案": 0,
+    "engram 库内总数": 12,
+    "engram deleted_at 非空": 0,
+    "index.md 字节": 2012
+  },
+  "gate": {
+    "min_hours": 20.0,
+    "min_new": 5
+  },
+  "history": [
+    {
+      "at": "2026-11-28T12:21:59+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 2,
+        "everos_new": 23,
+        "pages_changed": 3,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:23:16+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:24:42+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:25:09+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:28:03+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:28:18+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:29:03+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 3,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T12:30:31+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 5,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-11-28T14:09:49+00:00",
+      "mode": "apply",
+      "forced": true,
+      "counts": {
+        "engram_new": 0,
+        "everos_new": 0,
+        "pages_changed": 0,
+        "failures": 0,
+        "proposals": 0
+      }
+    },
+    {
+      "at": "2026-12-02T19:30:02+00:00",
+      "mode": "apply",
+      "forced": false,
+      "counts": {
+        "engram_new": 8,
+        "everos_new": 10,
+        "pages_changed": 4,
+        "failures": 0,
+        "proposals": 0
+      }
+    }
+  ]
+}

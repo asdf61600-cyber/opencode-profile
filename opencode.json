@@ -1,0 +1,83 @@
+﻿{
+    "model":  "magpie/group/never-stuck",
+    "$schema":  "https://opencode.ai/config.json",
+    "instructions":  [
+                         "~/.claude/CLAUDE.md"
+                     ],
+    "providers":  {
+                      "magpie":  {
+                                     "compatibility":  {
+                                                           "supportsPromptCacheKey":  true
+                                                       },
+                                     "name":  "magpie",
+                                     "package":  "aisdk:@ai-sdk/openai-compatible",
+                                     "settings":  {
+                                                      "apiKey":  "${MAGPIE_API_KEY}",
+                                                      "baseURL":  "http://127.0.0.1:3425/v1"
+                                                  }
+                                 }
+                  },
+    "mcp":  {
+                "servers":  {
+                                "browse":  {
+                                               "type":  "local",
+                                               "command":  [
+                                                               "C:\\Users\\Administrator\\.local\\bin\\browse.exe",
+                                                               "mcp"
+                                                           ],
+                                               "cwd":  "C:\\Users\\Administrator",
+                                               "pool":  true,
+                                               "environment":  {
+                                                                   "OPENCODE_BROWSER_RUNTIME":  "auto-update"
+                                                               }
+                                           },
+                                "engram":  {
+                                               "type":  "local",
+                                               "command":  [
+                                                               "C:\\Users\\Administrator\\.opencode\\bin\\engram.exe",
+                                                               "mcp",
+                                                               "--tools=agent"
+                                                           ],
+                                               "enabled":  true
+                                           },
+                                "everos":  {
+                                               "type":  "local",
+                                               "command":  [
+                                                               "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                               "C:\\Users\\Administrator\\.opencode\\bin\\everos-mcp-keyword.py"
+                                                           ],
+                                               "enabled":  true,
+                                               "environment":  {
+                                                                   "EVEROS_BASE_URL":  "http://127.0.0.1:8000",
+                                                                   "EVEROS_USER_ID":  "master",
+                                                                   "EVEROS_APP_ID":  "opencode",
+                                                                   "EVEROS_PROJECT_ID":  "default",
+                                                                   "EVEROS_ASSISTANT_SENDER_ID":  "opencode-assistant",
+                                                                   "PYTHONUTF8":  "1",
+                                                                   "PYTHONIOENCODING":  "utf-8"
+                                                               }
+                                           },
+                                "playwright":  {
+                                                   "type":  "local",
+                                                   "command":  [
+                                                                   "npx.cmd",
+                                                                   "-y",
+                                                                   "@playwright/mcp@latest"
+                                                               ],
+                                                   "disabled":  true
+                                               },
+                                "migrationpilot":  {
+                                                       "type":  "local",
+                                                       "command":  [
+                                                                       "npx.cmd",
+                                                                       "-y",
+                                                                       "migrationpilot-mcp"
+                                                                   ],
+                                                       "disabled":  true
+                                                   }
+                            }
+            },
+    "plugins":  [
+                    "superpowers@git+https://github.com/obra/superpowers.git#v7.0.2"
+                ]
+}

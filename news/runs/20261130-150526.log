@@ -1,0 +1,11 @@
+[2026-11-30 15:05:26] ===== AIHOT-Daily start (stamp=20261130-150526) =====
+[2026-11-30 15:05:26] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+[2026-11-30 15:05:26] script=C:\Users\Administrator\.opencode\bin\aihot-daily.py
+[2026-11-30 15:05:26] news=C:\Users\Administrator\.config\opencode\news
+[2026-11-30 15:05:26] log=C:\Users\Administrator\.config\opencode\news\runs\20261130-150526.log
+[2026-11-30 15:05:27] [OK] date=2026-11-30 latest=0 hot=10 daily=yes summary=10
+[2026-11-30 15:05:27] report=C:\Users\Administrator\.config\opencode\news\2026-11-30.md
+[2026-11-30 15:05:27] latest=C:\Users\Administrator\.config\opencode\news\latest.md
+[2026-11-30 15:05:27] summary=C:\Users\Administrator\.config\opencode\news\summary-2026-11-30.md
+[2026-11-30 15:05:27] [OK] exit=0：成功，日报已生成
+[2026-11-30 15:05:27] ===== AIHOT-Daily done =====

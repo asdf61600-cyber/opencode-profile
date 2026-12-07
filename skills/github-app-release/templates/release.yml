@@ -1,0 +1,97 @@
+# 多平台聚合发版工作流：Windows + macOS 并行构建 → 汇总发布 GitHub Release
+# 用法：复制到 .github/workflows/release.yml，按项目改「安装依赖/构建」两处。
+# 触发：手动 Run workflow（只构建不发布），或打 v* 标签（构建 + 发布）。
+
+name: Build & Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: 构建 Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装依赖并打包
+        working-directory: windows
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+          python -m PyInstaller --noconfirm --clean TagFiles.spec
+      - name: 上传 Windows 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: windows/dist/*.exe
+          if-no-files-found: error
+
+  macos:
+    name: 构建 macOS
+    runs-on: macos-latest          # arm64；需要 Intel 版改 macos-15-intel 或用 matrix
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装带 tkinter 的 Python
+        run: |
+          brew install python@3.12 python-tk@3.12
+          echo "$(brew --prefix python@3.12)/libexec/bin" >> "$GITHUB_PATH"
+      - name: 构建 .app 和 .dmg
+        working-directory: macos
+        run: |
+          chmod +x build_macos.sh
+          ./build_macos.sh
+      - name: 上传 macOS 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: macos/*.dmg
+          if-no-files-found: error
+
+  # ---- Linux 分支（按需启用）----
+  # linux:
+  #   name: 构建 Linux
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: |
+  #         cd linux
+  #         ./build_linux.sh
+  #     - uses: actions/upload-artifact@v4
+  #       with: { name: linux-bin, path: linux/dist/* }
+
+  release:
+    name: 发布 Release
+    needs: [windows, macos]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      # 关键：每个平台按 name 单独下载到同一目录（不给 name 会按 artifact 名建子目录）
+      - name: 下载 Windows 产物
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: release
+      - name: 下载 macOS 产物
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg
+          path: release
+      - name: 查看产物
+        run: ls -R release
+      - name: 创建 Release 并上传
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # --repo 必需：该 job 没 checkout，gh 需要显式指定仓库，否则报 not a git repository
+          gh release create "${GITHUB_REF_NAME}" release/* --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "多平台安装包，详见仓库 README。"

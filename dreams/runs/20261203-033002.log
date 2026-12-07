@@ -1,0 +1,20 @@
+[2026-12-03 03:30:02] ===== MemoryDream-Nightly start (stamp=20261203-033002) =====
+[2026-12-03 03:30:02] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+[2026-12-03 03:30:02] script=C:\Users\Administrator\.opencode\bin\memory-dream.py
+[2026-12-03 03:30:02] log=C:\Users\Administrator\.config\opencode\dreams\runs\20261203-033002.log
+[2026-12-03 03:30:51] [gate] 门槛通过：距上次 dream 101.3h，新增记忆 18 条
+[2026-12-03 03:30:51] [gather] 上轮 dream 日志：2026-11-28.md
+[2026-12-03 03:30:51] [gather] inbox 已写：C:\Users\Administrator\.config\opencode\dreams\inbox-2026-12-03.md（32243 字节）
+[2026-12-03 03:30:51] [gather] engram 8 条（48h/上限40）/ EverOS 20 条（7d/上限20）
+[2026-12-03 03:30:51] [llm] 解析成功：summary 401 字，pages 非 null 4 页，proposals 0 条
+[2026-12-03 03:30:51] [apply] 已写 preferences.md：1925 → 3426 字节，备份 preferences.md
+[2026-12-03 03:30:51] [apply] 已写 environment.md：2320 → 3143 字节，备份 environment.md
+[2026-12-03 03:30:51] [apply] 已写 decisions.md：2342 → 4359 字节，备份 decisions.md
+[2026-12-03 03:30:51] [apply] 已写 lessons.md：2735 → 4566 字节，备份 lessons.md
+[2026-12-03 03:30:51] [apply] index.md 已重建：2012 字节
+[2026-12-03 03:30:51] [apply] 梦境日志：C:\Users\Administrator\.config\opencode\dreams\2026-12-03.md
+[2026-12-03 03:30:51] [apply] 提案文件：C:\Users\Administrator\.config\opencode\dreams\proposals-2026-12-03.json（0 条）
+[2026-12-03 03:30:51] [apply] state 已更新：C:\Users\Administrator\.config\opencode\dreams\state.json
+[2026-12-03 03:30:51] [apply] 完成；记忆库未改动
+[2026-12-03 03:30:51] [OK] exit=0：正常或按门槛跳过（未改记忆库）
+[2026-12-03 03:30:51] ===== MemoryDream-Nightly done =====

@@ -1,0 +1,8 @@
+[2026-11-29 03:30:01] ===== MemoryDream-Nightly start (stamp=20261129-033001) =====
+[2026-11-29 03:30:01] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+[2026-11-29 03:30:01] script=C:\Users\Administrator\.opencode\bin\memory-dream.py
+[2026-11-29 03:30:01] log=C:\Users\Administrator\.config\opencode\dreams\runs\20261129-033001.log
+[2026-11-29 03:30:01] [gate] 距上次 dream 仅 5.3 小时（要求 >= 20h）
+[2026-11-29 03:30:01] [gate] 跳过：不写 inbox、不改页面、不更新 state
+[2026-11-29 03:30:01] [OK] exit=0：正常或按门槛跳过（未改记忆库）
+[2026-11-29 03:30:01] ===== MemoryDream-Nightly done =====

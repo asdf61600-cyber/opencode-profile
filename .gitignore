@@ -1,0 +1,18 @@
+﻿# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.pyc
+__pycache__/
+
+# never commit secrets
+service.json
+evomap-node.json
+*.bak
+*.bak-*
+.env
+.env.*
+
+# rebuilt on the new machine
+node_modules/
+vendor/

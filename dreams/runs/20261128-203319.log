@@ -1,0 +1,7 @@
+[2026-11-28 20:33:19] ===== MemoryDream-Nightly start (stamp=20261128-203319) =====
+[2026-11-28 20:33:19] python=C:\Windows\System32\where.exe
+[2026-11-28 20:33:19] script=C:\Users\Administrator\.opencode\bin\memory-dream.py
+[2026-11-28 20:33:19] log=C:\Users\Administrator\.config\opencode\dreams\runs\20261128-203319.log
+[2026-11-28 20:33:19] ERROR: Invalid pattern is specified in "path:pattern".
+[2026-11-28 20:33:19] [FAIL] exit=2：网关调用失败（页面未改）
+[2026-11-28 20:33:19] ===== MemoryDream-Nightly done =====
