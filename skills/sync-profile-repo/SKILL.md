@@ -1,12 +1,12 @@
 ---
 name: sync-profile-repo
-description: 把本机 OpenCode 的个人档案（规则/记忆/技能/子 Agent/命令）脱敏后同步到私有 GitHub 仓库，或在新机从仓库还原。当用户说「同步仓库记忆」「备份记忆到仓库」「把配置推上去」「换电脑还原」「同步 opencode-profile」时使用。
-license: MIT
+description: 把本机 OpenCode 的个人档案（规则/记忆/技能/子 Agent/命令）脱敏后同步到 GitHub 仓库（默认私有，主人明确要求开源时可公开），或在新机从仓库还原。当用户说「同步仓库记忆」「备份记忆到仓库」「把配置推上去」「换电脑还原」「同步 opencode-profile」「开源同步」时使用。
+license: MIT-NC
 ---
 
-# 同步 OpenCode 个人档案到私有仓库
+# 同步 OpenCode 个人档案到 GitHub 仓库
 
-> 仓库：`asdf61600-cyber/opencode-profile`（私有）
+> 仓库：`asdf61600-cyber/opencode-profile`（2026-12-21 起主人要求开源，仓库为 PUBLIC；协议 MIT-NC）
 > 本机仓库目录：`C:\Users\Administrator\opencode-profile`
 > 新机还原脚本：仓库根目录 `restore.ps1`
 
@@ -20,7 +20,7 @@ license: MIT
 
 1. **绝不上传真密钥**：`service.json`、`evomap-node.json` 永不入库；`opencode.json` 的 `apiKey` 一律替换为 `${MAGPIE_API_KEY}`。
 2. **上传前必须扫一遍**：`ghp_`、`github_pat_`、`sk-`、`"password": "..."` 任何命中就停下，先脱敏再传。
-3. **仓库必须保持私有**：推送前 `gh api repos/.../--jq .private` 必须是 `true`。注意 `gh repo view --json visibility` 在部分版本会返回错误值，**不要用它判断可见性**（2026-12-07 实际踩坑：仓库被建成 PUBLIC 却显示 PRIVATE，公开约 70 分钟）。
+3. **可见性跟随主人意图**：默认私有；主人明确说「开源」时才允许 PUBLIC（2026-12-21 已转公开 + MIT-NC）。无论公开私有，推送前 `gh api repos/.../--jq .private` 都要跑一遍并在汇报里写明实际状态。注意 `gh repo view --json visibility` 在部分版本会返回错误值，**不要用它判断可见性**（2026-12-07 实际踩坑：仓库被建成 PUBLIC 却显示 PRIVATE，公开约 70 分钟）。公开状态下脱敏扫描是硬闸门，任何密钥/同事名/内网信息命中都必须先清掉。
 4. **交付物必须给地址**：汇报第一段给出仓库 URL + 本机路径 + 一句怎么用，不给等于没交付。
 5. **不删本地任何文件**：同步是复制，不是移动。
 
@@ -74,6 +74,13 @@ if (Test-Path "$HOME\.everos") {
 # 6) 清掉不该提交的垃圾
 Remove-Item "$repo\tickets\__pycache__" -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item "$repo\plugins\opencode-pty-v2\node_modules" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item "$repo\skills\*\node_modules" -Recurse -Force -ErrorAction SilentlyContinue
+
+# 6.5) 剥掉嵌套 .git（如 references/awesome-design-md 是 clone 的上游仓库）。
+#      保留其文件作为普通文件入库，避免 gitlink/submodule 半成品状态。
+Get-ChildItem $repo -Recurse -Directory -Force -Filter .git |
+  Where-Object { $_.FullName -ne "$repo\.git" } |
+  Remove-Item -Recurse -Force
 ```
 
 ## 推送前检查（缺一不可）
@@ -90,8 +97,8 @@ foreach ($f in 'service.json','evomap-node.json') {
   if (Test-Path (Join-Path $repo $f)) { throw "SECRET FILE PRESENT: $f" }
 }
 
-# c) 仓库仍是私有
-gh repo view asdf61600-cyber/opencode-profile --json visibility
+# c) 记录仓库可见性（gh api 才准，repo view 会撒谎）
+gh api repos/asdf61600-cyber/opencode-profile --jq .private
 ```
 
 `scan_secrets.py` 扫这几类：GitHub token（`ghp_`/`github_pat_`）、OpenAI key（`sk-`）、私钥头、以及“password/secret/api_key/token = 长字符串”的赋值。它会跳过 `node_modules`/`vendor`/`.git`，并对 `"block paste password": "Never Block Paste"` 这类文案做白名单过滤（误报会把正常同步卡死）。
@@ -118,7 +125,7 @@ powershell -ExecutionPolicy Bypass -File .\restore.ps1
 
 还原后必须手工做四件事：
 
-1. 把 `opencode.json` 里的 `${MAGPIE_API_KEY}` 换成本机网关密钥
+1. 把 `opencode.json` 里的 `${MAGPIE_API_KEY}`、`${FREELLMAPI_API_KEY}` 换成本机真实密钥
 2. 在 `~/.config/opencode` 跑 `npm install`
 3. 装 engram / EverOS（如果要用记忆功能）
 4. 重启 OpenCode，新会话问「Tell me about your superpowers」验证
@@ -126,7 +133,7 @@ powershell -ExecutionPolicy Bypass -File .\restore.ps1
 ## 汇报模板（给主人）
 
 ```
-仓库：https://github.com/asdf61600-cyber/opencode-profile （私有）
+仓库：https://github.com/asdf61600-cyber/opencode-profile （公开/私有以 gh api .private 实测为准）
 本机：C:\Users\Administrator\opencode-profile
 这次同步：xxx 个文件，新增/修改 xxx
 脱敏：service.json、evomap-node.json 已排除；apiKey 已替换为占位符
