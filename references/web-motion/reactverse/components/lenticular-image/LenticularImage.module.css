@@ -1,0 +1,70 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background: #211e26;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.strip {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.face {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 0.15s;
+}
+.ridge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0009, transparent 42%, #fff8 85%, #0008);
+}
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.root:focus-within {
+  outline: 2px solid #dfcee9;
+  outline-offset: 4px;
+}
+.marker {
+  position: absolute;
+  bottom: 14px;
+  width: 26px;
+  height: 3px;
+  background: #fff9;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 1px 5px #0004;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+}

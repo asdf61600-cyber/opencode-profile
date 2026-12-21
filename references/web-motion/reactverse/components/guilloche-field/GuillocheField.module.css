@@ -1,0 +1,38 @@
+.root {
+  width: 100%;
+  min-height: 100px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color);
+}
+.art {
+  position: absolute;
+  width: 100%;
+  height: 130%;
+  top: -15%;
+  left: 0;
+}
+.lines {
+  transform-origin: 200px 200px;
+  animation: turn var(--speed) linear infinite;
+}
+.art[data-paused="true"] .lines {
+  animation-play-state: paused;
+}
+.content {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lines {
+    animation: none;
+  }
+}

@@ -1,0 +1,100 @@
+.root {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  padding: 20px 12px 4px;
+  box-sizing: border-box;
+  color: var(--color);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.header output {
+  font-variant-numeric: tabular-nums;
+  font: 24px monospace;
+}
+.mechanism {
+  height: 125px;
+  position: relative;
+  margin: 0 12px;
+}
+.beam {
+  position: absolute;
+  top: 63px;
+  width: 100%;
+  height: 7px;
+  border-radius: 5px;
+  background: linear-gradient(#f5e0b7, var(--color) 55%, #6a5132);
+  transform: rotate(var(--angle));
+  transition: transform 0.18s ease-out;
+}
+.weight {
+  position: absolute;
+  left: var(--position);
+  bottom: 6px;
+  width: 30px;
+  height: 32px;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(110deg, #fff9, var(--color) 40%, #624b30);
+  transform: translateX(-50%);
+  box-shadow: 3px 3px 8px #0004;
+  transition: left 0.18s ease-out;
+}
+.ticks {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 7px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #0006 0 1px,
+    transparent 1px 12px
+  );
+}
+.pivot {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 33px solid var(--color);
+}
+.base {
+  position: absolute;
+  top: 104px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 3px;
+  border-radius: 50%;
+  background: #0009;
+  filter: blur(2px);
+}
+.input {
+  display: block;
+  width: 100%;
+  height: 30px;
+  accent-color: var(--color);
+  cursor: ew-resize;
+  margin: 0;
+}
+.input:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.root[data-disabled="true"] {
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .weight {
+    transition: none;
+  }
+}

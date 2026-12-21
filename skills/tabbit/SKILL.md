@@ -5,12 +5,15 @@ description: Navigate, inspect, and interact with websites in Tabbit through its
 
 # Tabbit
 
+Tabbit manages this installed skill. When automatic skill installation is enabled,
+browser version updates replace the installed files. Avoid editing them in place.
+
 Control Tabbit, a Chromium browser, through its installed CLI and run Playwright
 in its tabs. Read [references](#references) only as needed.
 
 ## Connect and discover
 
-Start with `diagnose`. If the user requests a particular product, profile, or
+Start with `diagnose`. If the user requests a particular product or browser
 instance, follow [instance selection](references/recovery.md#explicit-product-or-instance-selection)
 first. On Linux, resolve the instance before starting using
 [instance pinning](references/recovery.md#keep-one-instance-for-the-task).
@@ -28,25 +31,21 @@ Use the installed launcher for every command:
 | Windows PowerShell | `& "$env:LOCALAPPDATA\Tabbit\LocalAgent\bin\tabbit-cli.exe"` |
 | Windows CMD | `"%LOCALAPPDATA%\Tabbit\LocalAgent\bin\tabbit-cli.exe"` |
 
-Results use stdout; diagnostics use stderr. On macOS and Windows, pin the
-uppercase 16-hex `TABBIT_PLAYWRIGHT_INSTANCE` ID printed on stderr:
+For Windows `nodejs` commands, use the [PowerShell example](references/cli.md#10-windows)
+to send UTF-8 JavaScript and read both inline and file results.
 
-```bash
-export TABBIT_PLAYWRIGHT_INSTANCE="<observed ID>"
-```
-
-Preserve any prior override, use the selected ID in every shell through `finish`,
-then restore it. See [instance pinning](references/recovery.md#keep-one-instance-for-the-task)
-for platform details. Shell variables such as `tabbit_cli` must also be set in
-each new shell. Use the installed launcher, not bundle binaries or direct runtime access.
-
-`diagnose` shows browser status, tasks, tabs, and groups. Example excerpt
-(some fields omitted):
+Read `profiles` for the available Profile directory names and `profile` for the
+one whose tasks, tabs, and groups are shown. To keep using that Profile, set
+`TABBIT_PLAYWRIGHT_INSTANCE` to the returned `selector`. For example, a bare
+`diagnose` can return the following excerpt.
 
 ```json
 {
   "ok": true,
   "controller": "running",
+  "profiles": ["Default", "Profile 1"],
+  "profile": "Default",
+  "selector": "0123456789ABCDEF@Default",
   "available": {
     "tabs": [{"tabId": 17, "title": "Example", "url": "https://example.com/"}],
     "groups": [{"groupId": 7, "title": "Reference", "tabs": [
@@ -57,15 +56,35 @@ each new shell. Use the installed launcher, not bundle binaries or direct runtim
 }
 ```
 
+To inspect `Profile 1` in the example above from an external agent, keep the
+instance ID and replace `Default` with the directory name from `profiles`.
+
+```bash
+export TABBIT_PLAYWRIGHT_INSTANCE='0123456789ABCDEF@Profile 1'
+"$HOME/.local/bin/tabbit-cli" diagnose
+```
+
+The result still lists both directories in `profiles` and now reports
+`"profile": "Profile 1"` and `"selector": "0123456789ABCDEF@Profile 1"`.
+Use distinct names for live external CLI tasks in different Profiles of the
+same browser instance. Reusing an active task name with a different Profile
+selector returns `PROFILE_MISMATCH`. Select its original Profile to continue
+the task, or choose a new name to start in the other Profile.
+
+Preserve any prior override, use the selected value in every shell through
+`finish`, then restore it. Older clients on macOS and Windows print a 16-hex
+instance ID on stderr. See [instance pinning](references/recovery.md#keep-one-instance-for-the-task)
+for platform details. Shell variables such as `tabbit_cli` must also be set in
+each new shell. Use the installed launcher, not bundle binaries or direct runtime access.
+
 - `available`: unowned tabs and groups you can acquire.
 - `claimed`: tabs and groups owned by other tasks.
 - `owned`: your task's tabs, shown with `diagnose --task NAME`.
 
 Ungrouped tabs are in `tabs`; grouped tabs are in `groups[].tabs`.
 `partial: true` means some group members belong to another ownership section.
-For “this tab,” match the user’s title or URL against the inventory. `active`
-means selected within one window, not globally focused. If multiple tabs could
-match, ask which one before acquiring or changing it.
+For “this tab,” use `currentTabId` from the selected Profile’s inventory.
+If it is null or absent, match the user’s title or URL and ask if several tabs match.
 
 The agent environment may block CLI execution, files, or local connections;
 use its approval flow when needed. If `diagnose` fails, follow
@@ -251,7 +270,8 @@ connection. Normal request observation and `page.fetch` remain available; use
 them as appropriate for the task. For file output, credentials, headers, or limits, read
 [browser-network requests](references/advanced-operations.md#browser-network-requests).
 
-Page screenshots return PNG artifact receipts. Open the exact
+Page screenshots return PNG artifact receipts. Visual review requires an image-capable
+model or an image viewer. Open the exact
 `result.nextAction.path` before interpreting the image or choosing coordinates.
 Check `capturedFullPage` against `requestedFullPage` before claiming full-page
 coverage. Mouse coordinates use CSS pixels; account for device scale and image
@@ -314,8 +334,7 @@ or protocol events, read [CDP](references/advanced-operations.md#page-scoped-cdp
 for page-scoped sessions and cleanup.
 
 Save important progress outside the task; its variables disappear after finish,
-expiry, or restart. For multiline code on Windows, use the
-[Windows instructions](references/cli.md#10-windows).
+expiry, or restart.
 
 Ordinary read-only calls do not need an explicit `--request-id`; the CLI generates
 one and returns it as `result.requestId`. Choose and record an explicit ID before
@@ -333,8 +352,9 @@ is pending or its response was lost, check the same task and request ID:
   --request-id save-profile --wait-ms 60000
 ```
 
-Read `result.value`, or `result.path` when `type` is `file`. This example waits
-up to 60 seconds without rerunning or extending the program; repeat while pending.
+Read the UTF-8 JSON at `result.path` if present, otherwise read `result.value`.
+This example waits up to 60 seconds without rerunning or extending the program;
+repeat while pending.
 For full status and result formats, see
 [receipts](references/cli.md#6-receipts-and-recovery) and
 [outputs](references/cli.md#7-output-screenshots-and-large-files).

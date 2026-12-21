@@ -1,0 +1,72 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 18px 30px;
+  border: 1px solid #ffffff30;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s;
+  box-shadow:
+    inset 0 1px 0 #ffffff60,
+    0 4px 10px #0002;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transform: translate(
+    calc(var(--magnet-x, 0px) * 0.25),
+    calc(var(--magnet-y, 0px) * 0.25)
+  );
+  transition: transform 0.28s;
+}
+.sheen {
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    #fff6 50%,
+    transparent 60%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.65s;
+  pointer-events: none;
+}
+.root:hover:not(:disabled) .sheen {
+  transform: translateX(70%);
+}
+.root:active:not(:disabled) {
+  box-shadow: inset 0 2px 6px #0002;
+}
+.root:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.root:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .content,
+  .sheen {
+    transition: none;
+    transform: none;
+  }
+  .sheen {
+    display: none;
+  }
+}

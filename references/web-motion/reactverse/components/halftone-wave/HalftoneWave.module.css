@@ -1,0 +1,43 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+}
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  pointer-events: none;
+}
+.field circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wave var(--speed) ease-in-out infinite;
+}
+.content {
+  position: relative;
+  padding: 30px;
+  text-align: center;
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scale(0.25);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field circle {
+    animation: none;
+    opacity: 0.45;
+  }
+}

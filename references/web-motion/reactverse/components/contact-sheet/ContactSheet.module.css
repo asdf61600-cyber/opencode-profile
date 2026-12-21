@@ -1,0 +1,91 @@
+.root {
+  width: 100%;
+  max-width: 480px;
+  color: #eee8dd;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: #242220;
+  border: 7px solid #e2d9c9;
+  box-shadow: 0 16px 35px #0003;
+}
+.image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 0.45s,
+    transform 0.7s;
+}
+.image[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+.counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 8px;
+  border-radius: 2px;
+  background: #171614bb;
+  color: #fff;
+  font: 10px monospace;
+}
+.strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 3px 4px;
+}
+.thumb {
+  position: relative;
+  flex: 0 0 60px;
+  height: 56px;
+  background: #e2d9c9;
+  padding: 3px 3px 13px;
+  border: 1px solid transparent;
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb span {
+  position: absolute;
+  bottom: 1px;
+  left: 5px;
+  color: #554d42;
+  font: 8px monospace;
+}
+.thumb[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.thumb:hover {
+  opacity: 1;
+}
+.thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.caption {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .thumb {
+    transition: none;
+  }
+}

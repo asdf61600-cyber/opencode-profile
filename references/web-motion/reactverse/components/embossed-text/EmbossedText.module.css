@@ -1,0 +1,46 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  max-width: 100%;
+  font-weight: 750;
+  font-size: inherit;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  --light: 65deg;
+  --dx: var(--depth);
+}
+.face,
+.shadow {
+  grid-area: 1/1;
+}
+.shadow {
+  color: var(--face);
+  text-shadow:
+    calc(-1 * var(--dx)) calc(-1 * var(--depth)) 1px var(--highlight),
+    var(--dx) var(--depth) 1px var(--shadow),
+    calc(var(--dx) * 2) calc(var(--depth) * 3) calc(var(--depth) * 3) #0006;
+}
+.face {
+  color: var(--face);
+  background: linear-gradient(
+    var(--light),
+    var(--shadow) -35%,
+    var(--face) 30%,
+    var(--highlight) 52%,
+    var(--face) 69%,
+    var(--shadow) 125%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+@media (forced-colors: active) {
+  .face {
+    -webkit-text-fill-color: CanvasText;
+  }
+  .shadow {
+    display: none;
+  }
+}

@@ -1,0 +1,97 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 340px;
+  max-width: 100%;
+  height: 64px;
+  border: 1px solid #ffffff13;
+  border-radius: 14px;
+  padding: 6px;
+  font-family: inherit;
+  color: #e9dfef;
+  overflow: hidden;
+}
+.root[data-disabled="true"] {
+  opacity: 0.4;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--slide-accent);
+  opacity: 0.12;
+  transform: scaleX(var(--slide-progress));
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-left: 35px;
+  font-size: 12px;
+  letter-spacing: 0.015em;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.root[data-complete="true"] .label {
+  padding-left: 0;
+  padding-right: 35px;
+}
+.rail {
+  position: relative;
+  width: calc(100% - 50px);
+  height: 100%;
+}
+.thumb {
+  position: absolute;
+  top: 0;
+  left: calc(var(--slide-progress) * 100%);
+  height: 50px;
+  width: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--slide-accent);
+  color: #34233f;
+  box-shadow: 0 2px 5px #0003;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.thumb:active {
+  cursor: grabbing;
+}
+.thumb:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.thumb:disabled {
+  cursor: default;
+}
+.root[data-dragging="true"] .thumb,
+.root[data-dragging="true"] .fill {
+  transition: none;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .fill,
+  .label {
+    transition: none;
+  }
+}

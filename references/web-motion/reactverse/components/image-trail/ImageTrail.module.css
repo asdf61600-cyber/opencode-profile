@@ -1,0 +1,51 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+}
+.content {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 0;
+  height: 100%;
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.image {
+  position: absolute;
+  display: block;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  box-shadow: 0 16px 30px #0004;
+  border: 1px solid #ffffff30;
+  animation: trail ease-out both;
+}
+@keyframes trail {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) rotate(var(--trail-angle)) scale(0.7);
+  }
+  15%,
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--trail-angle)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -80%) rotate(var(--trail-angle)) scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

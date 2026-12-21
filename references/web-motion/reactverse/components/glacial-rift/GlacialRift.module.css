@@ -1,0 +1,37 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      ellipse 12% 130% at 50% 50%,
+      #b7e5e0,
+      #398895 35%,
+      transparent 80%
+    ),
+    repeating-linear-gradient(105deg, #061625 0 8%, #225867 9%, #0b2636 11% 15%);
+}
+.canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.canvas {
+  display: block;
+  opacity: 0;
+}
+.overlay {
+  background: linear-gradient(180deg, #00000010, #00000020 45%, #00000090);
+  opacity: var(--scene-overlay, 0.3);
+}
+.content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}

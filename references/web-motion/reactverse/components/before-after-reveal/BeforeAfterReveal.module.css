@@ -1,0 +1,85 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  background: #201c29;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+.before {
+  clip-path: inset(0 calc(100% - var(--reveal-position)) 0 0);
+}
+.label {
+  position: absolute;
+  top: 20px;
+  padding: 7px 12px;
+  background: #18151d99;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff25;
+  border-radius: 6px;
+  color: #fff;
+  font:
+    11px/1.2 ui-sans-serif,
+    system-ui;
+  pointer-events: none;
+}
+.beforeLabel {
+  left: 20px;
+}
+.afterLabel {
+  right: 20px;
+}
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--reveal-position);
+  width: 2px;
+  background: var(--reveal-handle);
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 20px #0005;
+}
+.divider > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  background: var(--reveal-handle);
+  color: #25202e;
+  box-shadow: 0 4px 18px #0003;
+  font: 22px system-ui;
+}
+.divider i {
+  height: 14px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.root:focus-within {
+  outline: 2px solid var(--reveal-handle);
+  outline-offset: 4px;
+}

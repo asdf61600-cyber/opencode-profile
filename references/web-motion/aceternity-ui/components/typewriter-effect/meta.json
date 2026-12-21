@@ -1,0 +1,15 @@
+{
+    "name":  "typewriter-effect",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         "motion"
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/typewriter-effect.tsx"
+              ],
+    "demo":  "missing",
+    "sourceUrl":  "https://ui.aceternity.com/registry/typewriter-effect.json"
+}

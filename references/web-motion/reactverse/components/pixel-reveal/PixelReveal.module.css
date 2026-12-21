@@ -1,0 +1,36 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  background-color: #17141e;
+}
+.pixels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+.pixels span {
+  transform: scale(1.03);
+  transition: transform var(--pixel-duration) cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.root[data-revealed="true"] .pixels span {
+  transform: scale(0);
+}
+.root:focus-visible {
+  outline: 2px solid #cbb6e0;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixels {
+    display: none;
+  }
+}

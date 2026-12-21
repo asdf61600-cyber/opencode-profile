@@ -1,0 +1,33 @@
+.root {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.art {
+  position: absolute;
+  inset: 0;
+}
+.layer {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  pointer-events: none;
+  transform: translate(
+    calc(var(--x, 0px) * var(--depth)),
+    calc(var(--y, 0px) * var(--depth))
+  );
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.content {
+  position: relative;
+  padding: 25px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transform: none;
+    transition: none;
+  }
+}

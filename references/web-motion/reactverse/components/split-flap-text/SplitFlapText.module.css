@@ -1,0 +1,126 @@
+.root {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  font-family: monospace;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.cell {
+  position: relative;
+  display: block;
+  width: 0.78em;
+  height: 1.22em;
+  background: var(--surface);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 #ffffff13,
+    0 3px 3px #0003;
+  perspective: 220px;
+}
+.base,
+.top > span,
+.bottom > span,
+.oldBottom > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1.22em;
+}
+.seam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #0009;
+  box-shadow: 0 1px 0 #ffffff0b;
+  pointer-events: none;
+}
+.transition {
+  position: absolute;
+  inset: 0;
+  perspective: 220px;
+  animation-delay: inherit;
+}
+.top,
+.bottom,
+.oldBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: linear-gradient(#ffffff05, #0001), var(--surface);
+  animation-duration: var(--duration);
+  animation-delay: inherit;
+  animation-fill-mode: both;
+}
+.top {
+  top: 0;
+  transform-origin: 50% 100%;
+  border-radius: 4px 4px 0 0;
+  animation-name: flipTop;
+  animation-timing-function: ease-in;
+}
+.bottom,
+.oldBottom {
+  top: 50%;
+  transform-origin: 50% 0;
+  border-radius: 0 0 4px 4px;
+}
+.bottom > span,
+.oldBottom > span {
+  transform: translateY(-50%);
+}
+.bottom {
+  animation-name: flipBottom;
+  animation-timing-function: ease-out;
+}
+.oldBottom {
+  animation-name: hideOld;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes flipTop {
+  0% {
+    transform: rotateX(0);
+  }
+  50%,
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes flipBottom {
+  0%,
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+@keyframes hideOld {
+  0%,
+  49.99% {
+    visibility: visible;
+  }
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transition {
+    display: none;
+  }
+}

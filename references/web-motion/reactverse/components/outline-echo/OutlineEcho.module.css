@@ -1,0 +1,40 @@
+.root {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  white-space: pre-wrap;
+  outline: none;
+}
+.echo {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--outline);
+  transform: translate(
+    calc(var(--layer) * var(--distance) * 0.55),
+    calc(var(--layer) * var(--distance) * 0.55)
+  );
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.face {
+  position: relative;
+}
+.root[data-active="true"] .echo {
+  transform: translate(
+    calc(var(--layer) * var(--distance) * -0.45),
+    calc(var(--layer) * var(--distance))
+  );
+}
+.root:focus-visible {
+  outline: 1px dashed var(--outline);
+  outline-offset: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .echo {
+    transition: none;
+  }
+}

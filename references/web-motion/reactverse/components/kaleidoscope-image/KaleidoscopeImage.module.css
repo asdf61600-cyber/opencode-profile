@@ -1,0 +1,30 @@
+.root {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: #211d25;
+}
+.root svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.spin {
+  transform-origin: 200px 200px;
+  animation: spin var(--speed) linear infinite;
+}
+.root svg[data-paused="true"] .spin {
+  animation-play-state: paused;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

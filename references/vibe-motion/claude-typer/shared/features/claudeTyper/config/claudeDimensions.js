@@ -1,0 +1,7 @@
+export const DEFAULT_CLAUDE_WIDTH = 800;
+export const DEFAULT_CLAUDE_HEIGHT = 300;
+export const DEFAULT_VIDEO_WIDTH = 1080;
+export const DEFAULT_VIDEO_HEIGHT = 1080;
+
+export const PREVIEW_DEFAULT_WIDTH_RATIO = 0.9;
+export const PREVIEW_DEFAULT_HEIGHT_RATIO = 0.6;

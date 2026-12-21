@@ -1,0 +1,42 @@
+.root {
+  width: fit-content;
+  max-width: 100%;
+  padding: 20px;
+  border: 1px solid #ffffff14;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 2px 8px #0006,
+    0 8px 20px #0002;
+  box-sizing: border-box;
+}
+.display {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.off {
+  fill: var(--off);
+}
+.on {
+  fill: var(--color);
+  animation: wave var(--speed) ease-in-out infinite;
+}
+.display[data-paused="true"] .on {
+  animation-play-state: paused;
+}
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .on {
+    animation: none;
+  }
+}

@@ -1,0 +1,31 @@
+.text {
+  display: block;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(var(--split-distance)) rotateX(-50deg);
+  filter: blur(6px);
+  transition:
+    transform var(--split-duration) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity var(--split-duration),
+    filter var(--split-duration);
+  will-change: transform;
+}
+.text[data-visible="true"] .letter {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transition: none;
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+}

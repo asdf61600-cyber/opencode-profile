@@ -19,3 +19,7 @@ vendor/
 
 # rebuildable index, never commit
 memory/everos/.index/
+
+# binary / raw memory stores — only redacted snapshots are committed
+memory/engram.db
+memory/everos/

@@ -1,0 +1,34 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.bar {
+  display: block;
+  flex: 1;
+  height: 100%;
+  border-radius: 20px;
+  transform: scaleY(var(--rest));
+  animation: pulse var(--speed) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+  box-shadow: inset 1px 0 #ffffff30;
+}
+.root[data-paused="true"] .bar {
+  animation-play-state: paused;
+}
+@keyframes pulse {
+  from {
+    transform: scaleY(0.18);
+    opacity: 0.5;
+  }
+  to {
+    transform: scaleY(var(--rest));
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

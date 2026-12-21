@@ -1,0 +1,43 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+  background: #111513;
+  color: #f2f8f4;
+  padding: 32px;
+  box-sizing: border-box;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    var(--spotlight-radius) circle at var(--spotlight-x, 50%)
+      var(--spotlight-y, 0%),
+    var(--spotlight-color),
+    transparent 70%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.card:hover::before,
+.card:focus-within::before {
+  opacity: min(1, calc(var(--spotlight-opacity) * 1.8));
+}
+.content {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card::before {
+    transition: none;
+    background: radial-gradient(
+      var(--spotlight-radius) circle at 50% 0%,
+      var(--spotlight-color),
+      transparent 70%
+    );
+  }
+}

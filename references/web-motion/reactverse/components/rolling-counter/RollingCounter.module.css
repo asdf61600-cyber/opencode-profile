@@ -1,0 +1,44 @@
+.root {
+  display: inline-block;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.visual {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+}
+.window {
+  display: inline-block;
+  height: 1em;
+  width: 0.65em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--counter-duration) cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+.reel > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  flex-shrink: 0;
+  text-align: center;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    transition: none;
+  }
+}

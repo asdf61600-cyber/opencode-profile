@@ -1,0 +1,96 @@
+.root {
+  width: 100%;
+  min-width: 0;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  margin: 0 12px 35px;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  box-shadow: 0 16px 36px #0003;
+  overflow: hidden;
+  transform-origin: 50% 90%;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.22s;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.card[data-dragging="true"] {
+  transition: none;
+  cursor: grabbing;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 100%;
+  padding: 28px;
+}
+.content h3 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.content p {
+  color: inherit;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+.navigation button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffff28;
+  background: #ffffff08;
+  color: inherit;
+  cursor: pointer;
+  font: 18px system-ui;
+}
+.navigation span {
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #aaa2b9;
+  font-variant-numeric: tabular-nums;
+}
+.navigation button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.navigation button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

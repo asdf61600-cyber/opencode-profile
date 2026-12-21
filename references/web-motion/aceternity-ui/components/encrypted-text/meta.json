@@ -1,0 +1,15 @@
+{
+    "name":  "encrypted-text",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         "motion"
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/encrypted-text.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/encrypted-text.json"
+}

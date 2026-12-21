@@ -1,0 +1,18 @@
+{
+    "name":  "sparkles",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         "@tsparticles/react",
+                         "@tsparticles/engine",
+                         "@tsparticles/slim",
+                         "motion"
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/sparkles.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/sparkles.json"
+}

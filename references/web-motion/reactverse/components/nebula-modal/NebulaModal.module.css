@@ -1,0 +1,109 @@
+.root {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 40px;
+  border: 1px solid #ffffff25;
+  border-radius: 22px;
+  background: var(--nm-base);
+  color: #f1f4f8;
+  box-shadow: 0 30px 130px #0009;
+  overflow: auto;
+}
+.root::backdrop {
+  background: #05080dbb;
+  backdrop-filter: blur(9px);
+}
+.root[open] {
+  animation: enter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 0%, var(--nm-accent), transparent 65%),
+    radial-gradient(ellipse at 100% 100%, var(--nm-highlight), transparent 70%);
+  opacity: calc(var(--nm-intensity) * 0.16);
+}
+.content {
+  position: relative;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  border: 0;
+  background: transparent;
+  color: #acb4c3;
+  font-size: 25px;
+  padding: 4px 8px;
+  z-index: 1;
+  cursor: pointer;
+}
+.title {
+  font:
+    600 27px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+.subtitle {
+  font:
+    400 16px/1.6 system-ui,
+    sans-serif;
+  color: #c6cbda;
+  margin: 0 0 12px;
+}
+.body {
+  font:
+    400 14px/1.7 system-ui,
+    sans-serif;
+  color: #a2adbb;
+  margin: 0;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.actions button {
+  border-radius: 8px;
+  padding: 11px 18px;
+  font:
+    500 14px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.primary {
+  background: var(--nm-highlight);
+  color: #0b1720;
+  border: 1px solid transparent;
+}
+.secondary {
+  border: 1px solid #ffffff30;
+  background: #ffffff08;
+  color: #e5e9ef;
+}
+.root button:focus-visible {
+  outline: 2px solid var(--nm-highlight);
+  outline-offset: 4px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[open] {
+    animation: none;
+  }
+}

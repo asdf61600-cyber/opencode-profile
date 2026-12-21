@@ -1,0 +1,45 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100px;
+  overflow: hidden;
+}
+.art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.top {
+  fill: color-mix(in srgb, var(--color), #fff 22%);
+}
+.left {
+  fill: var(--color);
+}
+.right {
+  fill: color-mix(in srgb, var(--color), #000 40%);
+}
+.prism {
+  animation: float var(--speed) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+.art[data-paused="true"] .prism {
+  animation-play-state: paused;
+}
+.content {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+@keyframes float {
+  to {
+    transform: translateY(-20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism {
+    animation: none;
+  }
+}

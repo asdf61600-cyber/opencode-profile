@@ -1,0 +1,129 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  width: 100%;
+  min-width: 0;
+  color: #e8e2ed;
+  font-family: inherit;
+}
+.track {
+  position: relative;
+  display: flex;
+  gap: var(--film-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 12px;
+  padding: 12px;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.track::after {
+  content: "";
+  flex: 0 0 max(0px, calc(100% - var(--film-width) - var(--film-gap)));
+  pointer-events: none;
+}
+.item {
+  flex: 0 0 min(var(--film-width), calc(100% - 24px));
+  min-width: 0;
+  scroll-snap-align: start;
+  opacity: 0.45;
+  transform: scale(0.96);
+  transform-origin: top left;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.item[data-active="true"],
+.item:focus-within {
+  opacity: 1;
+  transform: scale(1);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: var(--film-height);
+  border: 1px solid #ffffff0d;
+  border-radius: 10px;
+  background: #24212b center/cover;
+  padding: 0;
+  cursor: pointer;
+}
+.image:focus-visible {
+  outline: 2px solid #dbc8ed;
+  outline-offset: 4px;
+}
+.caption {
+  display: flex;
+  gap: 15px;
+  padding: 17px 2px 3px;
+}
+.number {
+  font-size: 10px;
+  opacity: 0.35;
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.caption p {
+  font-size: 11px;
+  opacity: 0.5;
+  margin: 7px 0 0;
+  line-height: 1.5;
+}
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 12px 0;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff14;
+}
+.count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.count span {
+  opacity: 0.35;
+  margin-left: 6px;
+}
+.navigation > div {
+  display: flex;
+  gap: 8px;
+}
+.navigation button {
+  height: 32px;
+  width: 38px;
+  background: transparent;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+.navigation button:hover {
+  background: #ffffff0a;
+}
+.navigation button:focus-visible {
+  outline: 2px solid #dbc8ed;
+  outline-offset: 3px;
+}
+.navigation button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

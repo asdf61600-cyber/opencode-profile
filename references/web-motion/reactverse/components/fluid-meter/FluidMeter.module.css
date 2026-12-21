@@ -1,0 +1,57 @@
+.root {
+  position: relative;
+  max-width: 100%;
+  aspect-ratio: 1;
+  color: #edf2f7;
+}
+.tank {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.level {
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wave {
+  animation: flow var(--speed) linear infinite;
+}
+.back {
+  animation: flow calc(var(--speed) * 1.5) linear infinite reverse;
+}
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 25px;
+}
+.content strong {
+  font: 500 clamp(24px, 5vw, 46px) / 1 sans-serif;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px #0003;
+}
+.content span {
+  font: 11px/1.4 sans-serif;
+  opacity: 0.65;
+}
+@keyframes flow {
+  to {
+    transform: translateX(220px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .back {
+    animation: none;
+  }
+  .level {
+    transition: none;
+  }
+}

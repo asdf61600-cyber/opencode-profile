@@ -1,0 +1,43 @@
+.root {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.3;
+  perspective: 500px;
+}
+.letters {
+  display: inline-block;
+  padding-block: var(--amplitude);
+}
+.letters > span {
+  display: inline-block;
+  animation: wave var(--speed) ease-in-out infinite;
+  animation-play-state: var(--play);
+  transform-origin: 50% 70%;
+  white-space: pre;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(calc(var(--amplitude) * -0.5)) rotateX(-24deg);
+    filter: brightness(0.72);
+  }
+  50% {
+    transform: translateY(var(--amplitude)) rotateX(24deg);
+    filter: brightness(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letters > span {
+    animation: none;
+  }
+}

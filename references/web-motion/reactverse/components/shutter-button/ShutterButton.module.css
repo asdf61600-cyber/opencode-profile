@@ -1,0 +1,64 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  overflow: hidden;
+  padding: 18px 23px;
+  border: 1px solid color-mix(in srgb, var(--color), transparent 60%);
+  border-radius: 7px;
+  background: var(--background);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+.shutters {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: -1;
+}
+.shutters i {
+  flex: 1;
+  background: var(--color);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.shutters i:nth-child(even) {
+  transform-origin: 50% 100%;
+}
+.root:not(:disabled):is(:hover, :focus-visible) .shutters i {
+  transform: scaleY(1.01);
+}
+.root:not(:disabled):is(:hover, :focus-visible) {
+  color: var(--active-text);
+}
+.arrow {
+  transition: transform 0.3s;
+}
+.root:not(:disabled):hover .arrow {
+  transform: translateX(3px);
+}
+.root:active {
+  translate: 0 1px;
+}
+.root:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 4px;
+}
+.root:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .shutters i,
+  .arrow {
+    transition: none;
+  }
+}

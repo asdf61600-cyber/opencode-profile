@@ -1,0 +1,127 @@
+Account & Billing
+
+Last updated: Fri 23 Oct 2026
+
+Terms & Conditions
+
+support@originkit.dev
+
+1. Plans
+
+Originkit offers three plans:
+
+Pricing page
+
+2. Monthly and yearly billing
+
+You can switch between monthly and yearly at any time. The change takes effect as described in Section 5.
+
+3. How copy limits work
+
+Paid plans include copy allowances for components, sections, and templates. These are separate pools: using template copies does not consume component copies.
+
+Each pool has a daily cap and there is no weekly cap. Ultimate has no daily cap either, and every plan is covered by the fair-use rule below.
+
+If you hit a limit, access resumes at the next reset. You can upgrade at any time for a higher allowance, effective immediately.
+
+Fair use. Allowances are set generously for real development work. Automated scraping, bulk extraction, or sharing account access to pool allowances is a breach of our terms and may result in suspension without refund.
+
+4. What you keep
+
+Components you copied while subscribed are yours permanently. The source is in your project. Downgrading, cancelling, or letting a subscription lapse does not remove code from your codebase or revoke your right to keep using it in projects already built.
+
+Licensing & Usage
+
+5. Upgrades, downgrades, and plan changes
+
+Upgrading takes effect immediately.
+
+You get the higher allowances right away, we charge the difference between the two plan prices, and your billing date resets to the day you upgrade. Your next renewal is one full period from that date, not from your original billing date.
+
+Downgrading takes effect at the end of your current billing period.
+
+Nothing is charged on the day you ask for it. You keep your current plan's features and allowances until the period ends, and no refund is issued for time you have already paid for, because you keep the full use of it.
+
+Monthly to yearly takes effect immediately.
+
+This is treated as an upgrade: the difference is charged now and your yearly term starts that day.
+
+Yearly to monthly takes effect at the end of your annual term.
+
+Whatever the change, the exact amount and the exact next charge date are shown for confirmation before you pay. That quote is the authority, not this page.
+
+Some payment methods, including UPI and bank mandates, can take up to 48 hours to confirm. While a change is settling, further plan changes are held until it completes, so a single change cannot be started twice.
+
+6. Refunds
+
+Refund requests must be made within 7 days of payment. Please contact us early if something isn't right.
+
+Monthly plans are non-refundable.
+
+Once a monthly payment is made, it covers that month. You can cancel any time to stop future charges.
+
+Yearly plans can be refunded within 7 days.
+
+If you cancel a yearly plan within 7 days of payment, we refund what you paid minus one month at our standard monthly rate. The time you had access is charged at the regular monthly price, not the discounted yearly rate.
+
+How the calculation works:
+
+Example: you paid $49 for Pro yearly and cancelled on day 6. One month at the standard $8 monthly rate is deducted, so your refund is $41.
+
+Usage must be reasonable.
+
+Refunds are for people who found the plan wasn't a fit. If an account has used a large share of its copy allowance before requesting a refund, we may reduce the refund further or decline it. Subscribing, copying heavily, and then requesting a refund isn't accepted.
+
+How to request a refund:
+
+Refunds go back to the original payment method in the original transaction currency.
+
+7. What isn't refundable
+
+Billing errors are always refundable. Duplicate charges, charges after cancellation, or charges in error are refunded in full regardless of the window. Those are ours to fix.
+
+8. Cancelling
+
+When you cancel:
+
+After the period ends, your account moves to the Free tier. Your account, saved configurations, and presets remain intact. Nothing is deleted.
+
+9. Failed payments
+
+If a payment fails, we retry and notify you. You keep access for the remainder of the period you already paid for while we retry, so a failed renewal is never an instant cut off.
+
+If it is still unpaid when that period ends, your account moves to the Free tier. Update your payment method to restore access. Your data, saved configurations, and presets are preserved either way.
+
+10. How refunds are processed
+
+Approved refunds go back to the original payment method through Dodo Payments.
+
+Refunds are issued in the original transaction currency. We're not responsible for exchange rate differences or fees charged by your bank.
+
+11. Price changes and discontinued plans
+
+We may change pricing. Existing subscribers are notified in advance, and a new price applies from your next billing period onward, never retroactively to a period already paid for. If you don't want to continue at a new price, cancel before your renewal date.
+
+If we discontinue a paid plan or the service entirely, we will notify subscribers and refund the unused portion of any prepaid period on a prorated basis.
+
+12. Taxes and invoices
+
+Prices exclude applicable taxes unless stated at checkout. Where GST or other taxes apply, they're shown before payment. Invoices are available in your account billing settings and emailed on each charge.
+
+To add a business name, address, or GSTIN to your invoices, update your billing details before the charge. We can reissue invoices, but it's easier if the details are there first.
+
+13. Contact
+
+For any billing, refund, or cancellation question:
+
+We answer billing emails quickly, and we don't make refunds difficult.
+
+404
+
+That page doesn’t exist.
+
+Back to gallery
+
+Account & Billing · Originkit
+
+Page not found.

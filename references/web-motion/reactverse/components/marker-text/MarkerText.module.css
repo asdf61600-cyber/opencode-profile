@@ -1,0 +1,54 @@
+.root {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  isolation: isolate;
+  line-height: 1.25;
+  outline: none;
+  padding: 0.3em 0.65em;
+  vertical-align: baseline;
+}
+.root[data-variant="underline"] {
+  padding: 0.05em 0.08em 0.25em;
+}
+.text {
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.root svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.root path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset var(--duration) cubic-bezier(0.33, 0, 0.2, 1),
+    opacity 120ms ease;
+}
+.root[data-active="true"] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+@starting-style {
+  .root[data-active="true"] path {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+.root:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root path {
+    transition: none;
+  }
+}

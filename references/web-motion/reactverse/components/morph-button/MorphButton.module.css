@@ -1,0 +1,82 @@
+.root {
+  position: relative;
+  width: var(--width);
+  max-width: 100%;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid #ffffff35;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color), #fff 15%),
+    var(--color)
+  );
+  color: var(--text);
+  box-shadow:
+    0 8px 20px #0003,
+    inset 0 1px 0 #ffffff30;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-radius 0.45s,
+    background 0.3s;
+}
+.label {
+  white-space: nowrap;
+  transition:
+    opacity 0.15s,
+    transform 0.3s;
+  display: block;
+}
+.root[data-status="loading"],
+.root[data-status="success"] {
+  width: 52px;
+  border-radius: 50%;
+  padding: 0;
+}
+.root[data-status="loading"] .label,
+.root[data-status="success"] .label {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+}
+.root:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 5px;
+}
+.root:disabled {
+  cursor: default;
+}
+.root:disabled:not([data-status="loading"]) {
+  opacity: 0.4;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .label {
+    transition: none;
+  }
+  .spinner {
+    animation: none;
+  }
+}

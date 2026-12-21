@@ -1,0 +1,36 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+}
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 74%);
+}
+.swirl {
+  transform-origin: 250px 250px;
+  animation: orbit var(--speed) linear infinite;
+}
+.content {
+  position: relative;
+  padding: 30px;
+  text-align: center;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swirl {
+    animation: none;
+  }
+}

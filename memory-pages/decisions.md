@@ -54,3 +54,11 @@ sources:
 ## ai-prototype-pipeline skill 落地（2026-12-02）
 
 把博主 12 步 AI 原型提示词流水线落地为 OpenCode skill + `/prototype` 命令：关键演进是 Figma 原型改为可点 HTML（`lo-fi/` 灰阶、`hi-fi/` 高保真）、阶段 E/I 用 reviewer 子代理独立评审、产物落盘抗压缩、评审通过后才接 spec-driven-development 进编码（engram#5, 2026-12-02）。
+
+## RAW-RAG 调研与 EverOS 唤醒结论（2026-12-17）
+
+网传出处有误：`arXiv:2510.18916` 实为数论论文、`ictxw/RAW-RAG` 为 404。真论文 arXiv:2610.30755《Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought》(2026-10-22)，官方实现 github.com/Litmeb/RAW-RAG。方法：原始对话按 256 token 切块+32 重叠 → 平面向量取 top-128 → 交叉编码器重排取 top-15 → 读者模型，写入阶段零 LLM 抽取。四基准 7 组「基准×模型」设置里 6 组第一（领先 0.13–5.53 分），百万 token 摄取 0.3 小时、比 agentic memory 快 10–83 倍；Mem0 审计显示 UPDATE/DELETE 只占几个百分点、改成只增不改反而更准；消融去掉重排器掉 3.92 分、加原子事实抽取反而暴跌 19.62 分。
+
+采用三原则（不新建 RAW-RAG 层）：① 重排优先于切块调参；② 少做事实改写、多留原文；③ 召回层用「原文块向量 + 重排」。AGENTS.md 属规则/身份，必须常驻，不进检索域。
+
+关键事实（已实测核对）：EverOS 的 `everos.toml` 本就具备同构能力——`[embedding]` Qwen3-Embedding-4B、dim=1024，`[rerank]` 支持 deepinfra/vllm/dashscope，但两处 `api_key` 均为空；magpie `/v1/embeddings` 返回 404；本机未装 ollama。故 EverOS 实际降级为仅关键词召回。真正杠杆不是新建一套，而是给 EverOS 补 embedding+rerank provider（本地开源模型需先装 embedder+reranker 服务，或用托管 key）。是否启用待主人决定。

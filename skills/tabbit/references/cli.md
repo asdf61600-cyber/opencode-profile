@@ -105,8 +105,8 @@ omit the flag. It cannot be enabled on an existing ungrouped task; use
 still takes precedence for a browser-hosted local task.
 
 For tasks started without `--group`, a program that opens a tab and leaves at least
-three owned tabs receives a grouping suggestion: `result.suggestions` in the
-compact response, or `outcome.suggestions` in the full receipt. It recommends
+three owned tabs receives a `group_pages` entry in `result.advice` in the
+compact response, or `outcome.advice` in the full receipt. It recommends
 `tabbit.evaluate` without grouping tabs automatically.
 
 ### Reconnect to a previous task
@@ -195,6 +195,8 @@ URLs are simplified; task diagnostics and some tab fields are omitted.
     "cli": "connected",
     "browser": "connected"
   },
+  "focusedWindowId": 1,
+  "currentTabId": 17,
   "available": {
     "tabs": [
       {
@@ -281,6 +283,8 @@ already identifies the task.
 
 | Inventory field | Meaning |
 | --- | --- |
+| `focusedWindowId` | ID of the focused normal browser window in the selected Profile, or null if none is focused. |
+| `currentTabId` | Selected tab in that window, or null if unavailable. |
 | `available` | Tabs not owned by a task. |
 | `claimed` | Tabs grouped by the task that owns them. |
 | `owned` | The requested task's inventory when `--task` is supplied. |
@@ -294,10 +298,8 @@ already identifies the task.
 sections. Discovery does not acquire tabs. A group title is not its ID;
 runtime labels such as `p1` are not numeric inventory IDs.
 
-For “this tab,” match the user's title/URL against the inventory. The CLI does
-not currently expose `currentTabId` or `focusedWindowId`. `active` identifies the
-selected tab within each window, not the globally focused tab. If the intended
-tab cannot be identified uniquely, ask before claiming or changing it.
+For “this tab,” use `currentTabId` from the selected Profile’s inventory.
+If it is null or absent, match the user’s title or URL and ask if several tabs match.
 
 ### Claim and execute in one call
 
@@ -443,11 +445,13 @@ the old operation was never executed.
 
 ### Receipt lifetime
 
-Receipts belong to the runtime. Plain `finish` removes that live task's receipts.
-Idle expiry keeps recent expired-task receipts available by name in the current
-runtime, but that cache is bounded and is not an archival guarantee. A subsequent
-expiry under the same name can replace it. Browser/runtime restart does not
-restore the old live receipt lookup.
+Plain `finish` removes that live task's receipts. Idle expiry keeps recent
+receipts available by name in the current runtime. Automatic interruption of
+an active possible mutation keeps a recent recovery receipt under the
+original task name, request ID, and Profile, including after a runtime
+restart. If the runtime stopped before updating that receipt, it reports
+`OUTCOME_UNKNOWN`. Reusing its request ID returns that receipt without running
+JavaScript. History is bounded, and restarting still resets live task state.
 
 Save needed results and request identities outside the task. JSON result files
 and screenshot artifacts survive ordinary task finish and idle expiry.
@@ -494,11 +498,13 @@ return await page.screenshot({fullPage: false});
 JS
 ```
 
-Page screenshots produce managed PNG artifacts. The compact response provides
-`result.nextAction.type: "load_image"` and `result.nextAction.path`. Open that
-exact path with the caller's image viewer. The returned value is an artifact
-receipt, not a Buffer. Locator screenshots retain their native Buffer behavior,
-so do not return a locator screenshot Buffer as a JSON result.
+When a program returns `await page.screenshot(...)`, the full receipt has
+`result.type: "inline"`. Its `result.value` is a `browser_screenshot` artifact
+with the PNG path in `result.value.path`, plus dimensions and a SHA-256 digest.
+The compact response also provides `result.nextAction` with type `load_image`.
+Visual verification requires opening the PNG in an image viewer or passing it
+to a model that accepts image inputs. Locator screenshots return a Buffer.
+Avoid returning that Buffer as a JSON result.
 
 ### Large JSON results
 
@@ -525,7 +531,7 @@ For a plain large result, the compact response resembles:
 }
 ```
 
-A receipt identifies the same file as
+For a JSON payload above the inline limit, the full receipt identifies the JSON file as
 `{type: "file", path, mimeType, byteLength}`. Read the file directly with a local
 file tool, or parse it with a local script. For example, after saving a compact
 response to `result.json`:
@@ -548,14 +554,27 @@ There is **no `resource` command** and no resource pagination step. Files surviv
 task cleanup, so retain the returned path before finishing. Re-reading an
 existing receipt returns the same file path.
 
+### Optional response fields
+
+| Field | Meaning |
+| --- | --- |
+| `result.advice[]` | Coaching entries with `kind` and `message`. Opening pages can produce `close_pages` and `group_pages` (also stored in the full receipt’s `outcome.advice`). Periodic batching guidance uses `batch_searches` in the compact response. |
+| `result.nextAction` | Artifact action with `type` (`load_image` or `read_file`), `path`, and `mimeType`. |
+| `result.recoveryHint` | Text explaining how to continue after a pending, failed, or interrupted program. Full receipt reads expose `recoveryHint` at the top level. |
+| `reminders[]` | Top-level task notices. Once a task is at least 90 seconds old, a response can include `{type: "task_finish_reminder", taskName, message}` once per task lifetime. |
+
+Older runtimes emit coaching as `result.suggestions` (strings) or a string
+`result.nextAction`, and can also use a string `nextAction` for recovery.
+Clients supporting both formats should check the field type before using its path.
+
 ## 8. Exit codes, errors, and shell integration
 
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Success, including help/version and successful program results. |
-| 64 | Native CLI usage or invocation error. |
+| 64 | Native invocation rejected before runtime dispatch, e.g. `tabbit-cli --version --bogus` or `tabbit-cli help one two`. |
 | 69 | Routing/availability failure; Linux also uses it for rejected runtime requests. |
-| 70 | Failed/interrupted program; macOS/Windows also use it for rejected runtime requests. |
+| 70 | Failed or interrupted program. On macOS/Windows a runtime-rejected command such as `tabbit-cli bogus` or a `nodejs` request with `--timeout-ms 0` also exits 70 with `CLI_INVALID_ARGUMENT` on stderr. |
 | 75 | Program is queued or running after the call's wait ended. |
 
 Capture stdout and stderr separately:
@@ -572,11 +591,11 @@ failures also return their result/receipt on stdout. Native routing errors and
 rejected requests can instead produce `{ok: false, error}` on stderr, with no
 stdout result. Inspect structured `error.code` before choosing recovery; Linux
 exit 69 alone does not imply a broken route. Do not merge stderr into a stream
-you expect to parse as JSON: unpinned macOS/Windows routing also prints a plain
+you expect to parse as JSON: unpinned instance selection also prints a plain
 instance-selection line there.
 
 For submitted failures, inspect `result.errorName`, `result.errorCode`,
-`result.error`, and `result.nextAction`. Direct receipt reads put error fields
+`result.error`, and `result.recoveryHint`. Direct receipt reads put error fields
 at the top level. Error details can retain Playwright call logs and
 `stdin:line:column` locations. Syntax failures can include nearby source text.
 
@@ -585,7 +604,8 @@ at the top level. Error details can retain Playwright call logs and
 | `CLI_INVALID_ARGUMENT` | Follow the command-specific syntax and correction in the error. |
 | `EVALUATION_TIMEOUT` / `taskTerminated` | Reacquire retained tabs if continuation or outcome verification requires them. Resolve uncertain mutations before retrying. |
 | Ownership/acquisition failure | Inspect `diagnose` and acquisition details; correct the selection. |
-| `TAB_DETACHED` | If the tab still exists, reacquire its observed ID. |
+| `TAB_NOT_FOUND` | A requested tab is missing or ineligible for acquisition in the selected Profile. Refresh `diagnose` and claim an eligible ID. |
+| `TAB_DETACHED` | A previously attached tab detached from the task. Check its ID and detach reason, then reacquire it if still eligible. |
 | `OUTCOME_UNKNOWN` or missing receipt | Inspect externally visible state before repeating a possible mutation. |
 | `RESULT_TOO_LARGE` | Return a bounded selection or smaller summary. |
 | `SITE_RATE_LIMITED` in issue metadata | Respect the reported origin and retry timing; issue reporting does not retry automatically. |
@@ -619,29 +639,31 @@ A still-running evaluation can force cleanup that retains tabs despite
 remaining tabs matter. A confirmed-empty implicit startup page can be removed
 even during normal retained cleanup.
 
+If pending downloads exhaust the cleanup budget, `finish` returns
+`summaryIncomplete: true`. The `artifacts` list reports files present at cleanup.
+
 After finish, reclaim retained pages with `nodejs --claim tab:ID` or
 `nodejs --claim group:ID`. This starts a new task; old JavaScript globals and
 live receipts are not restored.
 
 ## 10. Windows
 
-PowerShell launcher:
+From PowerShell, diagnose with the installed launcher. `diagnose` already
+returns JSON.
 
 ```powershell
 $tabbitCli = "$env:LOCALAPPDATA\Tabbit\LocalAgent\bin\tabbit-cli.exe"
-& $tabbitCli --help
 & $tabbitCli diagnose
-& $tabbitCli receipt --task "Research" --request-id inspect-1 --wait-ms 20000
-& $tabbitCli finish --task "Research"
 ```
 
-For multiline code, save a UTF-8 file and use CMD input redirection to avoid
-PowerShell pipeline encoding differences.
-
-Create `inspect.js` in PowerShell:
+Save the program as UTF-8 without a BOM. PowerShell's `--%` passes the
+redirection and quoting to `cmd.exe`. CMD supplies the file as the CLI's stdin
+and captures the original stdout bytes, leaving stderr visible. Record the
+request ID before submitting so you can recover a lost response.
 
 ```powershell
 $code = @'
+await page.goto("https://example.com/", {waitUntil: "domcontentloaded"});
 return {title: await page.title(), url: page.url()};
 '@
 [System.IO.File]::WriteAllText(
@@ -649,28 +671,79 @@ return {title: await page.title(), url: page.url()};
   $code,
   [System.Text.UTF8Encoding]::new($false)
 )
+cmd.exe /d /s /c --% ""%LOCALAPPDATA%\Tabbit\LocalAgent\bin\tabbit-cli.exe" nodejs --task "Research" --request-id inspect-1 < inspect.js > inspect-response.json"
+$tabbitExit = $LASTEXITCODE
 ```
 
-Then run from a CMD terminal in that directory:
+Read the captured response by status before accessing the value. For large
+results, `result.path` points to a UTF-8 file containing the returned JSON
+value at its root. The same result handling works for `receipt` responses.
 
-```bat
-"%LOCALAPPDATA%\Tabbit\LocalAgent\bin\tabbit-cli.exe" nodejs --task "Research" --request-id inspect-1 < inspect.js
+```powershell
+"CLI exit: $tabbitExit"
+$reply = $null
+try {
+  $raw = Get-Content -LiteralPath .\inspect-response.json -Raw -Encoding UTF8 -ErrorAction Stop
+  if ($raw) {
+    $reply = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
+  }
+} catch {
+  Write-Warning $_.Exception.Message
+}
+if ($reply.status -eq 'succeeded') {
+  if ($reply.result.path) {
+    Get-Content -LiteralPath $reply.result.path -Raw -Encoding UTF8 | ConvertFrom-Json
+  } else {
+    $reply.result.value
+  }
+} elseif ($reply.status -in 'failed', 'interrupted') {
+  $raw
+} else {
+  'Check stderr and read the receipt for Research / inspect-1.'
+}
 ```
 
-These Windows examples are source-based; the live verification for this guide
-was performed on macOS.
+For `queued`, `running`, or a missing or unusable response with an uncertain
+outcome, read the receipt on the same browser instance using the original
+task and request ID. Repeat the receipt command while pending, using the
+same result handling above. For a returned terminal failure, follow its
+error and recovery fields.
+
+```powershell
+cmd.exe /d /s /c --% ""%LOCALAPPDATA%\Tabbit\LocalAgent\bin\tabbit-cli.exe" receipt --task "Research" --request-id inspect-1 --wait-ms 20000 > inspect-response.json"
+$tabbitExit = $LASTEXITCODE
+```
+
+After verifying the result, finish the task with
+`& $tabbitCli finish --task "Research"`.
 
 ## 11. Instance selection and build activation
 
-For a requested product/profile/instance, select it before the first `diagnose`.
-Otherwise use the launcher's choice and pin that same instance for the task.
-macOS and Windows report it as `TABBIT_PLAYWRIGHT_INSTANCE=<ID>` on stderr;
-Linux does not and needs the sole matching registry record identified first.
+Select a requested browser instance before the first `diagnose`. Read
+`profiles` for its available Profile directories and `profile` for the
+selected directory. Pin its `selector` for later commands. To choose another
+listed directory for an external task, set `TABBIT_PLAYWRIGHT_INSTANCE` to
+`INSTANCE@PROFILE`, for example `0123456789ABCDEF@Profile 1`.
+Without an explicit selector, the launcher prefers the most recently active live
+instance, then the newest offline instance. It prints the selected instance ID as
+`TABBIT_PLAYWRIGHT_INSTANCE=<ID>` on stderr. Linux also honors
+`TABBIT_PLAYWRIGHT_PRODUCT` when filtering registered instances.
+
+Within one browser instance, live external CLI tasks in different Profiles need
+distinct names. With only the instance ID set, a new task uses the runtime's
+default Profile and an existing task can be found by name across Profiles.
+An explicit selector stays within the selected Profile. Reusing a live task name
+or reading its receipt from a different Profile returns `PROFILE_MISMATCH`.
+An unloaded Profile returns `PROFILE_NOT_FOUND` when starting a new task.
+
+When the browser's Local Agent invokes the CLI, the current turn selects its
+Profile. The same CLI task name within that Local Agent conversation can have
+independent sessions, tabs, and receipts in different Profiles.
 
 Follow [keep one instance](recovery.md#keep-one-instance-for-the-task) for
 recording the selected ID, carrying it into separate shell calls, and restoring
 any prior override only after confirmed finish. For a requested different
-product or profile, follow
+product or browser instance, follow
 [instance selection](recovery.md#explicit-product-or-instance-selection).
 The version string is not an instance ID.
 

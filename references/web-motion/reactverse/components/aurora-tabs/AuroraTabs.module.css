@@ -1,0 +1,202 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: var(--at-min-height, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.25), transparent 55%),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(168, 85, 247, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 120%,
+      rgba(15, 23, 42, 1),
+      rgba(15, 23, 42, 1)
+    );
+  background-color: var(--at-color-bg, #020617);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.shell {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  padding: 0.9rem 0.95rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(15, 23, 42, 1),
+    rgba(15, 23, 42, 0.98)
+  );
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 1);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--at-rotate-x, 0deg)) rotateY(var(--at-rotate-y, 0deg));
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease-out;
+}
+
+.aurora {
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at calc(10% + var(--at-glow-x, 0%)) 0%,
+      rgba(56, 189, 248, 0.8),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at calc(80% + var(--at-glow-x, 0%)) 0%,
+      rgba(168, 85, 247, 0.8),
+      transparent 60%
+    );
+  opacity: calc(0.35 + 0.35 * var(--at-intensity, 0.9));
+  filter: blur(18px);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease-out,
+    filter 220ms ease-out,
+    transform 220ms ease-out;
+}
+
+.bar {
+  position: relative;
+  border-radius: 999px;
+  padding: 0.25rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(15, 23, 42, 1), transparent 55%),
+    linear-gradient(120deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.94));
+}
+
+.tabList {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+}
+
+.indicator {
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.8), transparent 55%),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(168, 85, 247, 0.9),
+      transparent 55%
+    ),
+    linear-gradient(120deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.7));
+  filter: blur(3px);
+  opacity: 0.95;
+  pointer-events: none;
+  transition:
+    transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 180ms ease-out;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.98);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+.tab:hover {
+  transform: translateY(-0.5px);
+  color: rgba(226, 232, 240, 1);
+}
+
+.tabActive {
+  color: #f9fafb;
+}
+
+.tabLabel {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .root {
+    min-height: var(--at-min-height, 88px);
+  }
+
+  .shell {
+    max-width: 100%;
+    padding-inline: 0.75rem;
+  }
+
+  .tab {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Navigation is transparent so it can be placed in any caller layout. */
+.root {
+  background: transparent;
+}
+.shell {
+  width: max-content;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid #ffffff22;
+  box-shadow: 0 6px 30px #0002;
+  background: var(--at-color-bg, #111620);
+  border-radius: 12px;
+  overflow: auto;
+}
+.bar {
+  padding: 0;
+  background: transparent;
+  border-radius: 8px;
+}
+.tabList {
+  border-radius: 8px;
+}
+.indicator {
+  border-radius: 8px;
+  filter: none;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--at-color-accent) 22%, transparent),
+    color-mix(in srgb, var(--at-color-glow) 22%, transparent)
+  );
+  border: 1px solid #ffffff18;
+}
+.aurora {
+  background: linear-gradient(
+    100deg,
+    var(--at-color-accent),
+    var(--at-color-glow)
+  );
+  opacity: calc(0.14 * var(--at-intensity));
+  filter: blur(20px);
+}
+.tab {
+  border-radius: 8px;
+  white-space: nowrap;
+}

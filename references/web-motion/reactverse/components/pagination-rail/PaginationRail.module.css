@@ -1,0 +1,67 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid #ffffff14;
+  border-radius: 40px;
+  background: linear-gradient(#33302a, #27251f);
+  box-shadow: 0 12px 25px #0003;
+  box-sizing: border-box;
+}
+.pages {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px;
+}
+.root button {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #aaa294;
+  font: 11px monospace;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.root button[aria-current="page"] {
+  color: #2c251c;
+  background: var(--color);
+  box-shadow:
+    0 3px 8px #0003,
+    inset 0 1px 0 #ffffff45;
+}
+.root .arrow {
+  color: var(--color);
+  border: 1px solid #ffffff10;
+  font: 18px sans-serif;
+}
+.root button:not(:disabled):hover {
+  background: #ffffff10;
+}
+.root button[aria-current="page"]:hover {
+  background: var(--color);
+}
+.root button:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 2px;
+}
+.root button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root button {
+    transition: none;
+  }
+}

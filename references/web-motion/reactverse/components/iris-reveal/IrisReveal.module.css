@@ -1,0 +1,94 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+.reveal {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path var(--duration) cubic-bezier(0.55, 0, 0.2, 1);
+}
+.root[data-open="true"] .reveal {
+  clip-path: circle(72% at 50% 50%);
+}
+.root[data-open="true"] .cover {
+  opacity: 0;
+}
+.rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.rings i {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  opacity: 0.08;
+  border-radius: 50%;
+  transition:
+    transform var(--duration),
+    opacity 0.5s;
+}
+.rings i:nth-child(2) {
+  width: 60%;
+}
+.rings i:nth-child(3) {
+  width: 80%;
+}
+.root[data-open="true"] .rings i {
+  transform: scale(2);
+  opacity: 0;
+}
+.trigger {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #10162090;
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.trigger svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s;
+}
+.root[data-open="true"] .trigger svg {
+  transform: rotate(90deg);
+}
+.trigger:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .cover,
+  .rings i,
+  .trigger svg {
+    transition: none;
+  }
+}

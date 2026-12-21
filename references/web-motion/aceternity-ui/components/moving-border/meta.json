@@ -1,0 +1,15 @@
+{
+    "name":  "moving-border",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         "motion"
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/moving-border.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/moving-border.json"
+}

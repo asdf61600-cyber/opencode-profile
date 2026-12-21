@@ -1,0 +1,59 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      ellipse 100% 65% at 48% 100%,
+      #030207 70%,
+      #7866ba 72%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 110% 65% at 75% 90%,
+      #08050f 66%,
+      #e86e91 68%,
+      transparent 73%
+    ),
+    radial-gradient(
+      ellipse 90% 60% at 35% 68%,
+      #0a0613 63%,
+      #7866ba 65%,
+      transparent 72%
+    ),
+    linear-gradient(#ede0cf, #e86e91 38%, #7866ba 60%, #030207);
+}
+
+.canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  opacity: 0;
+}
+
+.overlay {
+  background: linear-gradient(
+    180deg,
+    #00000018,
+    #00000060 30%,
+    #00000020 58%,
+    #0000008c
+  );
+  opacity: var(--ridge-overlay, 1);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}

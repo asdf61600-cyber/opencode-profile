@@ -1,0 +1,68 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #76678555 transparent;
+  box-sizing: border-box;
+}
+.stack {
+  padding: 20px;
+}
+.card {
+  position: sticky;
+  box-sizing: border-box;
+  transform: scale(var(--stack-scale, 1));
+  transform-origin: 50% 0;
+  border: 1px solid #ffffff22;
+  border-radius: 18px;
+  box-shadow: 0 -8px 28px #0002;
+  overflow: hidden;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.content h3 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.content p {
+  color: inherit;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 32em;
+  opacity: 0.8;
+}
+.root:focus-visible {
+  outline: 2px solid #beacd9;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+@media (max-width: 520px) {
+  .stack {
+    padding: 16px;
+  }
+  .content {
+    padding: 24px;
+  }
+}

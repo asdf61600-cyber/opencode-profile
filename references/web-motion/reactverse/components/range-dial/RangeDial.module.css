@@ -1,0 +1,79 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  max-width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  color: #eee8f5;
+  cursor: grab;
+  border-radius: 50%;
+  font-family: inherit;
+}
+.root:active {
+  cursor: grabbing;
+}
+.root:focus-within {
+  outline: 2px solid var(--dial-accent);
+  outline-offset: 5px;
+}
+.root[data-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.value {
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.value small {
+  font-size: 0.38em;
+  letter-spacing: 0;
+  margin-left: 3px;
+  opacity: 0.5;
+}
+.limits {
+  position: absolute;
+  bottom: 13%;
+  left: 23%;
+  right: 23%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  opacity: 0.4;
+  font-variant-numeric: tabular-nums;
+}

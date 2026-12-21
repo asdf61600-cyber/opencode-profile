@@ -93,3 +93,7 @@ powershell -ExecutionPolicy Bypass -File .\backup.ps1
 
 **公开仓库允许的**：技能、子 Agent、命令、插件、生产线脚本、脱敏后的规则与记忆快照。
 **永不公开的**：原始记忆数据库、经历记忆 Markdown、任何真实凭据、产品视觉规范、同事信息。
+
+## License
+
+MIT-NC (MIT License — Non-Commercial). See LICENSE. 商用需另行授权。

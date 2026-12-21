@@ -1,0 +1,60 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  perspective: 1200px;
+}
+.rotator {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.root[data-flipped="true"] .rotator {
+  transform: rotateY(180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 32px 72px;
+  border-radius: var(--flip-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid #ffffff20;
+  overflow: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.toggle {
+  position: absolute;
+  bottom: 20px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle:hover {
+  background: #80808025;
+}
+.toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotator {
+    transition: none;
+  }
+}

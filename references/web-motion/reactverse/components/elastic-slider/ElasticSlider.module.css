@@ -1,0 +1,80 @@
+.root {
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.header output {
+  color: var(--slider-accent);
+  font-variant-numeric: tabular-nums;
+}
+.control {
+  position: relative;
+  height: 60px;
+  margin: 8px 12px 0;
+}
+.track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+}
+.track path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: d 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--slider-accent);
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    0 3px 12px #0004;
+  transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+  pointer-events: none;
+}
+.control[data-dragging="true"] .thumb,
+.control[data-dragging="true"] path {
+  transition: none;
+}
+.input {
+  position: absolute;
+  top: 0;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.control:focus-within .thumb {
+  outline: 2px solid var(--slider-accent);
+  outline-offset: 5px;
+}
+.root[data-disabled="true"] {
+  opacity: 0.4;
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .track path {
+    transition: none;
+  }
+}

@@ -1,0 +1,99 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100%;
+  color: var(--accent);
+}
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--accent);
+  opacity: 0.65;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border-radius: 19px;
+  background: linear-gradient(#ffffff08, transparent), var(--surface);
+  border: 1px solid #ffffff12;
+  box-shadow:
+    0 12px 30px #0003,
+    inset 0 1px #ffffff0d;
+  max-width: 100%;
+}
+.control button {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: linear-gradient(#ffffff09, #0002);
+  border: 1px solid #ffffff09;
+  color: inherit;
+  border-radius: 12px;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow:
+    0 2px 3px #0003,
+    inset 0 1px #ffffff0a;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+.control button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.control button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.viewport {
+  min-width: 70px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #0002;
+  box-shadow: inset 0 2px 7px #0003;
+}
+.number {
+  animation: arrive 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.control button:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.root[data-disabled="true"] {
+  opacity: 0.5;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .number {
+    animation: none;
+  }
+  .control button {
+    transition: none;
+  }
+}

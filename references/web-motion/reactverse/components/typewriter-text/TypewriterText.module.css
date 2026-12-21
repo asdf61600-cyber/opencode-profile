@@ -1,0 +1,56 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.2;
+}
+.visual {
+  display: inline-flex;
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+}
+.slot {
+  display: inline-grid;
+  max-width: 100%;
+  padding-right: 0.2em;
+}
+.slot > span {
+  grid-area: 1/1;
+  overflow-wrap: anywhere;
+}
+.measure {
+  visibility: hidden;
+}
+.cursor {
+  display: inline-block;
+  height: 0.85em;
+  width: 2px;
+  vertical-align: -0.05em;
+  margin-left: 0.08em;
+  background: var(--typewriter-cursor);
+  animation: blink 1s steps(1) infinite;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 0.65;
+  }
+}

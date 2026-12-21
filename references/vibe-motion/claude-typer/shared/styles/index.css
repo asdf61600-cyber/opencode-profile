@@ -1,0 +1,55 @@
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+@source "../features/**/*.{js,jsx,ts,tsx}";
+@source "../../preview/**/*.{js,jsx,ts,tsx}";
+@source "../../remotion/**/*.{js,jsx,ts,tsx}";
+
+.claude-scrollbar {
+  scrollbar-width: thin;
+}
+
+.claude-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.claude-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.claude-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.claude-scrollbar--mac,
+.claude-scrollbar--hacker {
+  scrollbar-color: rgba(255, 255, 255, 0.34) transparent;
+}
+
+.claude-scrollbar--mac::-webkit-scrollbar-thumb,
+.claude-scrollbar--hacker::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.34);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.claude-scrollbar--mac:hover::-webkit-scrollbar-thumb,
+.claude-scrollbar--hacker:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.claude-scrollbar--light {
+  scrollbar-color: rgba(17, 24, 39, 0.34) transparent;
+}
+
+.claude-scrollbar--light::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 24, 39, 0.34);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.claude-scrollbar--light:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 24, 39, 0.5);
+}

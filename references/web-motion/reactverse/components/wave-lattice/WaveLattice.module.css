@@ -1,0 +1,41 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100px;
+  overflow: hidden;
+  color: var(--color);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.art g {
+  transform-origin: 300px 210px;
+  animation: float var(--speed) ease-in-out infinite alternate;
+}
+.art[data-paused="true"] g {
+  animation-play-state: paused;
+}
+.content {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+@keyframes float {
+  from {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(12px) rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art g {
+    animation: none;
+  }
+}

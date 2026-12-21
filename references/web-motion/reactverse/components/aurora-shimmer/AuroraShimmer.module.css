@@ -1,0 +1,99 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-weight: 550;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+.variant_primary {
+  background:
+    linear-gradient(130deg, #ffffff33, transparent 65%),
+    var(--shimmer-accent, #b5f5d1);
+  color: var(--shimmer-text, #14271b);
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 3px 10px #0002;
+}
+.variant_primary::after {
+  content: "";
+  position: absolute;
+  inset: -80% -50%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    #ffffff77 48%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.variant_primary:hover::after {
+  animation: sweep 0.8s ease-out;
+}
+.variant_primary:hover {
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 4px 22px color-mix(in srgb, var(--shimmer-accent) 22%, transparent);
+  transform: translateY(-2px);
+}
+.variant_secondary {
+  background: #ffffff09;
+  border-color: #ffffff28;
+  color: #eaf1ec;
+  box-shadow: inset 0 1px 0 #ffffff0a;
+}
+.variant_secondary:hover {
+  background: #ffffff14;
+  border-color: #ffffff44;
+}
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+.button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+.button:focus-visible {
+  outline: 2px solid var(--shimmer-accent, #b5f5d1);
+  outline-offset: 4px;
+}
+.size_sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.size_md {
+  padding: 12px 22px;
+  font-size: 14px;
+}
+.size_lg {
+  padding: 16px 28px;
+  font-size: 16px;
+}
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover {
+    transform: none;
+  }
+  .variant_primary:hover::after {
+    animation: none;
+  }
+}

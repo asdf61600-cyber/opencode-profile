@@ -1,0 +1,58 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.1;
+  cursor: default;
+}
+.root:focus-visible {
+  outline: 1px solid var(--roll-color);
+  outline-offset: 8px;
+  border-radius: 2px;
+}
+.visual {
+  display: block;
+  white-space: pre-wrap;
+}
+.word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+.window {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0;
+}
+.letter {
+  display: block;
+  position: relative;
+  transition: transform var(--roll-duration) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.alternate {
+  position: absolute;
+  inset: 0;
+  color: var(--roll-color);
+  transform: translateY(calc(var(--roll-direction) * -120%)) rotateX(-35deg);
+}
+.root[data-active="true"] .letter {
+  transform: translateY(calc(var(--roll-direction) * 120%));
+}
+.root[data-active="true"] .alternate {
+  transform: translateY(calc(var(--roll-direction) * -120%)) rotateX(0);
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transition: none;
+  }
+}

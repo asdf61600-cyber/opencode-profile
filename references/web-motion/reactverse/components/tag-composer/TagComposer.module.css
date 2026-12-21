@@ -1,0 +1,75 @@
+.root {
+  width: 100%;
+  max-width: 410px;
+  color: #dce5e9;
+}
+.root > label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #29363e, #202b32);
+  border: 1px solid #ffffff18;
+  box-shadow: 0 10px 24px #0003;
+}
+.field:focus-within {
+  border-color: var(--color);
+}
+.tag {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 7px 6px 12px;
+  border-radius: 6px;
+  background: #ffffff08;
+  border: 1px solid #ffffff17;
+  box-shadow: 0 2px 3px #0002;
+  font-size: 11px;
+}
+.tag > span {
+  overflow-wrap: anywhere;
+}
+.tag button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #ffffff06;
+  color: var(--color);
+  cursor: pointer;
+  font: 17px sans-serif;
+}
+.tag button:focus-visible {
+  outline: 2px solid var(--color);
+}
+.input {
+  flex: 1 1 95px;
+  min-width: 60px;
+  width: 100px;
+  border: 0;
+  padding: 9px 5px;
+  background: none;
+  outline: none;
+  color: inherit;
+  font: 12px sans-serif;
+}
+.input::placeholder {
+  color: #80939e;
+}
+.root:has(.input:disabled) {
+  opacity: 0.4;
+}
+.tag button:disabled {
+  cursor: not-allowed;
+}

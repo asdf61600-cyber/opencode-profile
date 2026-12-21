@@ -1,0 +1,51 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  max-width: 100%;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  color: var(--dim);
+}
+.root > span {
+  grid-area: 1/1;
+  overflow-wrap: anywhere;
+}
+.light {
+  color: var(--color);
+  background: linear-gradient(
+    105deg,
+    transparent calc(50% - var(--beam) / 2),
+    var(--color) 48%,
+    #fff 50%,
+    var(--color) 52%,
+    transparent calc(50% + var(--beam) / 2)
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--color), transparent 75%)
+  );
+  animation: scan var(--duration) ease-in-out infinite alternate;
+  animation-delay: calc(var(--duration) * -0.5);
+}
+.root[data-paused="true"] .light {
+  animation-play-state: paused;
+}
+@keyframes scan {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: var(--color);
+  }
+}

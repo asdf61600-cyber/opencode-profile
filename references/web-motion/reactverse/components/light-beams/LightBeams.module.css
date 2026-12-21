@@ -1,0 +1,48 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+}
+.beams {
+  position: absolute;
+  inset: -30%;
+  transform: rotate(var(--angle));
+  opacity: var(--intensity);
+  filter: blur(10px);
+  mask-image: linear-gradient(black, black 20%, transparent 85%);
+  pointer-events: none;
+}
+.beams span {
+  position: absolute;
+  top: -10%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, var(--beam), transparent);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  animation: sweep var(--speed) ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+.content {
+  position: relative;
+  padding: 30px;
+  text-align: center;
+}
+@keyframes sweep {
+  from {
+    transform: rotate(-8deg);
+    opacity: 0.25;
+  }
+  to {
+    transform: rotate(9deg);
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beams span {
+    animation: none;
+    opacity: 0.5;
+  }
+}

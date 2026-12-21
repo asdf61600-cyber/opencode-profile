@@ -1,0 +1,79 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  width: 360px;
+  border-radius: 4px;
+  filter: drop-shadow(0 15px 24px #0003);
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #ffffff18, transparent 40%), var(--surface);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    var(--notch) 100%,
+    0 calc(100% - var(--notch))
+  );
+  border: 1px solid #ffffff20;
+}
+.cut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--notch);
+  height: var(--notch);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  transform: translate(-4px, 4px);
+  opacity: 0.7;
+}
+.content {
+  position: relative;
+  padding: max(28px, var(--notch));
+  min-width: 0;
+}
+.eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font:
+    500 10px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  opacity: 0.75;
+  margin-bottom: 34px;
+}
+.eyebrow span {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+.body {
+  font-size: inherit;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.footer {
+  border-top: 1px solid #ffffff15;
+  margin-top: 32px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.footer > span {
+  font-size: 20px;
+  color: var(--accent);
+}

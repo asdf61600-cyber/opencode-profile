@@ -1,0 +1,94 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 330px;
+  color: var(--accent);
+}
+.viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--row) * 5);
+  overflow: hidden;
+  perspective: 400px;
+  background: var(--background);
+  border: 1px solid #ffffff0c;
+  border-radius: 20px;
+  touch-action: pan-x;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+.selection {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: calc(var(--row) * 2);
+  height: var(--row);
+  border-block: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.track {
+  position: absolute;
+  top: calc(var(--row) * 2);
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.option {
+  display: block;
+  width: 100%;
+  height: var(--row);
+  border: 0;
+  border-radius: 0;
+  padding: 0 18px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  cursor: pointer;
+  transition:
+    opacity 0.35s,
+    transform 0.55s;
+}
+.option:disabled {
+  opacity: 0.2 !important;
+  cursor: default;
+}
+.option:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -5px;
+}
+.controls {
+  display: grid;
+  gap: 8px;
+}
+.controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.controls button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .option {
+    transition: none;
+  }
+}
+
+.root[data-dragging="true"] .track {
+  transition: none;
+}

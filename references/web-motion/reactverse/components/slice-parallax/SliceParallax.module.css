@@ -1,0 +1,43 @@
+.root {
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 420px;
+  perspective: 900px;
+  isolation: isolate;
+}
+.slice {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 3px 8px 15px #0003;
+  transform: translateY(calc(var(--shift, 0px) * var(--offset) * 3))
+    rotateY(var(--tilt, 0deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+}
+.slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 1px 0 0 #fff3,
+    inset -1px 0 0 #0002;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slice {
+    transform: none;
+    transition: none;
+  }
+}
+
+.slice img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}

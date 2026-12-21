@@ -1,0 +1,112 @@
+.root {
+  color: var(--ink);
+}
+.deck {
+  height: var(--height);
+  position: relative;
+  perspective: 1100px;
+  margin-top: 30px;
+}
+.card {
+  position: absolute;
+  inset: 0 0 20px;
+  background: var(--paper);
+  padding: 12px 12px 36px;
+  border: 1px solid #ffffff30;
+  border-radius: 12px 12px 18px 18px;
+  transform-origin: 50% 95%;
+  transform: translateY(calc(var(--position) * -11px))
+    translateZ(calc(var(--position) * -28px))
+    rotateX(calc(var(--position) * -8deg));
+  transition:
+    transform var(--duration) cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity var(--duration);
+  box-shadow: 0 10px 22px #0004;
+  backface-visibility: hidden;
+}
+.photo {
+  height: calc(100% - 35px);
+  background-size: cover;
+  background-position: center;
+  border-radius: 5px 5px 2px 2px;
+  background-color: #0001;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+.caption span {
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+.ring {
+  position: absolute;
+  z-index: 100;
+  bottom: 3px;
+  left: 23%;
+  height: 47px;
+  width: 10px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #383531,
+    #c9c5bc 35%,
+    #e5e2d8 47%,
+    #5e5a52 85%
+  );
+  box-shadow: 2px 4px 5px #0007;
+}
+.ring:last-child {
+  left: auto;
+  right: 23%;
+}
+.controls {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  color: var(--paper);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff25;
+  background: #ffffff08;
+  color: inherit;
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  font-size: 19px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.controls button:hover {
+  background: #ffffff15;
+  transform: translateY(-2px);
+}
+.controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+.controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .controls button {
+    transition: none;
+  }
+}

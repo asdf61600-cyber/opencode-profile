@@ -1,0 +1,15 @@
+{
+    "name":  "squiggly-text",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         null
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/squiggly-text.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/squiggly-text.json"
+}

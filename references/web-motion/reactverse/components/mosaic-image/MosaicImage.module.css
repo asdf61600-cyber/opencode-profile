@@ -1,0 +1,59 @@
+.root {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  isolation: isolate;
+  perspective: 1000px;
+}
+.image,
+.trigger {
+  position: absolute;
+  inset: 0;
+}
+.tile {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translate(0, 0);
+}
+.crop {
+  position: absolute;
+  inset: calc(var(--gap) / 2);
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px #ffffff25,
+    0 8px 20px #0002;
+}
+.photo {
+  position: absolute;
+  width: 100cqw;
+  height: 100cqh;
+  background-size: cover;
+  background-position: center;
+  margin: calc(var(--gap) / -2);
+}
+.root[data-active="true"] .tile {
+  transform: translate(var(--x), var(--y)) rotateX(8deg) rotateY(-10deg)
+    rotateZ(var(--turn));
+}
+.trigger {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  touch-action: manipulation;
+}
+.trigger:focus-visible {
+  outline: 2px solid #f2ded0;
+  outline-offset: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+  .root[data-active="true"] .tile {
+    transform: translate(var(--x), var(--y));
+  }
+}

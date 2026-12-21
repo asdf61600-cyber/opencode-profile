@@ -1,0 +1,15 @@
+{
+    "name":  "meteors",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         null
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/meteors.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/meteors.json"
+}

@@ -1,0 +1,69 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  font-family: inherit;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 32px 70px;
+  text-align: center;
+}
+.front {
+  will-change: clip-path;
+}
+.curl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.trigger {
+  position: absolute;
+  bottom: 17px;
+  right: 19px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  z-index: 1;
+}
+.trigger span:last-child {
+  font-size: 21px;
+  transition: transform 0.25s;
+}
+.trigger:hover span:last-child {
+  transform: translate(-2px, -2px);
+}
+.trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .front {
+    will-change: auto;
+  }
+  .trigger span:last-child {
+    transition: none;
+  }
+}

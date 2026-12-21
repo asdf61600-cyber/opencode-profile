@@ -1,0 +1,43 @@
+.beam {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--beam-radius);
+  padding: var(--beam-width);
+  background: #ffffff15;
+  box-sizing: border-box;
+  color: #f2f4f8;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    var(--beam-secondary) 285deg,
+    var(--beam-color) 325deg,
+    transparent 360deg
+  );
+  animation: orbit var(--beam-duration) linear infinite;
+}
+.content {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--beam-surface, #111316);
+  border-radius: max(0px, calc(var(--beam-radius) - var(--beam-width)));
+  padding: clamp(20px, 3cqw, 32px);
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam::before {
+    animation: none;
+  }
+}

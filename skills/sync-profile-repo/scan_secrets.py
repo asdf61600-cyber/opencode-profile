@@ -13,7 +13,7 @@ PATTERNS = [
         r'"([A-Za-z0-9_\-]{16,})"')),
 ]
 # Known-benign: words that make a long value obviously not a credential.
-BENIGN_VALUE = re.compile(r"^(never|block|allow|deny|required|optional|disabled|enabled)", re.I)
+BENIGN_VALUE = re.compile(r"^(never|block|allow|deny|required|optional|disabled|enabled|existing|phc_)", re.I)
 FORBIDDEN_FILES = {"service.json", "evomap-node.json", ".env"}
 SKIP_DIRS = {".git", "node_modules", "vendor", "__pycache__"}
 

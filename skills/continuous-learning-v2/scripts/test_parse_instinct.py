@@ -285,7 +285,7 @@ def test_parse_confidence_preserves_valid_range(confidence):
 @pytest.mark.unit
 @pytest.mark.parametrize("value", [
     "line one\nline two", "tab\tvalue", "carriage\rreturn",
-    'when writing "quoted" text', r"C:\Users\${USER}", "caf\u00e9",
+    'when writing "quoted" text', r"C:\Users\name", "caf\u00e9",
     r"literal\ntext", "line\n---\nid: other\n---", "control\x01value",
 ])
 def test_quoted_instinct_strings_roundtrip(value: str) -> None:
@@ -1245,12 +1245,12 @@ def test_normalize_remote_url_empty_returns_empty():
 
 def test_normalize_remote_url_scp_form():
     # scp-style host:path -> host/path, credentials/.git stripped, lowercased
-    assert _normalize_remote_url("${EMAIL}:Test/Repo.git") == "github.com/test/repo"
+    assert _normalize_remote_url("git@github.com:Test/Repo.git") == "github.com/test/repo"
 
 
 def test_normalize_remote_url_https_strips_credentials_and_scheme():
     assert (
-        _normalize_remote_url("https://user:${EMAIL}/test/repo.git")
+        _normalize_remote_url("https://user:token@github.com/test/repo.git")
         == "github.com/test/repo"
     )
 
@@ -1269,7 +1269,7 @@ def test_normalize_remote_url_file_scheme_preserves_case():
 
 
 def test_normalize_remote_url_idempotent():
-    once = _normalize_remote_url("https://${EMAIL}/Test/Repo.git")
+    once = _normalize_remote_url("https://user@github.com/Test/Repo.git")
     assert _normalize_remote_url(once) == once
 
 

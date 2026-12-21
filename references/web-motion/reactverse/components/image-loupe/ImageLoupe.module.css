@@ -1,0 +1,73 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #201c23;
+}
+.image,
+.surface {
+  position: absolute;
+  inset: 0;
+}
+.image {
+  background-size: cover;
+  background-position: center;
+}
+.surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.surface:focus-visible {
+  outline: 3px solid var(--rim);
+  outline-offset: -5px;
+}
+.lens {
+  position: absolute;
+  width: min(var(--lens), 80cqw);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px var(--rim),
+    0 0 0 7px #1e182c50,
+    0 16px 30px #0006;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lens[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.enlarged {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+}
+.lens:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 15px #ffffff30;
+  background: linear-gradient(135deg, #ffffff25, transparent 45%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    transition: none;
+  }
+}

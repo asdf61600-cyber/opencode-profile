@@ -1,0 +1,83 @@
+.root,
+.root *,
+.root::before,
+.root::after {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 12px;
+  padding: 19px 24px;
+  min-width: 220px;
+  max-width: 100%;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.root:hover {
+  border-color: #ffffff45;
+}
+.root:active {
+  transform: scale(0.98);
+}
+.root:focus-visible {
+  outline: 2px solid var(--hold-accent);
+  outline-offset: 4px;
+}
+.root:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hold-accent);
+  opacity: 0.25;
+  transform-origin: left;
+  z-index: -1;
+}
+.root[data-completed="true"] .fill {
+  opacity: 0.35;
+}
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.indicator {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+  text-align: right;
+  opacity: 0.65;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+  .root:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "name":  "canvas-reveal-effect",
+    "type":  "registry:ui",
+    "dependencies":  [
+                         "three",
+                         "@react-three/fiber"
+                     ],
+    "registryDependencies":  [
+                                 null
+                             ],
+    "files":  [
+                  "components/ui/canvas-reveal-effect.tsx"
+              ],
+    "demo":  "ok",
+    "sourceUrl":  "https://ui.aceternity.com/registry/canvas-reveal-effect.json"
+}

@@ -1,0 +1,107 @@
+.root {
+  width: 100%;
+  max-width: 600px;
+  color: #f1eaf5;
+  display: grid;
+  gap: 9px;
+}
+.item {
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  background: var(--background);
+  transition:
+    background 0.4s,
+    border-color 0.4s;
+}
+.item[data-open="true"] {
+  background: color-mix(in srgb, var(--accent) 9%, var(--background));
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.heading {
+  margin: 0;
+  font: inherit;
+}
+.heading button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 23px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.number {
+  font: 11px/1.2 monospace;
+  color: var(--accent);
+  opacity: 0.7;
+}
+.title {
+  flex: 1;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.plus {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--accent);
+}
+.plus:before,
+.plus:after {
+  content: "";
+  position: absolute;
+  inset: 9px 5px auto;
+  height: 1px;
+  background: currentColor;
+}
+.plus:after {
+  transform: rotate(90deg);
+}
+.item[data-open="true"] .plus {
+  transform: rotate(135deg);
+}
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s;
+  opacity: 0;
+}
+.collapse > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.item[data-open="true"] .collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.content {
+  padding: 0 24px 25px;
+  color: #b7adbf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.heading button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.heading button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .plus,
+  .item {
+    transition: none;
+  }
+}

@@ -1,0 +1,72 @@
+.root {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 5px 4px 12px;
+}
+.root ol {
+  list-style: none;
+  display: flex;
+  width: max-content;
+  padding: 0;
+  margin: 0;
+}
+.root li {
+  position: relative;
+  margin-left: -7px;
+  filter: drop-shadow(2px 2px 1px #0004);
+}
+.root li:first-child {
+  margin-left: 0;
+}
+.root a,
+.root span {
+  display: block;
+  padding: 14px 27px 14px 28px;
+  background: var(--background);
+  color: #ab9e90;
+  font-size: 12px;
+  text-decoration: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    0 100%,
+    12px 50%
+  );
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.root li:first-child :is(a, span) {
+  padding-left: 20px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+  border-radius: 6px 0 0 6px;
+}
+.root span {
+  background: var(--color);
+  color: #2a231c;
+}
+.root a:hover {
+  background: color-mix(in srgb, var(--background), #fff 8%);
+  color: #eee2d4;
+}
+.root a:focus-visible {
+  outline: none;
+  background: var(--color);
+  color: #2a231c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root a {
+    transition: none;
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "妙用 / Magic"
+  short_description: "为妙用创建或更新应用 · Create or update an app in Magic"
+
+policy:
+  allow_implicit_invocation: false

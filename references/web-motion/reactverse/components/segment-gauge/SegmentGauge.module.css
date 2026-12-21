@@ -1,0 +1,58 @@
+.root {
+  max-width: 100%;
+  position: relative;
+  aspect-ratio: 240/210;
+  color: #ebe1d1;
+}
+.dial {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.segment {
+  stroke: var(--track);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke 0.4s;
+}
+.segment[data-active="true"] {
+  stroke: var(--color);
+}
+.readout {
+  position: absolute;
+  top: 40%;
+  left: 12%;
+  right: 12%;
+  text-align: center;
+}
+.label {
+  display: block;
+  color: #9f9482;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+.readout strong {
+  font: 42px monospace;
+  letter-spacing: -0.07em;
+}
+.readout small {
+  font: 13px monospace;
+  letter-spacing: 0;
+  color: var(--color);
+  margin-left: 4px;
+}
+.bounds {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  bottom: 7%;
+  display: flex;
+  justify-content: space-between;
+  font: 9px monospace;
+  color: #807565;
+}
+@media (prefers-reduced-motion: reduce) {
+  .segment {
+    transition: none;
+  }
+}

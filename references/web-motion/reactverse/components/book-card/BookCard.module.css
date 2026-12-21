@@ -1,0 +1,109 @@
+.root {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  perspective: 1200px;
+  overflow: clip;
+  color: var(--ink);
+}
+.book {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: min(var(--width), 42cqw);
+  aspect-ratio: 3/4;
+  transform: translate(-50%, -50%) rotateY(-12deg);
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pages {
+  position: absolute;
+  inset: 2px 0 2px 0;
+  padding: 22px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(90deg, #0002, transparent 14%), var(--paper);
+  box-shadow:
+    2px 0 0 #c5bbac,
+    4px 1px 0 var(--paper),
+    6px 2px 0 #b9afa2,
+    8px 3px 0 var(--paper),
+    12px 12px 25px #0004;
+  border-radius: 0 3px 3px 0;
+  overflow: auto;
+  font-size: 0.55em;
+  line-height: 1.6;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.45, 0, 0.25, 1);
+  transform: rotateY(0deg);
+}
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  backface-visibility: hidden;
+  background-color: var(--cover);
+  box-shadow: inset 7px 0 10px #0003;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 18px;
+  line-height: 1.15;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  box-sizing: border-box;
+}
+.front:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  border-left: 1px solid #ffffff20;
+}
+.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(90deg, #0001, transparent), var(--paper);
+  box-shadow: inset -5px 0 12px #0002;
+}
+.root[data-open="true"] .book {
+  transform: translate(0, -50%) rotateY(0);
+}
+.root[data-open="true"] .cover {
+  transform: rotateY(-165deg);
+}
+.trigger {
+  position: absolute;
+  left: calc(50% - 18px);
+  bottom: 9px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  background: #211b27;
+  color: #dacee3;
+  cursor: pointer;
+}
+.trigger svg {
+  width: 100%;
+  height: 100%;
+}
+.trigger:focus-visible {
+  outline: 2px solid #dacee3;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .cover {
+    transition: none;
+  }
+}

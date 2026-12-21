@@ -45,6 +45,7 @@ ALIAS = {
     'gemini-3-pro-image-preview-4k': 'Nano Banana Pro 4K',
     'gemini-3.1-flash-image': 'Nano Banana Flash',
     'gemini-nano-banana-2.1': 'Nano Banana 2.1',
+    'gemini-nano-banana-3': 'Nano Banana 3',
     'qwen-image-2.1': 'Qwen Image 2.1',
     'doubao-seedream-5-5-261028': '即梦 5.5',
     '即梦·5.0': '即梦 5.0（外部工具）',
@@ -56,6 +57,7 @@ TIER = {
     'gpt-image-2.5-sunburst': '中端', 'gpt-image-2.5-flare': '中端', 'gpt-image-2.5-web': '中端',
     'gpt-image-2.6-sunburst': '中端', 'gpt-image-2.6-flare': '中端',
     'gemini-nano-banana-2.1': '中端',
+    'gemini-nano-banana-3': '中端',
     'gemini-3.1-flash-image': '经济', 'gpt-image-2': '经济', 'qwen-image-2.1': '经济',
     'doubao-seedream-5-5-261028': '经济', '即梦·5.0': '经济',
 }
@@ -448,7 +450,7 @@ def build(S, R, roster_n, roster_name, start, end, mode):
     d1top = dept1.iloc[0]
     permax = dept1_m.sort_values('人均张数', ascending=False).iloc[0] if len(dept1_m) else d1top
     matched = int((src['一级部门'] != '（未匹配到花名册）').sum())
-    both = int(((det[[c for c in det.columns if c.endswith('张数') and c != '合计张数']] > 0)
+    both = int(((det[[c for c in det.columns if c.endswith('张数') and c not in ('合计张数', '日均张数') and '台账' not in c]] > 0)
                 .sum(axis=1) > 1).sum()) if mode == 'merge' else 0
 
     # 全部账号
@@ -520,11 +522,16 @@ def write(B, start, end, mode, outdir):
     ws.row_dimensions[3].height = 18
 
     bad = [k for k in keys if not B['S'][k]['cfg'].get('ledger_ok', True)]
+    suspect = [k for k in keys if B['img_total'][k] > 0 and B['ledger_total'][k] > B['img_total'][k] * 1.3]
     r = 4
-    if bad:
-        banner(ws, r, '⚠ 口径警告：%s 的用量台账存在缺失（缺 2026-09-23～11-29 的写入），无法按台账口径直接相加。'
-                      '本表统一按「出图记录」统计；台账口径数字见「⑧ 口径对照」，仅供对账，不要报量。'
-               % '、'.join(labels[k] for k in bad), 6)
+    if bad or suspect:
+        _msgs = []
+        if bad:
+            _msgs.append('%s 台账有缺失（缺 2026-09-23～11-29 的写入）' % '、'.join(labels[k] for k in bad))
+        if suspect:
+            _msgs.append('%s 台账本区间虚高（服务端多日聚合重复计数，出现「当天 0 条记录却记上万张」）' % '、'.join(labels[k] for k in suspect))
+        banner(ws, r, '⚠ 口径警告：%s。本表统一按「出图记录」口径统计；台账口径数字仅见「⑧ 口径对照」，仅供对账，切勿用于报量。'
+               % '；'.join(_msgs), 6)
         r += 1
     else:
         banner(ws, r, '说明：本表统一按「出图记录」口径统计，与后台「用量台账」可能有小数级差异（正常）。',
@@ -607,12 +614,20 @@ def write(B, start, end, mode, outdir):
     section(ws, r, '二、关键发现', 6)
     r += 1
     concl = []
-    if mode == 'merge' and bad:
-        concl.append(('台账缺口的站，不能按台账看',
-                      '%s 出图记录 %s 张，但台账只记了 %s 张。按台账会得出"用得少"的错误结论。'
-                      % ('、'.join(labels[k] for k in bad),
-                         '{:,}'.format(sum(B['img_total'][k] for k in bad)),
-                         '{:,}'.format(sum(B['ledger_total'][k] for k in bad)))))
+    _ledger_bad = sorted(set(bad) | set(suspect))
+    if mode == 'merge' and _ledger_bad:
+        _parts = []
+        for k in _ledger_bad:
+            it = B['img_total'][k]
+            lt = B['ledger_total'][k]
+            if lt >= it:
+                _parts.append('%s 出图记录 %s 张、台账 %s 张（台账虚高，不可用）'
+                              % (labels[k], '{:,}'.format(it), '{:,}'.format(lt)))
+            else:
+                _parts.append('%s 出图记录 %s 张、台账仅 %s 张（台账缺记）'
+                              % (labels[k], '{:,}'.format(it), '{:,}'.format(lt)))
+        concl.append(('台账在本区间不可信，只能看「出图记录」',
+                      '；'.join(_parts) + '。按台账报量会失真，本表一律采用出图记录口径。'))
     concl += [
         ('使用集中度高', '%d 人里前 5 人贡献 %s%% 的张数，前 10 人 %s%%。要推的不是"再开更多账号"，而是让已开通的低频用户开始用。'
          % (nuser, top5, top10)),
@@ -772,9 +787,11 @@ def write(B, start, end, mode, outdir):
         ws8.row_dimensions[1].height = 28
         rows8 = []
         for k in keys:
+            _led_note = ('台账本区间虚高，勿用' if k in suspect
+                         else ('对外报量用这个' if B['S'][k]['cfg'].get('ledger_ok', True) else '台账有缺口，不能用'))
             rows8.append((labels[k], '台账（后台账）', B['ledger_total'][k],
                           int((det['%s台账张数' % labels[k].replace('站', '')] > 0).sum()),
-                          '对外报量用这个' if B['S'][k]['cfg'].get('ledger_ok', True) else '台账有缺口，不能用'))
+                          _led_note))
             rows8.append((labels[k], '出图记录', B['img_total'][k],
                           int((det['%s张数' % labels[k].replace('站', '')] > 0).sum()), '本表采用这个'))
         rows8.append(('合计', '出图记录合计', total, nuser, '本表「出图总张数」= 这一行'))
@@ -820,6 +837,7 @@ def main():
         print('      %s: 出图记录 %d 条 / 台账 %d 张' % (v['cfg']['label'], v['img_total'], v['ledger_total']), flush=True)
     print('[2/3] 汇总 ...', flush=True)
     B = build(S, R, roster_n, roster_name, s, e, a.mode)
+    B['exported_at'] = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     print('[3/3] 写文件 ...', flush=True)
     out = write(B, s, e, a.mode, a.outdir)
     print('')

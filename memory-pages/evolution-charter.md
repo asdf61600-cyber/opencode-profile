@@ -90,6 +90,8 @@ L7 看护 + 开机启动
 - **每周日**复盘一次：更新本文件状态表，失败聚成提案，给主人看。
 - **每次大任务前**先读本文件，确认当前阶段和边界；完成后更新状态。
 - 本文件是路线图，不是规则本身；规则在 `AGENTS.md`，技能在 `skills/`，命令在 `commands/`。
+- 设计类技能路由：`memory-pages/design-skill-routing.md`（一件一技能，同类不重复装）。
+- 技能选型记录：`memory-pages/skill-routing.md`（周星榜 6 个的装/替换/不装与理由）。
 
 ## 7. 信任等级（Trust Ladder）
 

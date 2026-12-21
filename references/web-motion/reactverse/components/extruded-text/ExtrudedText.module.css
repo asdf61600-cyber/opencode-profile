@@ -1,0 +1,49 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  display: inline-block;
+  perspective: 700px;
+  max-width: 100%;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.object {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--extrude-x)) rotateY(var(--extrude-y));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.measure {
+  visibility: hidden;
+}
+.layer,
+.face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.face {
+  text-shadow: 0 1px 0 #fff5;
+}
+.layer {
+  -webkit-text-stroke: 0.6px currentColor;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .object {
+    transition: none;
+    transform: none;
+  }
+}

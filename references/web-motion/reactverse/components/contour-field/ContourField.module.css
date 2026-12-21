@@ -1,0 +1,52 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: grid;
+}
+.field {
+  position: absolute;
+  inset: -30px;
+  pointer-events: none;
+  transition: transform 1s ease;
+}
+.field svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.contours {
+  transform-origin: 500px 350px;
+  animation: drift var(--contour-speed) ease-in-out infinite alternate;
+}
+.content {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  padding: 24px;
+  text-align: center;
+}
+@keyframes drift {
+  from {
+    transform: rotate(-12deg) scale(0.95, 1.05);
+  }
+  to {
+    transform: rotate(12deg) scale(1.05, 0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contours {
+    animation: none;
+  }
+  .field {
+    transition: none;
+    transform: none !important;
+  }
+}

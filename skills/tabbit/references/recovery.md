@@ -37,9 +37,22 @@ or outcome verification needs them, reacquire the relevant `retainedTabIds` in a
 new task with `--claim tab:ID` or an explicit group with `--claim group:ID`.
 Inspect uncertain effects before repeating a mutation.
 
-After a transport close in the same Browser generation, reconnect through the
-stable launcher and read the original receipt. The CLI does not replay a fully
-sent request on EOF. If the task or receipt is missing, or the response is
+If runtime task cancellation interrupts a possible mutation, its
+`OUTCOME_UNKNOWN` receipt includes `cancellation.source` and
+`cancellation.phase`. The source identifies what triggered cancellation, such
+as `local_turn_ended`, `executor_closed`, or `browser_transport_closed`.
+`runtime_restarted` indicates the previous runtime stopped while the request
+was still active.
+The phase is `acquisition` if ownership acquisition had yet to dispatch the
+program, or `evaluation` otherwise. The receipt includes `retainedTabIds`
+when the runtime could list the owned tabs and the Browser confirmed
+finalization. Verify availability with `diagnose` before claiming them.
+
+After a transport close, reconnect through the stable launcher and read the
+original receipt. Recent automatically interrupted mutations remain readable
+after a runtime restart with the original task name, request ID, and Profile.
+The CLI does not replay a fully sent request on EOF. If the receipt is missing,
+or the response is
 `OUTCOME_UNKNOWN`, the receipt cannot establish the mutation outcome. For a
 possible mutation, inspect externally visible state, reacquiring tabs if needed;
 do not replay it merely because the old receipt is unavailable.
@@ -48,6 +61,10 @@ A separate read-only view does not prove an earlier queued request has stopped.
 Before retrying a mutation or finishing, establish that the original execution
 has settled. If its outcome remains unknown, report that uncertainty and retain
 the task's recovery evidence rather than resubmitting or deleting its receipts.
+
+For read-only multi-site probes, keep each batch bounded, confirm the final URL
+and expected content, and close scratch tabs in `finally`. A smaller batch makes
+it easier to resume from the results already verified.
 
 ## Read large result files
 
@@ -75,9 +92,9 @@ exact remaining tabs matter.
 
 ## Inventory and acquisition
 
-The CLI does not currently expose `currentTabId` or `focusedWindowId`. Use the
-user’s title/URL to identify the target; per-window `active` flags alone do not
-identify a globally focused tab. Ask if the target is ambiguous. Repeat `--claim tab:ID` for multiple observed
+For “this tab,” use `currentTabId` from the selected Profile’s inventory.
+If it is null or absent, match the user’s title or URL and ask if several tabs match.
+Repeat `--claim tab:ID` for multiple observed
 tabs in one window, or use `--claim group:ID` for an observed retained group.
 Tab and group claims may be combined; duplicate tabs are removed. Group claims
 select members at lookup time; the combined tab selection succeeds or fails together; it preserves the group ID,
@@ -92,7 +109,7 @@ usePage(matches[0]);
 return await tabbit.observe({frames: "none", maxChars: 4000});
 ```
 
-Use `diagnose` for browser-wide inventory, or `diagnose --task NAME` to show
+Use `diagnose` for the selected Profile's inventory, or `diagnose --task NAME` to show
 that existing task's tabs under `owned`. Groups with `partial: true` contain
 only the members in that ownership section. An inventory error is not an empty
 browser; resolve the error before claiming resources.
@@ -135,6 +152,9 @@ Completed program results use exit 0 for success, 70 for failed/interrupted, and
 75 while pending; a nonzero exit does not erase the receipt. Requests rejected
 before a receipt exists can instead return structured `{ok: false, error}` on
 stderr. Linux returns 69 for these rejections; macOS and Windows return 70.
+Unknown commands and invalid runtime options such as `--timeout-ms 0` follow
+this path with `CLI_INVALID_ARGUMENT`. Exit 64 covers native invocation errors
+caught before dispatch, for example `tabbit-cli --version --bogus`.
 Check `error.code` before diagnosing routing. See the
 [exit-code reference](cli.md#8-exit-codes-errors-and-shell-integration).
 
@@ -145,6 +165,11 @@ initial discovery through acquisition, submission, receipt reads, recovery, and
 `finish`; otherwise starting another browser can send a later command elsewhere.
 Keep any caller-provided `TABBIT_PLAYWRIGHT_INSTANCE` unchanged unless the user
 requested a different target.
+
+Always read `profiles`, `profile`, and `selector` from `diagnose` when present.
+Set `TABBIT_PLAYWRIGHT_INSTANCE` to the returned `selector` to keep that
+Profile. An external caller can select another directory in `profiles` using
+the same instance ID, for example `0123456789ABCDEF@Profile 1`.
 
 On macOS and Windows, an unpinned `diagnose` prints
 `TABBIT_PLAYWRIGHT_INSTANCE=<ID>` on stderr. Record that exact uppercase 16-hex
@@ -183,14 +208,14 @@ for recovery.
 
 ## Explicit product or instance selection
 
-When the user selects a particular product, profile, or instance, resolve that
+When the user selects a particular product or browser instance, resolve that
 selection **before the first `diagnose`**, which can start a browser. Registry
 inspection is also appropriate for the Linux selection above and scoped
 registration diagnostics. Routine macOS/Windows browsing uses the launcher's
 reported ID without inspecting the registry.
 
-On macOS, pinned nondefault-profile cold startup is unsupported. Open that
-profile in Tabbit before using its instance ID. Windows registrations include
+Open the requested Profile in Tabbit if its directory is missing from
+`diagnose`'s `profiles` list. Windows registrations include
 the user-data directory and support cold start for a valid offline instance.
 
 For an explicit request, inspect only the current user's registry with
@@ -283,6 +308,11 @@ security controls, or relocate binaries.
 
 ## Launcher and routing failures
 
+- **`BROWSER_LAUNCH_FAILED` with the browser application present:** tell the user,
+  "Automatic launch may be blocked by the Agent sandbox. Please start Tabbit
+  manually, then retry." If the retry returns `BROWSER_RUNTIME_CONNECT_DENIED`,
+  explain that the Agent sandbox does not permit connecting to the browser and
+  follow the sandbox-denial guidance below.
 - **Agent sandbox denial:** use the host approval mechanism for the stable
   launcher or scoped registration diagnostics. Do not change OS ACLs to bypass
   an Agent sandbox denial.

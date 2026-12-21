@@ -1,0 +1,125 @@
+Licensing & Usage
+
+Last updated: Wed 19 Aug 2026
+
+Terms & Conditions
+
+We've written it in plain language on purpose. The short version: build and ship your own projects with the components freely. If you want to sell or distribute something that contains our components, partner with us.
+
+1. The license
+
+Section 4
+
+This license is granted to you or to the organization you obtained the component on behalf of. It covers projects you build and operate. It does not cover products where the component itself is what's being distributed or sold.
+
+2. What you can do
+
+3. AI and MCP usage
+
+Components retrieved through the Originkit MCP server carry exactly the same license as components obtained any other way.
+
+You may:
+
+You may not:
+
+4. What you cannot do
+
+5. The line, in one sentence
+
+Build and run things with Originkit, as much as you like. If your customers receive the component rather than the result, you need a partnership.
+
+The test is simple: if the person paying you ends up with a reusable copy of our component (as a template, a design file, a starter kit, or an asset), that's distribution, not use. Talk to us first.
+
+support@originkit.dev
+
+6. Partnerships
+
+We work with template creators, design studios, agencies, and marketplaces who want to build products that include Originkit components. This is a real program, not a polite refusal.
+
+Partnerships can cover:
+
+Tell us what you're building and how you plan to distribute it, and we'll come back with terms. Approval is typically fast, and licensing terms are reasonable: we'd much rather have you build on us officially than not at all.
+
+7. Common scenarios
+
+Scenario
+
+Allowed?
+
+Client website using 12 Originkit components
+
+Yes.
+
+Your SaaS product's marketing site and dashboard
+
+An internal design system that includes modified components
+
+An open-source portfolio site with a modified component
+
+Teaching a course that uses Originkit components in examples
+
+A paid template that includes our components
+
+Partnership required
+
+A Figma or design file reproducing our components
+
+A starter kit or boilerplate distributed to other developers
+
+Selling your internal design system as a product to other companies
+
+A "500 animated components" pack containing our components
+
+A GitHub repo republishing the Originkit catalog
+
+A competing component marketplace seeded with our components
+
+8. Third-party dependencies
+
+Some components depend on third-party libraries, for example animation, 3D, or utility libraries. Those dependencies carry their own licenses, listed on each component's page. This license covers our code, not theirs. You are responsible for complying with third-party terms.
+
+Fonts, images, and icons used in previews are for demonstration only and may carry separate licenses. They are not covered by this license.
+
+9. Ownership
+
+This license grants permission to use, not ownership. OriginKit retains all rights, title, and interest in the OriginKit library, catalog, component designs, editors, documentation, MCP infrastructure, and brand.
+
+Modifications you make to a component are yours. The underlying component and its design remain ours.
+
+10. Paid plans and premium components
+
+If we introduce paid plans or premium components, additional terms may apply and will be presented at purchase. Unless stated otherwise, premium components carry the same usage rights and the same restrictions as free ones, including the restrictions on templates and design distribution.
+
+Rights to premium components obtained during an active subscription survive cancellation for projects already built. Access to download new components ends with the subscription.
+
+11. Perpetual rights
+
+Once you have legitimately obtained a component, your license to use it in that project is perpetual. Later changes to this document, to our pricing, or to the catalog do not revoke rights to components you already hold.
+
+We may update this document for components obtained after the update takes effect.
+
+12. Termination
+
+This license terminates automatically if you materially breach it. On termination, you must stop using and distributing the components, except where the component is embedded in a project already delivered to a client in good faith.
+
+We may pursue any remedy available at law for violations, particularly redistribution and unlicensed template or design distribution.
+
+13. No warranty
+
+Section 12 of our Terms & Conditions
+
+You are responsible for testing components before shipping them.
+
+14. Questions and permissions
+
+If your use case isn't covered here, ask. We grant custom licenses and exceptions more often than you'd expect.
+
+404
+
+That page doesn’t exist.
+
+Back to gallery
+
+Licensing & Usage · Originkit
+
+Page not found.

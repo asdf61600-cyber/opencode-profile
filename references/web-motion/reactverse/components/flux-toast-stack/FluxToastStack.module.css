@@ -1,0 +1,313 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: var(--fts-min-height, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(56, 189, 248, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(168, 85, 247, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(circle at 50% 120%, rgba(2, 6, 23, 1), rgba(2, 6, 23, 1));
+  background-color: var(--fts-color-base, #020617);
+  color: #e2e8f0;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: "Space Grotesk", "Sora", "Helvetica Neue", sans-serif;
+  --fts-tilt-x: 0deg;
+  --fts-tilt-y: 0deg;
+  --fts-shift-x: 0px;
+  --fts-shift-y: 0px;
+  --fts-glow-x: 50%;
+  --fts-glow-y: 50%;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 25% 0%, #647d9c28, transparent 65%);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.root::after {
+  content: none;
+}
+
+.stack {
+  position: relative;
+  width: min(520px, 100%);
+  transform-style: preserve-3d;
+  transform: translate3d(var(--fts-shift-x), var(--fts-shift-y), 0)
+    rotateX(var(--fts-tilt-x)) rotateY(var(--fts-tilt-y));
+  transition: transform 180ms ease-out;
+}
+
+.stackInner {
+  position: relative;
+  width: 100%;
+  min-height: var(--fts-stack-height, 140px);
+  transform-style: preserve-3d;
+}
+
+.toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1rem 1rem 1.15rem;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 255, 0.18),
+      transparent 60%
+    ),
+    rgba(2, 6, 23, 0.92);
+  box-shadow:
+    0 16px 40px rgba(2, 6, 23, 0.6),
+    0 0 0 1px rgba(148, 163, 184, 0.08);
+  transform-style: preserve-3d;
+  transform: translateY(var(--fts-offset)) translateZ(var(--fts-depth-offset))
+    scale(var(--fts-scale));
+  transition:
+    transform 260ms ease,
+    opacity 260ms ease,
+    box-shadow 260ms ease;
+  opacity: var(--fts-opacity);
+  overflow: hidden;
+}
+
+.root[data-ready="false"] .toast {
+  animation: fts-enter 420ms ease both;
+}
+
+.toast[data-active="true"] {
+  box-shadow:
+    0 24px 55px rgba(2, 6, 23, 0.72),
+    0 0 22px rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.toastGlow {
+  position: absolute;
+  inset: -60%;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(56, 189, 248, 0.4),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 60%,
+      rgba(168, 85, 247, 0.35),
+      transparent 65%
+    );
+  opacity: 0.25;
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.toastParticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.9),
+    rgba(56, 189, 248, 0)
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.toastBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.toastHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.toastTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.toastTime {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.toastMessage {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.7);
+  line-height: 1.5;
+}
+
+.toastClose {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: rgba(15, 23, 42, 0.6);
+  color: rgba(226, 232, 240, 0.9);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.toastClose:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.toastClose:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.7);
+  outline-offset: 2px;
+}
+
+.toast[data-variant="success"] {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.toast[data-variant="success"] .toastTitle {
+  color: rgba(187, 247, 208, 0.95);
+}
+
+.toast[data-variant="warning"] {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.toast[data-variant="warning"] .toastTitle {
+  color: rgba(253, 230, 138, 0.95);
+}
+
+.toastClosing {
+  animation: fts-collapse 420ms ease-in forwards;
+}
+
+.toastClosing .toastParticle {
+  animation: fts-particle 420ms ease-out forwards;
+}
+
+@keyframes fts-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fts-offset-enter))
+      translateZ(var(--fts-depth-offset)) scale(var(--fts-scale));
+  }
+  to {
+    opacity: var(--fts-opacity);
+    transform: translateY(var(--fts-offset)) translateZ(var(--fts-depth-offset))
+      scale(var(--fts-scale));
+  }
+}
+
+@keyframes fts-collapse {
+  0% {
+    opacity: 1;
+    transform: translateY(var(--fts-offset)) translateZ(var(--fts-depth-offset))
+      scale(1);
+  }
+  70% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--fts-offset) - 12px))
+      translateZ(var(--fts-depth-offset)) scale(0.7);
+  }
+}
+
+@keyframes fts-particle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  40% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+}
+
+@media (max-width: 720px) {
+  .root {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::before {
+    animation: none;
+  }
+
+  .root[data-ready="false"] .toast {
+    animation-duration: 0.01ms;
+  }
+
+  .toastClosing {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* Outer placement belongs to the caller; preserve only the component effect. */
+.root {
+  background: transparent;
+  padding: 0;
+}
+.root::before {
+  content: none;
+}
+.toast {
+  border-radius: 12px;
+  background:
+    linear-gradient(130deg, #ffffff08, transparent),
+    var(--fts-color-base, #10151b);
+  box-shadow: 0 14px 32px #0003;
+  border-color: #ffffff24;
+}

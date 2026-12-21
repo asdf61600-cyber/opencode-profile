@@ -1,0 +1,107 @@
+.root {
+  width: 100%;
+  max-width: 380px;
+  color: #e4e9ec;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+}
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 40px;
+  bottom: -4px;
+  width: 1px;
+  background: #ffffff1c;
+}
+.step[data-state="complete"]::before {
+  background: var(--color);
+}
+.step button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 7px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.marker {
+  position: relative;
+  flex: 0 0 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #21272c;
+  border: 1px solid #ffffff20;
+  font: 10px monospace;
+  color: #7e8c96;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+}
+.step[data-state="complete"] .marker {
+  background: var(--color);
+  color: #1e282f;
+  border-color: var(--color);
+}
+.step[data-state="active"] .marker {
+  color: var(--color);
+  border-color: var(--color);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color), transparent 90%);
+}
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px 0;
+}
+.title {
+  font-size: 14px;
+}
+.description {
+  font-size: 11px;
+  color: #8a969f;
+  line-height: 1.4;
+}
+.indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color);
+  opacity: 0;
+}
+.step[data-state="active"] .indicator {
+  opacity: 1;
+}
+.step button:hover {
+  background: #ffffff04;
+}
+.step button:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 2px;
+}
+.step button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    transition: none;
+  }
+}

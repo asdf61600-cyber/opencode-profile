@@ -1,0 +1,121 @@
+.root,
+.root * {
+  box-sizing: border-box;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  color: white;
+  font-family: inherit;
+  background: #25212a;
+}
+.old,
+.shutters,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+.old {
+  background: center/cover;
+}
+.shutters {
+  display: grid;
+}
+.shutter,
+.still {
+  position: relative;
+  overflow: hidden;
+}
+.shutter {
+  animation: reveal var(--shutter-duration) cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.shutter > span,
+.still > span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: center/cover;
+}
+.scrim {
+  background: linear-gradient(transparent 40%, #0009);
+  pointer-events: none;
+}
+.caption {
+  position: absolute;
+  left: 28px;
+  bottom: 27px;
+  right: 118px;
+}
+.count {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.65;
+  margin-bottom: 15px;
+}
+.caption h3 {
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0;
+  line-height: 1.1;
+}
+.caption p {
+  color: inherit;
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 9px 0 0;
+}
+.navigation {
+  position: absolute;
+  right: 22px;
+  bottom: 27px;
+  display: flex;
+  gap: 7px;
+}
+.navigation button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff6;
+  background: #0001;
+  color: inherit;
+  border-radius: 50%;
+  font-size: 19px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.navigation button:hover {
+  background: #fff3;
+}
+.navigation button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.navigation button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shutter {
+    animation: none;
+  }
+}

@@ -1,0 +1,48 @@
+.root {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+}
+.bars {
+  display: flex;
+  gap: 5%;
+  align-items: center;
+  justify-content: center;
+  height: 70%;
+  width: 100%;
+  transform: skewY(-12deg);
+}
+.bars i {
+  flex: 1;
+  height: var(--height);
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color), #fff 35%),
+    var(--color) 60%,
+    color-mix(in srgb, var(--color), #000 35%)
+  );
+  box-shadow: 2px 3px 0 #0003;
+  animation: pulse var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.root[data-paused="true"] i {
+  animation-play-state: paused;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    scale: 1 0.35;
+    opacity: 0.4;
+  }
+  50% {
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars i {
+    animation: none;
+  }
+}
