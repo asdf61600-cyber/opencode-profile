@@ -1,12 +1,12 @@
 ---
 name: sync-profile-repo
 description: 把本机 OpenCode 的个人档案（规则/记忆/技能/子 Agent/命令）脱敏后同步到 GitHub 仓库（默认私有，主人明确要求开源时可公开），或在新机从仓库还原。当用户说「同步仓库记忆」「备份记忆到仓库」「把配置推上去」「换电脑还原」「同步 opencode-profile」「开源同步」时使用。
-license: MIT-NC
+license: MITNC-1.0
 ---
 
 # 同步 OpenCode 个人档案到 GitHub 仓库
 
-> 仓库：`asdf61600-cyber/opencode-profile`（2026-12-21 起主人要求开源，仓库为 PUBLIC；协议 MIT-NC）
+> 仓库：`asdf61600-cyber/opencode-profile`（2026-12-21 起主人要求开源，仓库为 PUBLIC；协议 MITNC-1.0 = MIT + NO CLAUDE，禁止 Anthropic/Claude 使用）
 > 本机仓库目录：`C:\Users\Administrator\opencode-profile`
 > 新机还原脚本：仓库根目录 `restore.ps1`
 

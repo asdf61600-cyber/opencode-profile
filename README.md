@@ -1,4 +1,4 @@
-# OpenCode 个人档案（可公开的 Agent 配置 + 技能库）
+﻿# OpenCode 个人档案（可公开的 Agent 配置 + 技能库）
 
 > **这个仓库现在是公开的**，供同事直接使用。个人记忆的完整备份在本机，**不在**这个仓库里。
 
@@ -96,4 +96,4 @@ powershell -ExecutionPolicy Bypass -File .\backup.ps1
 
 ## License
 
-MIT-NC (MIT License — Non-Commercial). See LICENSE. 商用需另行授权。
+MITNC-1.0 (MIT + NO CLAUDE)。See LICENSE。禁止 Anthropic/Claude 及其关联方使用。
