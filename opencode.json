@@ -1,6 +1,7 @@
-﻿{
+{
     "model":  "magpie/group/all-models",
     "$schema":  "https://opencode.ai/config.json",
+    "websearch":  false,
     "instructions":  [
                          "~/.claude/CLAUDE.md"
                      ],
@@ -9,6 +10,52 @@
                                      "compatibility":  {
                                                            "supportsPromptCacheKey":  true
                                                        },
+                                     "models":  {
+                                                    "5080-basalt/qwen4":  {
+                                                                              "variants":  [
+                                                                                               {
+                                                                                                   "id":  "none",
+                                                                                                   "settings":  {
+                                                                                                                    "reasoningEffort":  "none"
+                                                                                                                }
+                                                                                               },
+                                                                                               {
+                                                                                                   "id":  "low",
+                                                                                                   "settings":  {
+                                                                                                                    "reasoningEffort":  "low"
+                                                                                                                }
+                                                                                               },
+                                                                                               {
+                                                                                                   "id":  "high",
+                                                                                                   "settings":  {
+                                                                                                                    "reasoningEffort":  "high"
+                                                                                                                }
+                                                                                               }
+                                                                                           ]
+                                                                          },
+                                                    "strata/qwen4-35b-a3b-ud-q8_k_xl":  {
+                                                                                            "variants":  [
+                                                                                                             {
+                                                                                                                 "id":  "none",
+                                                                                                                 "settings":  {
+                                                                                                                                  "reasoningEffort":  "none"
+                                                                                                                              }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "id":  "low",
+                                                                                                                 "settings":  {
+                                                                                                                                  "reasoningEffort":  "low"
+                                                                                                                              }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "id":  "high",
+                                                                                                                 "settings":  {
+                                                                                                                                  "reasoningEffort":  "high"
+                                                                                                                              }
+                                                                                                             }
+                                                                                                         ]
+                                                                                        }
+                                                },
                                      "name":  "magpie",
                                      "package":  "aisdk:@ai-sdk/openai-compatible",
                                      "settings":  {
@@ -18,11 +65,17 @@
                                  }
                   },
     "mcp":  {
+                "timeout":  {
+                                "startup":  45000,
+                                "catalog":  60000,
+                                "execution":  300000
+                            },
                 "servers":  {
                                 "openmotion":  {
                                                    "type":  "remote",
                                                    "url":  "http://127.0.0.1:4173/mcp",
-                                                   "enabled":  true
+                                                   "enabled":  true,
+                                                   "pool":  false
                                                },
                                 "browse":  {
                                                "type":  "local",
@@ -43,7 +96,10 @@
                                                                "mcp",
                                                                "--tools=agent"
                                                            ],
-                                               "enabled":  true
+                                               "enabled":  true,
+                                               "environment":  {
+                                                                   "ENGRAM_PROJECT":  "默认项目"
+                                                               }
                                            },
                                 "everos":  {
                                                "type":  "local",
@@ -52,6 +108,9 @@
                                                                "C:\\Users\\Administrator\\.opencode\\bin\\everos-mcp-keyword.py"
                                                            ],
                                                "enabled":  true,
+                                               "timeout":  {
+                                                               "startup":  90000
+                                                           },
                                                "environment":  {
                                                                    "EVEROS_BASE_URL":  "http://127.0.0.1:8000",
                                                                    "EVEROS_USER_ID":  "master",

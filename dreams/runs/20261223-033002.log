@@ -1,0 +1,12 @@
+[2026-12-23 03:30:02] ===== MemoryDream-Nightly start (stamp=20261223-033002) =====
+[2026-12-23 03:30:02] python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+[2026-12-23 03:30:02] script=C:\Users\Administrator\.opencode\bin\memory-dream.py
+[2026-12-23 03:30:02] log=C:\Users\Administrator\.config\opencode\dreams\runs\20261223-033002.log
+[2026-12-23 03:30:05] [gate] 强制清扫：距上次 dream 216.0h（>= 72h），本轮新增记忆 2 条
+[2026-12-23 03:30:05] [gather] 上轮 dream 日志：2026-12-14.md
+[2026-12-23 03:30:05] [gather] inbox 已写：C:\Users\Administrator\.config\opencode\dreams\inbox-2026-12-23.md（27493 字节）
+[2026-12-23 03:30:05] [gather] engram 0 条（48h/上限40）/ EverOS 0 条（7d/上限20）
+[2026-12-23 03:30:05] [llm] 网关调用失败（已重试 1 次）：HTTP Error 404: Not Found
+[2026-12-23 03:30:05] [llm] 页面未改动
+[2026-12-23 03:30:05] [FAIL] exit=2：网关调用失败（页面未改）
+[2026-12-23 03:30:05] ===== MemoryDream-Nightly done =====

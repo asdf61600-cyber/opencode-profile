@@ -1,6 +1,6 @@
 ---
 title: Memory Pages 索引
-updated: 2026-12-20
+updated: 2026-12-30
 sources:
   - memory-pages-dream.py
 ---
@@ -12,11 +12,13 @@ sources:
 | [decisions.md](decisions.md) | 2026-12-03 | 8 | 技术决策记录 |
 | [design-skill-routing.md](design-skill-routing.md) | 2026-12-08 | 2 | 自动生成 |
 | [digest-202611.md](digest-202611.md) | 2026-11-30 | 27 | 自动生成 |
-| [digest-202612.md](digest-202612.md) | 2026-12-20 | 48 | 自动生成 |
-| [environment.md](environment.md) | 2026-12-03 | 8 | 环境与配置位置 |
+| [digest-202612.md](digest-202612.md) | 2026-12-30 | 51 | 自动生成 |
+| [environment.md](environment.md) | 2026-12-29 | 9 | 环境与配置位置 |
+| [error-checkers-20261230.md](error-checkers-20261230.md) | 2026-12-30 | 0 | 自动生成 |
 | [evolution-charter.md](evolution-charter.md) | 2026-11-29 | 5 | 自动生成 |
-| [index.md](index.md) | 2026-12-14 | 1 | 自动生成 |
-| [lessons.md](lessons.md) | 2026-12-03 | 18 | 接入踩坑 |
+| [evolution-tasks-20261230.md](evolution-tasks-20261230.md) | 2026-12-30 | 0 | 自动生成 |
+| [index.md](index.md) | 2026-12-27 | 1 | 自动生成 |
+| [lessons.md](lessons.md) | 2026-12-29 | 18 | 接入踩坑 |
 | [multi-agent-rules.md](multi-agent-rules.md) | 2026-12-02 | 0 | 自动生成 |
 | [ops-runbook.md](ops-runbook.md) | 2026-11-28 | 10 | 记忆运维手册 |
 | [ponytail-fusion.md](ponytail-fusion.md) | 2026-12-01 | 0 | 自动生成 |

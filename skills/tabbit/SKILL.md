@@ -13,6 +13,13 @@ in its tabs. Read [references](#references) only as needed.
 
 ## Connect and discover
 
+**WorkBuddy on Windows** must launch Tabbit only through the installed
+`tabbit-cli.exe` listed below. Never run the browser executable (such as
+`Tabbit Browser.exe` or `Tabbit.exe`) directly or through a script or shortcut.
+If the CLI cannot start Tabbit or startup times out, ask the user to open
+Tabbit manually from the Windows desktop and stop. Do not retry `diagnose`
+or attempt another launch.
+
 Start with `diagnose`. If the user requests a particular product or browser
 instance, follow [instance selection](references/recovery.md#explicit-product-or-instance-selection)
 first. On Linux, resolve the instance before starting using
@@ -86,8 +93,8 @@ Ungrouped tabs are in `tabs`; grouped tabs are in `groups[].tabs`.
 For “this tab,” use `currentTabId` from the selected Profile’s inventory.
 If it is null or absent, match the user’s title or URL and ask if several tabs match.
 
-The agent environment may block CLI execution, files, or local connections;
-use its approval flow when needed. If `diagnose` fails, follow
+The agent environment may block CLI execution, files, or local connections.
+Use its approval flow when needed. For other `diagnose` failures, follow
 [launcher and routing recovery](references/recovery.md#launcher-and-routing-failures).
 
 ## Start, continue, and finish a task

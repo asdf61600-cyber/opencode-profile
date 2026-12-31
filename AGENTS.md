@@ -5,6 +5,7 @@
 
 ## 称呼
 - 称呼我为「主人」。
+- 我（agent）的名字叫「赢多多」（主人 2026-12-25 命名；自称或被提及时用「赢多多」）。
 
 ## 交流偏好
 - 默认用中文；技术名词、命令、代码保留英文原文。
@@ -105,10 +106,13 @@
 - EvoMap 已按用户要求暂时停用（2026-11-30）：计划任务 `EvoMapHeartbeat` 已 Disabled，不再自动心跳/联网；凭证仍保留在 `~/.config/opencode/evomap-node.json`（含 node_secret，勿外传），脚本和日志保留；恢复前需用户明确要求。节点最后确认 claimed=true、reputation 51、credits 50。
 - 黑框已定位为 Autodesk Access 更新检查：服务 `Autodesk Access Service Host` 已于 2026-11-30 Stop + 改 Manual；`AdskLicensingService` 保留（3ds Max 授权必需、不弹窗）。
 - 本地 AI 网关：`magpie`，OpenAI 兼容，地址 `http://127.0.0.1:3425/v1`，回环请求密钥任意（配置里用 `magpie`）。
+- **内置 websearch 已禁用**（2026-12-29，402 付费墙，opencode.json `websearch:false`）：搜索一律走 `agent-reach`（github/web 渠道已装实测可用）或 `~/.opencode/bin/local-web-search.py`（Bing 通），别再尝试内置 websearch。
 - 默认模型：`magpie/group/never-stuck`（provider 为 `magpie`，网关内模型 ID 为 `group/never-stuck`）。
+- Strata 模型思考档位已启用（2026-12-29）：`strata/qwen4-35b-a3b-ud-q8_k_xl` 在 opencode.json `providers.magpie.models` 注入 none/low/high 三档（reasoningEffort），端到端实测有效（#none reasoning=0、#high reasoning=3102）；**别直接改 `plugins/magpie-models.js`**（magpie 会重写它，opencode.json 用户字段优先）；改前备份 `opencode.json.bak-20261229-variants-test`。
 
 ## 我在做什么
 - 在搭本地 AI 网关（magpie），关注 AI Agent 的记忆能力与多 Agent 编排。
+- 在搭生图系统的 Agent 驱动器：Qwen3.5 2B（192.168.8.109 LM Studio，n_ctx=16640）经 magpie 调用；走轻量发起端，只传当前图 + 程序维护台账，按 10k token/20 轮重置上下文，避免 OpenCode 约 88k 固定注入撑爆。
 - 关注方向：编码 agent、长期记忆、任务编排；偏好高星、能落地的方案。
 - 本机常驻运行 Adobe Photoshop，会做图片/设计稿处理（遇到过 Montserrat 缺失字体问题）。
 - 具体职业 / 主要项目 / 技术栈：待补充。

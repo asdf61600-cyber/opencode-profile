@@ -1,8 +1,9 @@
 ---
 title: 环境与配置位置
-updated: 2026-12-03
+updated: 2026-12-29
 sources:
   - AGENTS.md
+  - session:2026-12-29（Strata 思考档位接入）
   - opencode.json
   - engram:2(config/opencode-memory-stack)
   - engram#3
@@ -25,6 +26,7 @@ sources:
 - OpenAI 兼容网关：`http://127.0.0.1:3425/v1`，回环请求密钥任意（配置里用 `magpie`）。
 - 默认模型：`magpie/group/never-stuck`（provider `magpie`，网关内模型 ID `group/never-stuck`）。
 - provider 配置在 `~/.config/opencode/opencode.json`；模型目录插件 `~/.config/opencode/plugins/magpie-models.js`。
+- **Strata 模型思考档位已启用**（2026-12-29，主人拍板正式启用）：`strata/qwen4-35b-a3b-ud-q8_k_xl` 在 opencode.json `providers.magpie.models` 注入 none/low/high 三档（variants 数组，每项 `{id, settings:{reasoningEffort}}`）。端到端实测：#none→reasoning=0、#high→reasoning=3102 且难题正确做信息论下界分析；网关后端认 `reasoning_effort`（curl 四组对照验证），`none` 可完全关思考。**用法**：TUI 模型选择器切档 / 模型引用 `magpie/strata/qwen4-35b-a3b-ud-q8_k_xl#high` / agent 配置 `variant` 字段。**铁律**：别直接改 `plugins/magpie-models.js`（magpie 自动生成重写；插件头注释明确 opencode.json 用户字段优先、V2 config models 在 transform 之后叠加）。备份 `opencode.json.bak-20261229-variants-test`（回滚=拷回）。medium/xhigh/max 未在该后端验证，未加入。验证方法备查：`session.create` 传 `#variant` → `fetch opencode:///api/session/<id>/message` 看 `model.variant` 和 `tokens.reasoning`（返回结构 `{data:[...]}`）。
 
 ## OpenCode 配置位置
 
@@ -62,6 +64,7 @@ sources:
 - **EvoMap** 已按用户要求暂时停用（2026-11-30）：计划任务 `EvoMapHeartbeat` 已 Disabled，不再自动心跳/联网；凭证仍保留在 `~/.config/opencode/evomap-node.json`（含 node_secret，勿外传），脚本和日志保留；恢复前需用户明确要求。节点最后确认 claimed=true、reputation 51、credits 50。
 - **黑框**已定位为 Autodesk Access 更新检查：服务 `Autodesk Access Service Host` 已于 2026-11-30 Stop + 改 Manual；`AdskLicensingService` 保留（3ds Max 授权必需、不弹窗）。
 - **本机全局工具**（2026-11-28 进化批次，按需调用）：semgrep、gitleaks、trivy、sqlfluff、promptfoo、pa11y、mypy、monkeytype 等（以 `which`/`--version` 现场确认为准）。
+- **本地网页搜索回退**（2026-12-21）：`C:\Users\Administrator\.opencode\bin\local-web-search.py`；PowerShell 用 `python "$HOME\.opencode\bin\local-web-search.py" "查询词"`。默认 DDG→Brave→Bing 自动回退；`--source github` 搜 GitHub repo 元数据；仅 Python 标准库、只读、不需密钥。当前实测 DDG 反爬、Brave 429、Bing 可用、GitHub API 可用但有匿名限流。用法/状态见同目录 `local-web-search.md`。
 - **OpenMotion 本地栈**（2026-12-09 装）：源码 `Documents\默认项目\openmotion`（Studio/MCP，端口 4173）；PostgreSQL 17 + Memurai(Redis) 服务；SeaweedFS S3（端口 8333）；桌面版 Open Design；启动脚本与数据在 `C:\Users\Administrator\openmotion-data`，计划任务 `OpenMotion Local Stack` 登录自启。教程：`Documents\默认项目\OpenMotion-使用教程.md`。
 
 ## 磁盘排查工具 WhoShitsOnMyC（2026-12-17 装）
@@ -71,6 +74,17 @@ sources:
 - 已设用户环境变量 `WSMC_EXE` 指向该 exe；配置/快照/删除日志在 `%LOCALAPPDATA%\WhoShitsOnMyC`。Skill：`~/.agents/skills/whoshitsonmyc/`（含 references）。
 - 安全红线（SKILL 内）：除非用户明确许可禁止删除/迁移；删除只能走 `wsmc diff rm`（禁用 PowerShell/cmd 删）；系统/驱动目录禁删禁迁；首次由桌面弹窗确认风险。已实测 status ok、只读 scan 生成快照成功（22 文件/419KB），零删除。
 - 未启用：定时/低空间自动扫描（`wsmc schedule`），需用户同意再开。
+
+## 工具链可靠性修复（2026-12-29，主人拍板执行）
+
+- **MCP 超时封顶**：opencode.json 全局 `mcp.timeout {startup:45000, catalog:60000, execution:300000}` + everos 每服务器 `startup:90000` + openmotion `pool:false`。防默认 execution=12h 静默挂死与断连连坐（社区方案：anomalyco/opencode #52237/#53157 + BSWEN 博客 2026-12-24；timeout 对象格式 v2.6.6 schema 已验证接受，日志零 normalization 警告）。
+- **everos shim 非阻塞**（断连根因，日志累计 318 次）：`everos-mcp-keyword.py` 原来启动时阻塞等 8091 最多 60s > OpenCode 30s startup 超时 → 必断连；改为 fire-and-forget。备份 `everos-mcp-keyword.py.bak-20261229-toolfix`。
+- **embed 服务启动修复**：本机 transformers 版本在 tokenizer 初始化时联网调 huggingface.co `model_info`（is_base_mistral 路径），直连被 RST（WinError 10054）→ 起不来；`everos-local-embed-rerank/server.py` 顶部加 `os.environ.setdefault("HF_ENDPOINT","https://hf-mirror.com")`（模型本地已全量缓存，实测修复后 20s 启动，/v1/embeddings 出真向量）。HF_HUB_OFFLINE 路线已排除（该版本 offline 模式同样崩）。
+- **EverOS 重启后 cascade 探测到 embed**（日志 `cascade_startup_embed_available`）；`/health` 的 `capabilities.embed=false` 是启动探测超时残留显示，**不影响检索**——search_memory hybrid 实测返回结果。
+- **strata 大写入截断修复**：模型 `limit.output:32768`（后端实测接受 max_tokens 65536）；修复前 ~20KB 单次 write 必截断（stop reason: length），修复后 26.7KB 单次写入完整落盘（尾行核对）。
+- 备份：`opencode.json.bak-20261229-toolfix`；回滚 = 拷回备份 + 恢复 shim/server.py 各自 .bak。
+- **遗留（未动，需主人另行拍板）**：① engram ambiguous_project（CLI 支持 `mcp --project NAME` 钉死，项目名待定）；② photoshop MCP 批量配方内部预算 600s > 全局 execution 300s，若长配方被 5 分钟掐断，给 photoshop 加每服务器 `timeout.execution:900000`。
+- **遗留已清（2026-12-29 当晚，主人说「继续修」后追加）**：① engram ambiguous_project → opencode.json mcp.engram 加 `environment.ENGRAM_PROJECT=默认项目`，实测 mem_save/mem_search 全通（process_override）；③④ embed 双开竞态 → shim 与 ensure 共用原子 lockfile（`%TEMP%\everos-embed-spawn-8091.lock`，120s 窗口），跨语言去重实测通过；⑤ 新发现并修掉：`everos-ensure.ps1` 无 BOM + 中文注释在 PS 5.1 下吞代码行 → 已加 UTF-8 BOM。当天还抓到并清理了 8091 上的双开僵尸进程（非端口持有者 PID 45120）。
 
 ## 设计技能全家桶（2026-12-18 装）
 

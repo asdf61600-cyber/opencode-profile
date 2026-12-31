@@ -1,6 +1,6 @@
 ---
 title: 接入踩坑记录
-updated: 2026-12-03
+updated: 2026-12-29
 sources:
   - engram:2(config/opencode-memory-stack)
   - ~/.opencode/bin/everos-mcp-keyword.py
@@ -50,6 +50,17 @@ sources:
 
 ## 流程
 
+- **工具链可靠性专项（2026-12-29，主人拍板+授权继续修）**：
+  - **EverOS 断连三件套**：① shim `everos-mcp-keyword.py` 启动阻塞等 8091 最多 60s > OpenCode 30s startup 超时 → 改 fire-and-forget；② 全局 `mcp.timeout {startup:45000, catalog:60000, execution:300000}` 封顶（防默认 12h 静默挂死，社区方案 anomalyco/opencode #52237/#53157）；③ everos 每服务器 `startup:90000`。验证=日志 `mcp connected server=everos tools=8` ×4 目录 + 零 normalization 警告。
+  - **embed 服务启动看网络运气**：本机 transformers 在 tokenizer 初始化时联网调 huggingface.co `model_info`（is_base_mistral 路径），直连被 RST（WinError 10054）→ 起不来；`everos-local-embed-rerank/server.py` 顶部 `os.environ.setdefault("HF_ENDPOINT","https://hf-mirror.com")`（两模型本地已全量缓存），修复后 20s 启动。`HF_HUB_OFFLINE=1` 路线不通（该版本 offline 模式同样崩）。
+  - **`capabilities.embed=false` 是残留显示**：8091 起来后重启 EverOS，/health 仍报 false，但检索正常（日志 `cascade_startup_embed_available`）；别拿 health 字段误判，以 search_memory 实测为准。
+  - **大写入截断**：strata `limit.output:0` → 保守 maxTokens → ~20KB 单次 write 必截断（stop reason: length）；设 `limit:{context:512000, output:32768}`（后端实测接受 65536），26.7KB 单次写入完整落盘。
+  - **websearch 402**：hosted 服务要 workspace credits；`websearch:false` 禁用，搜索走 agent-reach / `local-web-search.py`（Bing 通）。
+  - **engram `ambiguous_project`**：MCP 进程 cwd 探测只认出 openmotion/orca-trial-demo → opencode.json mcp.engram 加 `environment.ENGRAM_PROJECT=默认项目`（process_override 优先级最高）；`mem_save` 必须带 `title`；**engram 退出码不可信**（stderr 升级横幅导致 exit 1 但命令已成功），一律复查状态。
+  - **opencode:// API**：只暴露 curated 子集，先读 `skill://opencode/api.md` 清单再调用；`/api/config` 不存在。
+  - **embed 双开竞态（实锤修掉）**：shim×4 目录 / 计划任务并发冷启动会双开 embed 服务（当天抓到 8091 上两个 server.py 进程，22:30 + 22:34 各一）。修法：shim `_claim_spawn_slot()` 与 ensure `Claim-EmbedSpawnSlot` 共用**同一个原子 lockfile**（`%TEMP%\everos-embed-spawn-8091.lock`，O_CREAT|O_EXCL / FileMode::CreateNew，120s 窗口，过期自动重领）。跨语言去重实测：PS 持锁时 Python claim=False，反之亦然。
+  - **PS 5.1 无 BOM 编码炸弹**：`everos-ensure.ps1` 原本一直无 BOM + 中文注释 → PS 5.1 按 ANSI 读，多字节字符吞换行，把 `$lock = Join-Path...` 整行并进注释（语法检查 0 错误但代码静默消失）。已加 UTF-8 BOM 根治；检查法与受害者档案见 tool-gotchas.md。
+  - 备份：`opencode.json.bak-20261229-toolfix`、`.bak-20261229-engram-project`、shim/server.py 各自 .bak。
 - **交付物必须给出可用形态（2026-12-07，主人当场指出）**：凡是我"替主人建好了东西"（仓库、文件、服务、链接、脚本），汇报第一段必须包含**名字 / 地址 / 路径 / 一步操作**这四件里适用的全部。只说"建好了"等于没交付。根因：`plain-report` 七段没有"交付物"段落，自检也没有"对方拿到东西了吗"——规则缺环，不是执行不力。
 - **别把主人当读者，要当用户**：他要能直接用，不是能读懂。汇报完自问一句「他现在能不能立刻动手用上」。不能，就是没交付完。
 - 删除前必须先备份（`~/.memory-archive`）；L0/pinned/keep 清单永不自动删；危险删除默认 report-only，归档优先（everos:af_20261127_00000020, 2026-11-27）。

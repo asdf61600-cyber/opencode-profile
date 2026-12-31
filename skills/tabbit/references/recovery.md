@@ -308,6 +308,14 @@ security controls, or relocate binaries.
 
 ## Launcher and routing failures
 
+**WorkBuddy on Windows** must launch Tabbit only through the installed
+`tabbit-cli.exe`. Never run the browser EXE directly. For any CLI startup
+failure, including `BROWSER_LAUNCH_FAILED` or `BROWSER_RUNTIME_UNAVAILABLE`
+while starting Tabbit, ask the user to open Tabbit manually and stop.
+Do not retry the command, relaunch Tabbit, or attempt registration repair.
+
+Use the following guidance for other cases.
+
 - **`BROWSER_LAUNCH_FAILED` with the browser application present:** tell the user,
   "Automatic launch may be blocked by the Agent sandbox. Please start Tabbit
   manually, then retry." If the retry returns `BROWSER_RUNTIME_CONNECT_DENIED`,
