@@ -1,4 +1,4 @@
-{
+﻿{
     "model":  "magpie/group/all-models",
     "$schema":  "https://opencode.ai/config.json",
     "websearch":  false,
@@ -152,7 +152,16 @@
                                                                       "PSMCP_UPDATE_CHECK":  "0"
                                                                   },
                                                   "enabled":  true
-                                              }
+                                              },
+                                "illustrator":  {
+                                                    "type":  "local",
+                                                    "command":  [
+                                                                    "npx.cmd",
+                                                                    "-y",
+                                                                    "illustrator-mcp-server@latest"
+                                                                ],
+                                                    "enabled":  true
+                                                }
                             }
             },
     "plugins":  [

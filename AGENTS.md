@@ -145,6 +145,7 @@
 | improve-codebase-architecture | 可自动匹配 | 感觉代码结构别扭、难改难测时 |
 
 附录（已装，本轮不进提醒名单）：create-verification-skill、bro、tdd、handoff（维持现行触发行为）。
+- **Adobe 系列 MCP 映射（2026-12-31）**：见 `memory-pages/adobe-mcp-map.md`。除已装的 Photoshop、Illustrator 外，其余（AE / PR / Lightroom / 全家桶）**不擅自安装**；任务命中时先提醒主人问要不要装，点头才装。
 
 ## 记忆协议（从 MemGPT / 12-factor-agents / mem0 / EverOS 提炼）
 - 分层：工作记忆=当前会话；语义记忆=本文件；情景记忆=会话日志；程序记忆=skills/commands。

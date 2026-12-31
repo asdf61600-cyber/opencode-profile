@@ -9,6 +9,7 @@ sources:
 
 | 页面 | 更新时间 | 来源数 | 说明 |
 | --- | --- | ---: | --- |
+| [adobe-mcp-map.md](adobe-mcp-map.md) | 2026-12-31 | 0 | Adobe 系列 MCP 映射与按需安装提醒规则 |
 | [decisions.md](decisions.md) | 2026-12-03 | 8 | 技术决策记录 |
 | [design-skill-routing.md](design-skill-routing.md) | 2026-12-08 | 2 | 自动生成 |
 | [digest-202611.md](digest-202611.md) | 2026-11-30 | 27 | 自动生成 |
